@@ -1,4 +1,4 @@
-﻿export const proyekData = [
+export const proyekData = [
   {
     slug: "web-company-profile",
     title: "Web Company Profile",
@@ -33,7 +33,7 @@ export const blogData = [
     slug: "proses-bikin-portofolio",
     title: "Proses Bikin Portofolio Ini: Drama Scroll-Jacking, Lag, dan Semua Percobaan Gagalnya",
     date: "25 Agustus 2026",
-    excerpt: "Behind the scenes bikin web porto dari nol â€” dari hero yang bandel, scroll yang lag parah, sampai fitur yang terpaksa di-cut karena terlalu berat. Ini ceritanya.",
+    excerpt: "Behind the scenes bikin web porto dari nol — dari hero yang bandel, scroll yang lag parah, sampai fitur yang terpaksa di-cut karena terlalu berat. Ini ceritanya.",
   },
 ];
 

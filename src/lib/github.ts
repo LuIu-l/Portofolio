@@ -21,20 +21,18 @@ const REPO_HOMEPAGE_OVERRIDES: Record<string, string | null> = {
 };
 
 export async function getGithubProjects(): Promise<GithubProject[]> {
-  const projects: GithubProject[] = [];
-
-  for (const repoName of FEATURED_REPOS) {
-    try {
-      const project = await getGithubProject(repoName);
-      if (project) {
-        projects.push(project);
+  const results = await Promise.all(
+    FEATURED_REPOS.map(async (repoName) => {
+      try {
+        return await getGithubProject(repoName);
+      } catch (error) {
+        console.warn(`Failed to fetch repo ${repoName}:`, error);
+        return null;
       }
-    } catch (error) {
-      console.warn(`Failed to fetch repo ${repoName}:`, error);
-    }
-  }
+    })
+  );
 
-  return projects;
+  return results.filter((project): project is GithubProject => project !== null);
 }
 
 export async function getGithubProject(repoName: string): Promise<GithubProject | null> {

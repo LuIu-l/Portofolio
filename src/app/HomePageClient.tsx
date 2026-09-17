@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import dynamic from "next/dynamic";
 import { GlowingCard } from "@/components/ui/GlowingCard";
 import { blogData, temanData, galleryData } from "@/lib/data/dummy";
@@ -146,7 +147,9 @@ export default function HomePageClient({ projects }: { projects: GithubProject[]
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {temanData.map((teman, i) => (
             <motion.a key={i} variants={staggerItem} href={teman.link} className="bg-white border border-slate-200 p-4 rounded-xl flex items-center gap-4 hover:border-slate-400 hover:shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">
-              <img src={teman.avatar} alt={teman.name} loading="lazy" decoding="async" className="w-12 h-12 rounded-full bg-slate-100" />
+              <div className="relative w-12 h-12 rounded-full overflow-hidden bg-slate-100 flex-shrink-0">
+                <Image src={teman.avatar} alt={teman.name} fill sizes="48px" className="object-cover" />
+              </div>
               <div>
                 <h4 className="text-slate-900 font-medium text-sm">{teman.name}</h4>
                 <span className="text-slate-600 text-xs">{teman.role}</span>
@@ -175,11 +178,12 @@ export default function HomePageClient({ projects }: { projects: GithubProject[]
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {galleryImages.slice(0, 6).map((img, i) => (
               <div key={i} className="relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-100">
-                <img
+                <Image
                   src={img.src}
                   alt={img.alt}
-                  loading="lazy"
-                  className="w-full h-full object-cover"
+                  fill
+                  sizes="(max-width: 640px) 50vw, 33vw"
+                  className="object-cover"
                 />
               </div>
             ))}
