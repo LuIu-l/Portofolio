@@ -39,22 +39,22 @@ export const blogData = [
 
 export const temanData = [
   {
-    name: "John Doe",
-    role: "Frontend Engineer",
-    avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=John",
-    link: "#",
+    name: "anggay",
+    role: "Developer",
+    avatar: "https://github.com/RyukaAngga.png",
+    link: "https://github.com/RyukaAngga",
   },
   {
-    name: "Jane Smith",
-    role: "UI/UX Designer",
-    avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=Jane",
-    link: "#",
+    name: "Davin",
+    role: "Developer",
+    avatar: "https://github.com/davingm.png",
+    link: "https://github.com/davingm",
   },
   {
-    name: "Budi Santoso",
-    role: "Backend Developer",
-    avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=Budi",
-    link: "#",
+    name: "Kahfi",
+    role: "Developer",
+    avatar: "https://github.com/0x6b6679.png",
+    link: "https://github.com/0x6b6679",
   },
 ];
 
