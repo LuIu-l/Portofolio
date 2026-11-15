@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { FadeInSection } from "@/components/ui/FadeInSection";
+import { MagneticButton } from "@/components/ui/MagneticButton";
 
 export default function Contact() {
   const [name, setName] = useState("");
@@ -71,17 +72,17 @@ export default function Contact() {
                 <label htmlFor="message" className="block text-xs font-medium text-slate-600 mb-1.5">Pesan</label>
                 <textarea id="message" rows={4} value={message} onChange={(e) => setMessage(e.target.value)} className={inputClass} placeholder="Halo Alif..." required />
               </div>
-              <button
+              <MagneticButton
                 type="submit"
                 disabled={status === "loading"}
-                className={`w-full font-medium py-2.5 rounded-lg text-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 ${
+                className={`w-full font-medium py-3 rounded-xl text-sm shadow-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 ${
                   status === "loading"
                     ? "bg-slate-300 text-slate-500 cursor-not-allowed"
-                    : "bg-slate-900 hover:bg-slate-700 text-white"
+                    : "bg-slate-900 hover:bg-slate-800 text-white"
                 }`}
               >
                 {status === "loading" ? "Mengirim..." : "Kirim Pesan"}
-              </button>
+              </MagneticButton>
               
               <div aria-live="polite">
                 {status === "success" && (
