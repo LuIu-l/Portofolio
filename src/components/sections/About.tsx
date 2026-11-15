@@ -3,29 +3,10 @@
 import { FadeInSection } from "@/components/ui/FadeInSection";
 import { TextReveal } from "@/components/ui/TextReveal";
 import { TiltCard } from "@/components/ui/TiltCard";
-import { GlowingCard } from "@/components/ui/GlowingCard";
-import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { motion } from "framer-motion";
 import { staggerItem } from "@/lib/animations";
-import { useRef } from "react";
-
-function ParallaxBg({ className }: { className: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const y = useTransform(
-    scrollYProgress,
-    [0, 1],
-    shouldReduceMotion ? ["0%", "0%"] : ["-15%", "15%"]
-  );
-  return (
-    <div ref={ref} className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
-      <motion.div className={className} style={{ y }} />
-    </div>
-  );
-}
+import { LightweightParallax } from "@/components/ui/LightweightParallax";
 
 export default function About() {
   const skillCategories = [
@@ -53,7 +34,7 @@ export default function About() {
       className="container mx-auto px-4 max-w-6xl scroll-mt-24 relative"
       stagger
     >
-      <ParallaxBg className="absolute inset-0 bg-gradient-to-br from-slate-100/60 to-transparent rounded-3xl" />
+      <LightweightParallax className="bg-gradient-to-br from-slate-100/60 to-transparent rounded-3xl" />
 
       <div className="text-center mb-12">
         <TextReveal
@@ -67,11 +48,11 @@ export default function About() {
         {/* Kolom Kiri: Profil & Latar Belakang */}
         <motion.div variants={staggerItem} className="md:col-span-5">
           <TiltCard className="h-full">
-            <GlowingCard glowColor="primary" className="h-full flex flex-col justify-between">
+            <SpotlightCard showViewfinder className="h-full flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-xl font-bold text-slate-900 tracking-tight">Profil Singkat</h3>
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span className="animated-shimmer-badge inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-emerald-800 border border-emerald-300 shadow-xs">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     Open to collaborate
                   </span>
@@ -108,14 +89,14 @@ export default function About() {
                   <p className="text-[11px] text-slate-500 mt-0.5">Kompetisi karya visual fotografi</p>
                 </div>
               </div>
-            </GlowingCard>
+            </SpotlightCard>
           </TiltCard>
         </motion.div>
 
         {/* Kolom Kanan: Keahlian & Tools Terorganisir */}
         <motion.div variants={staggerItem} className="md:col-span-7">
           <TiltCard className="h-full">
-            <GlowingCard glowColor="secondary" className="h-full">
+            <SpotlightCard showViewfinder className="h-full">
               <div className="mb-6">
                 <h3 className="text-xl font-bold text-slate-900 tracking-tight">Keahlian &amp; Tools</h3>
                 <p className="text-xs text-slate-500 mt-1">
@@ -127,16 +108,17 @@ export default function About() {
                 {skillCategories.map((cat) => (
                   <div
                     key={cat.title}
-                    className="p-4 rounded-xl bg-slate-50/70 border border-slate-100 hover:border-slate-200 transition-colors"
+                    className="border-sweep-card p-4 border border-slate-200/80 hover:border-transparent transition-colors"
                   >
                     <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
                       {cat.title}
                     </h4>
                     <div className="flex flex-wrap gap-1.5">
-                      {cat.skills.map((skill) => (
+                      {cat.skills.map((skill, idx) => (
                         <span
                           key={skill}
-                          className="px-2.5 py-1 text-xs font-medium text-slate-700 bg-white rounded-md border border-slate-200/80 shadow-xs transition-transform duration-150 hover:-translate-y-0.5"
+                          style={{ animationDelay: `${idx * 60 + 100}ms` }}
+                          className="animate-badge-pop px-2.5 py-1 text-xs font-medium text-slate-700 bg-white rounded-md border border-slate-200/80 shadow-xs transition-transform duration-150 hover:-translate-y-0.5"
                         >
                           {skill}
                         </span>
@@ -158,7 +140,7 @@ export default function About() {
                   Hubungi Saya
                 </a>
               </div>
-            </GlowingCard>
+            </SpotlightCard>
           </TiltCard>
         </motion.div>
       </div>

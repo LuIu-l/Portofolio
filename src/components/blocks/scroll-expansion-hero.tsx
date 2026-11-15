@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { TextScramble } from "@/components/ui/TextScramble";
 
 interface ScrollExpandMediaProps {
   mediaType: "video" | "image";
@@ -32,14 +33,14 @@ export function ScrollExpandMedia({
     offset: ["start start", "end end"],
   });
 
-  const mediaScale = useTransform(scrollYProgress, [0, 0.7], shouldReduceMotion ? [1, 1] : [0.35, 1]);
-  const mediaRadius = useTransform(scrollYProgress, [0, 0.7], shouldReduceMotion ? ["0rem", "0rem"] : ["2rem", "0rem"]);
-  const mediaOpacity = useTransform(scrollYProgress, [0, 0.15, 0.8], shouldReduceMotion ? [1, 1, 1] : [0.1, 1, 1]);
+  // Saat awal (scroll 0): foto kecil/tersembunyi. Saat scroll (0 -> 0.6): foto membesar/reveal dan teks title fade-out
+  const mediaScale = useTransform(scrollYProgress, [0, 0.6], shouldReduceMotion ? [1, 1] : [0.4, 1]);
+  const mediaRadius = useTransform(scrollYProgress, [0, 0.6], shouldReduceMotion ? ["1rem", "1rem"] : ["2.5rem", "1rem"]);
+  const mediaOpacity = useTransform(scrollYProgress, [0, 0.15, 0.6], shouldReduceMotion ? [1, 1, 1] : [0, 0.9, 1]);
 
-  // Ultra-fast text fade & displacement so text dissolves before the photo scales out to meet it
-  const titleLeftX = useTransform(scrollYProgress, [0, 0.18], shouldReduceMotion ? ["0%", "0%"] : ["0%", "-50%"]);
-  const titleRightX = useTransform(scrollYProgress, [0, 0.18], shouldReduceMotion ? ["0%", "0%"] : ["0%", "50%"]);
-  const titleOpacity = useTransform(scrollYProgress, [0, 0.12], shouldReduceMotion ? [1, 1] : [1, 0]);
+  // Judul teks di awal tampil di tengah, saat scroll fade out secara smooth
+  const titleOpacity = useTransform(scrollYProgress, [0, 0.25], [1, 0]);
+  const titleScale = useTransform(scrollYProgress, [0, 0.25], shouldReduceMotion ? [1, 1] : [1, 0.9]);
   const hintOpacity = useTransform(scrollYProgress, [0, 0.08], shouldReduceMotion ? [1, 1] : [1, 0]);
 
   const words = title.split(" ");
@@ -58,27 +59,18 @@ export function ScrollExpandMedia({
         />
         <div className="absolute inset-0 z-0 bg-gradient-to-b from-slate-50/80 to-slate-50" />
 
-        {/* Split Title */}
+        {/* Title di awal di tengah layar */}
         <motion.div 
-          style={{ opacity: titleOpacity }}
-          className="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none"
+          style={{ opacity: titleOpacity, scale: titleScale }}
+          className="absolute inset-0 z-30 flex flex-col items-center justify-center pointer-events-none"
         >
-          <div className="flex gap-2 md:gap-6 overflow-hidden px-4 w-full justify-center items-center flex-wrap">
-            <motion.h1 
-              style={{ x: titleLeftX }}
-              className="text-3xl sm:text-4xl md:text-6xl lg:text-8xl font-bold text-slate-900 tracking-tight"
-            >
-              {leftTitle}
-            </motion.h1>
-            <motion.h1 
-              style={{ x: titleRightX }}
-              className="text-3xl sm:text-4xl md:text-6xl lg:text-8xl font-bold text-slate-400 tracking-tight"
-            >
-              {rightTitle}
-            </motion.h1>
+          <div className="flex gap-2 md:gap-4 overflow-hidden px-4 w-full justify-center items-center flex-wrap">
+            <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-slate-900 tracking-tight text-center">
+              {title}
+            </h1>
           </div>
-          <p className="mt-6 text-base text-slate-500 font-medium tracking-wide">
-            {subtitle}
+          <p className="mt-4 text-base md:text-lg text-slate-600 font-medium tracking-wide text-center">
+            <TextScramble text={subtitle} speed={25} />
           </p>
         </motion.div>
 

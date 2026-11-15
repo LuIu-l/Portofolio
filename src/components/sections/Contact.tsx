@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { FadeInSection } from "@/components/ui/FadeInSection";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { Toast } from "@/components/ui/Toast";
 
 export default function Contact() {
   const [name, setName] = useState("");
@@ -11,6 +12,7 @@ export default function Contact() {
   const [honeypot, setHoneypot] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [showToast, setShowToast] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,6 +32,7 @@ export default function Contact() {
       const data = await res.json();
       if (data.success) {
         setStatus("success");
+        setShowToast(true);
         setName(""); setEmail(""); setMessage("");
       } else {
         setStatus("error");
@@ -103,14 +106,17 @@ export default function Contact() {
                 { icon: "📱", label: "083822481575", href: "tel:+6283822481575" },
                 { icon: "💻", label: "GitHub", href: "https://github.com/LuIu-l" },
                 { icon: "📷", label: "Instagram", href: "https://www.instagram.com/lulu.__1_/" },
-              ].map((item) => (
+              ].map((item, idx) => (
                 <li key={item.label}>
                   <a 
                     href={item.href} 
                     aria-label={`Hubungi via ${item.label}`}
-                    className="flex items-center gap-3 text-slate-600 hover:text-slate-900 transition-colors group focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-lg p-1 -ml-1"
+                    style={{ transitionDelay: `${idx * 40}ms` }}
+                    className="flex items-center gap-3 text-slate-600 hover:text-slate-900 hover:translate-x-1.5 transition-all duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-lg p-1 -ml-1"
                   >
-                    <div className="w-9 h-9 rounded-full bg-slate-100 group-hover:bg-slate-200 flex items-center justify-center text-base transition-colors">{item.icon}</div>
+                    <div className="w-9 h-9 rounded-full bg-slate-100 group-hover:bg-slate-900 group-hover:text-white group-hover:rotate-6 flex items-center justify-center text-base transition-all duration-200 shadow-xs">
+                      {item.icon}
+                    </div>
                     <span className="text-sm font-medium">{item.label}</span>
                   </a>
                 </li>
@@ -119,6 +125,14 @@ export default function Contact() {
           </div>
         </div>
       </div>
+
+      {/* Floating Success Toast */}
+      <Toast
+        isOpen={showToast}
+        message="Pesan Anda berhasil dikirim! Alif akan segera membalas."
+        type="success"
+        onClose={() => setShowToast(false)}
+      />
     </FadeInSection>
   );
 }

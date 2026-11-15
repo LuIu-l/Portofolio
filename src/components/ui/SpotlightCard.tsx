@@ -13,7 +13,7 @@ interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
 export function SpotlightCard({
   children,
   className,
-  spotlightColor = "rgba(15, 23, 42, 0.06)",
+  spotlightColor = "rgba(15, 23, 42, 0.14)", // Pendaran gelap/vignette lembut di bawah kursor
   showViewfinder = true,
   ...props
 }: SpotlightCardProps) {
@@ -40,16 +40,16 @@ export function SpotlightCard({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className={cn(
-        "relative rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/5 group overflow-hidden",
+        "relative rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 ease-out hover:shadow-xl hover:shadow-slate-900/10 group overflow-hidden",
         className
       )}
       {...props}
     >
-      {/* 1. Dynamic Cursor Spotlight (Hardware-accelerated radial gradient) */}
+      {/* 1. Dark Inverted Lens Spotlight (Efek bayangan vignette kursor) */}
       <div
         className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
-          background: `radial-gradient(400px circle at ${coords.x}px ${coords.y}px, ${spotlightColor}, transparent 70%)`,
+          background: `radial-gradient(320px circle at ${coords.x}px ${coords.y}px, ${spotlightColor} 0%, rgba(15, 23, 42, 0.04) 40%, transparent 80%)`,
         }}
       />
 

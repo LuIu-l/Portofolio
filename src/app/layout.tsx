@@ -31,6 +31,7 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://api.github.com" />
         <link rel="dns-prefetch" href="https://api.github.com" />
+        <link rel="preload" as="image" href="/images/hero/hero-media.jpg" fetchPriority="high" />
       </head>
       <body className="antialiased min-h-screen flex flex-col relative bg-slate-950 text-slate-100">
         <SmoothScrollProvider>

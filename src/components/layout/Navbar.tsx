@@ -20,6 +20,7 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isDarkSection, setIsDarkSection] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("");
 
   useEffect(() => {
     function update() {
@@ -33,6 +34,22 @@ export default function Navbar() {
         return rect.top <= 72 && rect.bottom > 72;
       });
       setIsDarkSection(dark);
+
+      // Track active section on scroll
+      const sections = ["contact", "teman", "gallery", "blog", "proyek", "about"];
+      for (const sectionId of sections) {
+        const el = document.getElementById(sectionId);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 200 && rect.bottom >= 100) {
+            setActiveSection(sectionId);
+            return;
+          }
+        }
+      }
+      if (y < 400) {
+        setActiveSection("");
+      }
     }
 
     update();
@@ -61,9 +78,9 @@ export default function Navbar() {
 
   const navBg = isScrolled
     ? isDarkSection
-      ? "bg-slate-900/90 backdrop-blur-md border-b border-white/10 py-3.5 shadow-sm"
-      : "bg-white/90 backdrop-blur-md py-3.5 shadow-xs border-b border-slate-200/80"
-    : "bg-transparent py-5";
+      ? "bg-slate-900/90 backdrop-blur-md border-b border-white/10 py-3.5 shadow-sm [clip-path:inset(0)]"
+      : "bg-white/90 backdrop-blur-md py-3.5 shadow-xs border-b border-slate-200/80 [clip-path:inset(0)]"
+    : "bg-transparent py-5 [clip-path:inset(0_0_0_0)]";
 
   const logoColor = isDarkSection ? "text-white hover:text-white/80" : "text-slate-900 hover:text-slate-700";
   const linkColor = isDarkSection ? "text-white/80 hover:text-white" : "text-slate-600 hover:text-slate-900";
@@ -74,7 +91,7 @@ export default function Navbar() {
       <nav
         aria-label="Navigasi Utama"
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+          "fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out will-change-[clip-path,padding,background-color]",
           navBg
         )}
       >
@@ -87,18 +104,32 @@ export default function Navbar() {
             Alif I.A.A.
           </Link>
 
-          {/* Desktop nav */}
-          <ul className="hidden md:flex gap-6 items-center">
-            {navLinks.map((link) => (
-              <li key={link.name}>
-                <Link
-                  href={link.href}
-                  className={cn("transition-colors text-sm font-medium rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2", linkColor)}
-                >
-                  {link.name}
-                </Link>
-              </li>
-            ))}
+          {/* Desktop nav with Sliding Active Pill */}
+          <ul className="hidden md:flex gap-1 items-center p-1 rounded-full bg-slate-100/60 border border-slate-200/50">
+            {navLinks.map((link) => {
+              const linkSection = link.href.replace("/#", "").replace("/", "");
+              const isActive = activeSection === linkSection;
+              return (
+                <li key={link.name} className="relative">
+                  <Link
+                    href={link.href}
+                    className={cn(
+                      "relative z-10 block px-3.5 py-1.5 transition-colors text-xs font-semibold rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900",
+                      isActive ? "text-slate-950 font-bold" : linkColor
+                    )}
+                  >
+                    {link.name}
+                  </Link>
+                  {isActive && (
+                    <motion.div
+                      layoutId="activeNavPill"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 bg-white rounded-full shadow-xs border border-slate-200/70"
+                    />
+                  )}
+                </li>
+              );
+            })}
           </ul>
 
           {/* Hamburger button */}
@@ -170,11 +201,11 @@ export default function Navbar() {
             {/* Panel */}
             <motion.div
               key="panel"
-              initial={{ opacity: 0, y: -16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -16 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              className="fixed top-0 left-0 right-0 z-[45] md:hidden bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-lg pt-20 pb-6 px-6"
+              initial={{ clipPath: "inset(0 0 100% 0)" }}
+              animate={{ clipPath: "inset(0 0 0% 0)" }}
+              exit={{ clipPath: "inset(0 0 100% 0)" }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="fixed top-0 left-0 right-0 z-[45] md:hidden bg-white/95 md:bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-lg pt-20 pb-6 px-6 will-change-[clip-path]"
             >
               <ul className="flex flex-col gap-1">
                 {navLinks.map((link, i) => (

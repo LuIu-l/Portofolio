@@ -3,24 +3,38 @@
 import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
-import { GlowingCard } from "@/components/ui/GlowingCard";
 import { blogData, temanData, galleryData } from "@/lib/data/dummy";
 import Hero from "@/components/sections/Hero";
-import About from "@/components/sections/About";
-import Contact from "@/components/sections/Contact";
 import { FadeInSection } from "@/components/ui/FadeInSection";
 import { TextReveal } from "@/components/ui/TextReveal";
 import { TiltCard } from "@/components/ui/TiltCard";
-import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { staggerItem } from "@/lib/animations";
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { GithubProject } from "@/lib/github";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { LightweightParallax } from "@/components/ui/LightweightParallax";
+import { StarTicker } from "@/components/ui/StarTicker";
+
+// Section dynamic imports dengan fallback shimmer skeleton yang ringan
+const About = dynamic(() => import("@/components/sections/About"), {
+  loading: () => <div className="container mx-auto px-4 max-w-6xl h-96 animate-pulse bg-slate-100/50 rounded-3xl" />,
+});
+
+const Contact = dynamic(() => import("@/components/sections/Contact"), {
+  loading: () => <div className="container mx-auto px-4 max-w-4xl h-96 animate-pulse bg-slate-100/50 rounded-2xl" />,
+});
 
 const VelocityGallery = dynamic(() => import("@/components/ui/VelocityGallery").then(mod => mod.VelocityGallery), {
   ssr: false,
-  loading: () => <div className="h-[200px] flex items-center justify-center text-slate-400">Memuat Galeri...</div>
+  loading: () => (
+    <div className="container mx-auto px-4 max-w-6xl py-8">
+      <div className="h-48 w-full rounded-2xl bg-slate-100 animate-shimmer border border-slate-200/80 flex items-center justify-center text-slate-400 text-xs font-medium">
+        Memuat Galeri...
+      </div>
+    </div>
+  )
 });
 
 // Prepare images for VelocityGallery (module-level, computed once)
@@ -28,28 +42,6 @@ const galleryImages = galleryData.map((item) => ({
   src: item.image,
   alt: item.title,
 }));
-
-
-// Reusable parallax background wrapper (used in gallery section below)
-function ParallaxBg({ className }: { className: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? ["0%", "0%"] : ["-15%", "15%"]);
-
-  return (
-    <div ref={ref} className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
-      {/* willChange is omitted — Framer Motion adds it automatically while animating */}
-      <motion.div
-        className={className}
-        style={{ y }}
-      />
-    </div>
-  );
-}
 
 export default function HomePageClient({ projects }: { projects: GithubProject[] }) {
   const [selectedImage, setSelectedImage] = useState<{ src: string; alt: string } | null>(null);
@@ -68,7 +60,7 @@ export default function HomePageClient({ projects }: { projects: GithubProject[]
             as="h2"
             className="text-3xl font-bold text-slate-900"
           />
-          <Link href="/proyek" className="text-slate-600 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-sm">Lihat Semua &rarr;</Link>
+          <Link href="/proyek" className="link-underline text-slate-600 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-sm text-sm font-semibold">Lihat Semua &rarr;</Link>
         </motion.div>
         <div className="grid md:grid-cols-3 gap-6">
           {projects.slice(0, 3).map((proyek) => (
@@ -88,7 +80,7 @@ export default function HomePageClient({ projects }: { projects: GithubProject[]
                   <div className="flex items-center justify-between mt-auto pt-4 border-t border-slate-100">
                     <div className="flex gap-1.5 items-center text-slate-500 text-xs font-medium">
                       <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                      {proyek.stargazers_count}
+                      <StarTicker value={proyek.stargazers_count} />
                     </div>
                     <Link href={`/proyek/${proyek.name}`} className="inline-flex items-center text-xs font-semibold text-slate-900 hover:text-slate-600 focus:outline-none rounded transition-colors group-hover:translate-x-1 duration-200">
                       Detail Proyek &rarr;
@@ -117,7 +109,7 @@ export default function HomePageClient({ projects }: { projects: GithubProject[]
             as="h2"
             className="text-3xl font-bold text-slate-900"
           />
-          <Link href="/blog" className="text-slate-600 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-sm">Baca Blog &rarr;</Link>
+          <Link href="/blog" className="link-underline text-slate-600 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-sm text-sm font-semibold">Baca Blog &rarr;</Link>
         </motion.div>
         <div className="grid md:grid-cols-3 gap-6">
           {blogData.slice(0, 3).map((post) => (
@@ -147,8 +139,8 @@ export default function HomePageClient({ projects }: { projects: GithubProject[]
         </motion.div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {temanData.map((teman, i) => (
-            <motion.a key={i} variants={staggerItem} href={teman.link} className="bg-white border border-slate-200 p-4 rounded-xl flex items-center gap-4 hover:border-slate-400 hover:shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">
-              <div className="relative w-12 h-12 rounded-full overflow-hidden bg-slate-100 flex-shrink-0">
+            <motion.a key={i} variants={staggerItem} href={teman.link} className="ambient-friend-card border border-slate-200 p-4 rounded-xl flex items-center gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">
+              <div className="relative w-12 h-12 rounded-full overflow-hidden bg-slate-100 flex-shrink-0 shadow-xs">
                 <Image src={teman.avatar} alt={teman.name} fill sizes="48px" className="object-cover" />
               </div>
               <div>
@@ -163,7 +155,7 @@ export default function HomePageClient({ projects }: { projects: GithubProject[]
       {/* 6. Gallery Section */}
       <FadeInSection id="gallery" className="scroll-mt-24 relative overflow-hidden" stagger>
         {/* Parallax decorative bg */}
-        <ParallaxBg className="absolute inset-0 bg-gradient-to-tl from-slate-100/50 to-transparent rounded-3xl" />
+        <LightweightParallax className="bg-gradient-to-tl from-slate-100/50 to-transparent rounded-3xl" />
 
         <motion.div variants={staggerItem} className="container mx-auto px-4 max-w-6xl flex justify-between items-end mb-8">
           <TextReveal
@@ -171,10 +163,10 @@ export default function HomePageClient({ projects }: { projects: GithubProject[]
             as="h2"
             className="text-3xl font-bold text-slate-900"
           />
-          <Link href="/gallery" className="text-slate-600 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-sm">Lihat Galeri &rarr;</Link>
+          <Link href="/gallery" className="link-underline text-slate-600 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-sm text-sm font-semibold">Lihat Galeri &rarr;</Link>
         </motion.div>
 
-        {/* Mobile: static grid (6 foto) dengan modal lightbox */}
+        {/* Mobile: static grid (6 foto) dengan modal lightbox & cinematic hover overlay */}
         <motion.div variants={staggerItem} className="md:hidden container mx-auto px-4 max-w-6xl pb-8">
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {galleryImages.slice(0, 6).map((img, i) => (
@@ -182,7 +174,7 @@ export default function HomePageClient({ projects }: { projects: GithubProject[]
                 key={i}
                 type="button"
                 onClick={() => setSelectedImage(img)}
-                className="relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 group text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+                className="relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 group text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 shadow-xs border border-slate-200/60"
               >
                 <Image
                   src={img.src}
@@ -191,6 +183,10 @@ export default function HomePageClient({ projects }: { projects: GithubProject[]
                   sizes="(max-width: 640px) 50vw, 33vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-300"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-2.5 flex flex-col justify-end">
+                  <span className="text-[10px] text-white font-medium truncate">📷 35mm f/1.8 · ISO 100</span>
+                  <span className="text-[9px] text-slate-300">Bandung</span>
+                </div>
               </button>
             ))}
           </div>
