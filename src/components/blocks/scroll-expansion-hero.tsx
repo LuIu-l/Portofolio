@@ -32,13 +32,15 @@ export function ScrollExpandMedia({
     offset: ["start start", "end end"],
   });
 
-  const mediaScale = useTransform(scrollYProgress, [0, 0.8], shouldReduceMotion ? [1, 1] : [0.3, 1]);
-  const mediaRadius = useTransform(scrollYProgress, [0, 0.8], shouldReduceMotion ? ["0rem", "0rem"] : ["2rem", "0rem"]);
-  const mediaOpacity = useTransform(scrollYProgress, [0, 0.3, 1], shouldReduceMotion ? [1, 1, 1] : [0, 1, 1]);
+  const mediaScale = useTransform(scrollYProgress, [0, 0.7], shouldReduceMotion ? [1, 1] : [0.35, 1]);
+  const mediaRadius = useTransform(scrollYProgress, [0, 0.7], shouldReduceMotion ? ["0rem", "0rem"] : ["2rem", "0rem"]);
+  const mediaOpacity = useTransform(scrollYProgress, [0, 0.15, 0.8], shouldReduceMotion ? [1, 1, 1] : [0.1, 1, 1]);
 
-  const titleLeftX = useTransform(scrollYProgress, [0, 0.8], shouldReduceMotion ? ["0%", "0%"] : ["0%", "-100%"]);
-  const titleRightX = useTransform(scrollYProgress, [0, 0.8], shouldReduceMotion ? ["0%", "0%"] : ["0%", "100%"]);
-  const titleOpacity = useTransform(scrollYProgress, [0, 0.6], shouldReduceMotion ? [1, 1] : [1, 0]);
+  // Ultra-fast text fade & displacement so text dissolves before the photo scales out to meet it
+  const titleLeftX = useTransform(scrollYProgress, [0, 0.18], shouldReduceMotion ? ["0%", "0%"] : ["0%", "-50%"]);
+  const titleRightX = useTransform(scrollYProgress, [0, 0.18], shouldReduceMotion ? ["0%", "0%"] : ["0%", "50%"]);
+  const titleOpacity = useTransform(scrollYProgress, [0, 0.12], shouldReduceMotion ? [1, 1] : [1, 0]);
+  const hintOpacity = useTransform(scrollYProgress, [0, 0.08], shouldReduceMotion ? [1, 1] : [1, 0]);
 
   const words = title.split(" ");
   const halfIdx = Math.floor(words.length / 2);
@@ -57,28 +59,28 @@ export function ScrollExpandMedia({
         <div className="absolute inset-0 z-0 bg-gradient-to-b from-slate-50/80 to-slate-50" />
 
         {/* Split Title */}
-        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none">
+        <motion.div 
+          style={{ opacity: titleOpacity }}
+          className="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none"
+        >
           <div className="flex gap-2 md:gap-6 overflow-hidden px-4 w-full justify-center items-center flex-wrap">
             <motion.h1 
-              style={{ x: titleLeftX, opacity: titleOpacity }}
+              style={{ x: titleLeftX }}
               className="text-3xl sm:text-4xl md:text-6xl lg:text-8xl font-bold text-slate-900 tracking-tight"
             >
               {leftTitle}
             </motion.h1>
             <motion.h1 
-              style={{ x: titleRightX, opacity: titleOpacity }}
+              style={{ x: titleRightX }}
               className="text-3xl sm:text-4xl md:text-6xl lg:text-8xl font-bold text-slate-400 tracking-tight"
             >
               {rightTitle}
             </motion.h1>
           </div>
-          <motion.p 
-            style={{ opacity: titleOpacity }}
-            className="mt-6 text-base text-slate-500 font-medium tracking-wide"
-          >
+          <p className="mt-6 text-base text-slate-500 font-medium tracking-wide">
             {subtitle}
-          </motion.p>
-        </div>
+          </p>
+        </motion.div>
 
         {/* Expanding media — light shadow, no glow */}
         <motion.div
@@ -114,8 +116,8 @@ export function ScrollExpandMedia({
 
         {/* Scroll Hint */}
         <motion.div 
-          style={{ opacity: titleOpacity }}
-          className="absolute bottom-12 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center text-slate-400"
+          style={{ opacity: hintOpacity }}
+          className="absolute bottom-12 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center text-slate-400 pointer-events-none"
         >
           <span className="text-xs uppercase tracking-widest mb-2 font-medium">{scrollToExpandText}</span>
           <div className="w-[1px] h-10 bg-gradient-to-b from-slate-400 to-transparent" />

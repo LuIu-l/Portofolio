@@ -53,7 +53,7 @@ export const temanData = [
   {
     name: "Kahfi",
     role: "Developer",
-    avatar: "https://github.com/0x6b6679.png",
+    avatar: "https://api.dicebear.com/7.x/identicon/png?seed=kahfi",
     link: "https://github.com/0x6b6679",
   },
 ];

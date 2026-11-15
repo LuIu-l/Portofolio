@@ -61,9 +61,9 @@ export default function Navbar() {
 
   const navBg = isScrolled
     ? isDarkSection
-      ? "bg-white/10 backdrop-blur-md border-b border-white/15 py-4 shadow-none"
-      : "glass py-4 shadow-sm border-b border-slate-200"
-    : "bg-transparent py-6";
+      ? "bg-slate-900/90 backdrop-blur-md border-b border-white/10 py-3.5 shadow-sm"
+      : "bg-white/90 backdrop-blur-md py-3.5 shadow-xs border-b border-slate-200/80"
+    : "bg-transparent py-5";
 
   const logoColor = isDarkSection ? "text-white hover:text-white/80" : "text-slate-900 hover:text-slate-700";
   const linkColor = isDarkSection ? "text-white/80 hover:text-white" : "text-slate-600 hover:text-slate-900";

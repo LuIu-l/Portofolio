@@ -1,21 +1,19 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-interface GlowingCardProps {
+interface GlowingCardProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
   className?: string;
   glowColor?: "primary" | "secondary";
 }
 
-export function GlowingCard({ children, className, glowColor = "primary" }: GlowingCardProps) {
+export function GlowingCard({ children, className, glowColor = "primary", ...props }: GlowingCardProps) {
   return (
-    <motion.div
-      whileHover={{ y: -4, boxShadow: "0 12px 36px rgba(15, 23, 42, 0.10)" }}
-      transition={{ duration: 0.2 }}
+    <div
+      {...props}
       className={cn(
-        "bg-white rounded-xl p-6 border border-slate-200 transition-all duration-300 relative group overflow-hidden shadow-sm",
+        "bg-white rounded-xl p-6 border border-slate-200 transition-all duration-300 ease-out relative group overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/5",
         className
       )}
     >
@@ -29,6 +27,6 @@ export function GlowingCard({ children, className, glowColor = "primary" }: Glow
       <div className="relative z-10">
         {children}
       </div>
-    </motion.div>
+    </div>
   );
 }

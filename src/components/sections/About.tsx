@@ -28,6 +28,25 @@ function ParallaxBg({ className }: { className: string }) {
 }
 
 export default function About() {
+  const skillCategories = [
+    {
+      title: "Frontend & UI",
+      skills: ["React", "Next.js", "Vue.js", "Tailwind CSS"],
+    },
+    {
+      title: "Backend & Language",
+      skills: ["Laravel", "Python"],
+    },
+    {
+      title: "Tools & Environment",
+      skills: ["Git", "Laragon"],
+    },
+    {
+      title: "Creative & Media",
+      skills: ["Adobe Lightroom", "Videografi", "Fotografi"],
+    },
+  ];
+
   return (
     <FadeInSection
       id="about"
@@ -44,53 +63,100 @@ export default function About() {
         />
       </div>
 
-      <div className="grid md:grid-cols-2 gap-8">
-        <motion.div variants={staggerItem}>
+      <div className="grid md:grid-cols-12 gap-8 items-start">
+        {/* Kolom Kiri: Profil & Latar Belakang */}
+        <motion.div variants={staggerItem} className="md:col-span-5">
           <TiltCard className="h-full">
-            <GlowingCard glowColor="primary" className="h-full">
-              <h3 className="text-xl font-bold text-slate-900 mb-4">Profil Singkat</h3>
-              <p className="text-slate-600 mb-6 text-sm md:text-base leading-relaxed">
-                Halo! Saya Alif Ikhwan Aulad Alhafidz seorang Developer dan Fotografer/Videografer pemula.
-              </p>
-              <ul className="space-y-3 text-slate-600 text-sm">
-                <li>🎓 <strong className="text-slate-800">Pendidikan:</strong> SMK Marhas Margahayu</li>
-                <li>⛺ <strong className="text-slate-800">Organisasi:</strong> Pramuka — Hartaka (Bendahara)</li>
-                <li>🤝 <strong className="text-slate-800">Soft Skill:</strong> Kerja Tim, Kreatif, Komunikatif, Adaptif</li>
-                <li>📍 <strong className="text-slate-800">Lokasi:</strong> Bandung, Jawa Barat, Indonesia</li>
-                <li>🌐 <strong className="text-slate-800">Bahasa:</strong> Indonesia (native), Inggris (pasif), Jepang (pasif)</li>
-                <li>🕐 <strong className="text-slate-800">Status:</strong> Terbuka untuk kolaborasi proyek freelance/kerja sama</li>
-                <li>🎬 <strong className="text-slate-800">Minat:</strong> Fotografi &amp; videografi bergaya sinematik — terinspirasi dari dunia film dan movie</li>
-              </ul>
-              
-              <div className="mt-8">
-                <h4 className="text-base font-bold text-slate-900 mb-3 border-b border-slate-200 pb-2">Pencapaian</h4>
-                <ul className="space-y-2 text-slate-600 text-sm">
-                  <li>🏆 Juara 4 — Lomba Kreasi Foto Pramuka</li>
-                  <li>🏆 Lomba IT — (menyusul)</li>
-                  <li>🏆 Lomba Pramuka — (menyusul)</li>
-                </ul>
+            <GlowingCard glowColor="primary" className="h-full flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-bold text-slate-900 tracking-tight">Profil Singkat</h3>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    Open to collaborate
+                  </span>
+                </div>
+
+                <p className="text-slate-600 text-sm md:text-base leading-relaxed mb-6">
+                  Saya Alif Ikhwan Aulad Alhafidz, seorang Developer yang berfokus membangun antarmuka web modern serta praktisi visual di bidang fotografi dan videografi sinematik.
+                </p>
+
+                <div className="space-y-3 border-t border-slate-100 pt-5 text-sm text-slate-600">
+                  <div className="flex justify-between py-1 border-b border-slate-50">
+                    <span className="text-slate-500 font-medium">Pendidikan</span>
+                    <span className="text-slate-800 text-right font-medium">SMK Marhas Margahayu</span>
+                  </div>
+                  <div className="flex justify-between py-1 border-b border-slate-50">
+                    <span className="text-slate-500 font-medium">Lokasi</span>
+                    <span className="text-slate-800 font-medium">Bandung, Indonesia</span>
+                  </div>
+                  <div className="flex justify-between py-1 border-b border-slate-50">
+                    <span className="text-slate-500 font-medium">Organisasi</span>
+                    <span className="text-slate-800 font-medium">Pramuka — Hartaka (Bendahara)</span>
+                  </div>
+                  <div className="flex justify-between py-1">
+                    <span className="text-slate-500 font-medium">Fokus Kreatif</span>
+                    <span className="text-slate-800 font-medium">Sinematik &amp; Storytelling</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-8 pt-5 border-t border-slate-100">
+                <h4 className="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-3">Pencapaian</h4>
+                <div className="bg-slate-50/80 rounded-lg p-3 border border-slate-100">
+                  <p className="text-xs font-semibold text-slate-800">Juara 4 — Lomba Kreasi Foto Pramuka</p>
+                  <p className="text-[11px] text-slate-500 mt-0.5">Kompetisi karya visual fotografi</p>
+                </div>
               </div>
             </GlowingCard>
           </TiltCard>
         </motion.div>
 
-        <motion.div variants={staggerItem}>
+        {/* Kolom Kanan: Keahlian & Tools Terorganisir */}
+        <motion.div variants={staggerItem} className="md:col-span-7">
           <TiltCard className="h-full">
             <GlowingCard glowColor="secondary" className="h-full">
-              <h3 className="text-xl font-bold text-slate-900 mb-4">Keahlian &amp; Tools</h3>
-              <div className="space-y-4">
+              <div className="mb-6">
+                <h3 className="text-xl font-bold text-slate-900 tracking-tight">Keahlian &amp; Tools</h3>
+                <p className="text-xs text-slate-500 mt-1">
+                  Teknologi, bahasa pemrograman, dan alat produksi yang saya gunakan dalam pengerjaan proyek.
+                </p>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                {skillCategories.map((cat) => (
+                  <div
+                    key={cat.title}
+                    className="p-4 rounded-xl bg-slate-50/70 border border-slate-100 hover:border-slate-200 transition-colors"
+                  >
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                      {cat.title}
+                    </h4>
+                    <div className="flex flex-wrap gap-1.5">
+                      {cat.skills.map((skill) => (
+                        <span
+                          key={skill}
+                          className="px-2.5 py-1 text-xs font-medium text-slate-700 bg-white rounded-md border border-slate-200/80 shadow-xs transition-transform duration-150 hover:-translate-y-0.5"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-6 p-4 rounded-xl bg-slate-900 text-slate-50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div>
-                  <strong className="text-slate-800 text-sm">Desain/Prototyping:</strong>
-                  <p className="text-slate-600 text-sm mt-1">Figma, Balsamiq, Canva</p>
+                  <p className="text-xs font-semibold text-slate-200">Tertarik berkolaborasi atau mendiskusikan proyek?</p>
+                  <p className="text-[11px] text-slate-400 mt-0.5">Terbuka untuk pekerjaan web development dan kebutuhan visual.</p>
                 </div>
-                <div>
-                  <strong className="text-slate-800 text-sm">Development:</strong>
-                  <p className="text-slate-600 text-sm mt-1">Laravel, Vue.js, Git, Laragon, Next.js, Tailwind</p>
-                </div>
-                <div>
-                  <strong className="text-slate-800 text-sm">Fotografi/Videografi:</strong>
-                  <p className="text-slate-600 text-sm mt-1">Adobe Lightroom, Videografi, Fotografi</p>
-                </div>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center text-xs font-medium px-3.5 py-1.5 rounded-lg bg-white text-slate-900 hover:bg-slate-100 transition-colors shrink-0"
+                >
+                  Hubungi Saya
+                </a>
               </div>
             </GlowingCard>
           </TiltCard>

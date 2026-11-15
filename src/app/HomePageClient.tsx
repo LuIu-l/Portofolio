@@ -13,8 +13,9 @@ import { TextReveal } from "@/components/ui/TextReveal";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { staggerItem } from "@/lib/animations";
-import { useRef } from "react";
+import { useState, useRef } from "react";
 import { GithubProject } from "@/lib/github";
+import { ImageLightbox } from "@/components/ui/ImageLightbox";
 
 const VelocityGallery = dynamic(() => import("@/components/ui/VelocityGallery").then(mod => mod.VelocityGallery), {
   ssr: false,
@@ -50,6 +51,7 @@ function ParallaxBg({ className }: { className: string }) {
 }
 
 export default function HomePageClient({ projects }: { projects: GithubProject[] }) {
+  const [selectedImage, setSelectedImage] = useState<{ src: string; alt: string } | null>(null);
   return (
     <div className="flex flex-col gap-24 pb-24">
       <Hero />
@@ -173,19 +175,24 @@ export default function HomePageClient({ projects }: { projects: GithubProject[]
           <Link href="/gallery" className="text-slate-600 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-sm">Lihat Galeri &rarr;</Link>
         </motion.div>
 
-        {/* Mobile: static grid (6 foto) */}
+        {/* Mobile: static grid (6 foto) dengan modal lightbox */}
         <motion.div variants={staggerItem} className="md:hidden container mx-auto px-4 max-w-6xl pb-8">
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {galleryImages.slice(0, 6).map((img, i) => (
-              <div key={i} className="relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-100">
+              <button
+                key={i}
+                type="button"
+                onClick={() => setSelectedImage(img)}
+                className="relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 group text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+              >
                 <Image
                   src={img.src}
                   alt={img.alt}
                   fill
                   sizes="(max-width: 640px) 50vw, 33vw"
-                  className="object-cover"
+                  className="object-cover group-hover:scale-105 transition-transform duration-300"
                 />
-              </div>
+              </button>
             ))}
           </div>
         </motion.div>
@@ -198,6 +205,13 @@ export default function HomePageClient({ projects }: { projects: GithubProject[]
 
       {/* 7. Contact Section */}
       <Contact />
+
+      {/* Image Lightbox Modal */}
+      <ImageLightbox
+        isOpen={Boolean(selectedImage)}
+        onClose={() => setSelectedImage(null)}
+        image={selectedImage}
+      />
     </div>
   );
 }

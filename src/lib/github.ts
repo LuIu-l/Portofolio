@@ -20,6 +20,13 @@ const REPO_HOMEPAGE_OVERRIDES: Record<string, string | null> = {
   'komunitasai': null, // Komunitas hanya diarahkan ke GitHub
 };
 
+// Curated description fallback jika deskripsi dari GitHub kosong
+const REPO_DESCRIPTION_OVERRIDES: Record<string, string> = {
+  'Sppg-sistem': 'Sistem manajemen pembayaran SPP terpadu berbasis web dengan pencatatan otomatis, autentikasi multi-role, dan pelaporan keuangan real-time.',
+  'Pantau-dana': 'Aplikasi transparansi & monitoring kas berbasis web untuk pencatatan transaksi masuk/keluar secara akuntabel dan ringkas.',
+  'komunitasai': 'Ruang kolaborasi dan repositori kurasi untuk eksplorasi teknologi Artificial Intelligence, tools modern, dan implementasinya.',
+};
+
 export async function getGithubProjects(): Promise<GithubProject[]> {
   const results = await Promise.all(
     FEATURED_REPOS.map(async (repoName) => {
@@ -61,9 +68,11 @@ export async function getGithubProject(repoName: string): Promise<GithubProject 
 
     const data = await res.json();
     const hasOverride = repoName in REPO_HOMEPAGE_OVERRIDES;
+    const defaultDesc = REPO_DESCRIPTION_OVERRIDES[repoName] || "Proyek open source yang dikembangkan untuk memecahkan kebutuhan praktis.";
+
     return {
       name: data.name,
-      description: data.description || "Tidak ada deskripsi.",
+      description: data.description || defaultDesc,
       html_url: data.html_url,
       homepage: hasOverride ? REPO_HOMEPAGE_OVERRIDES[repoName] : (data.homepage || null),
       language: data.language || null,
