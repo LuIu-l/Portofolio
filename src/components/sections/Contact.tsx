@@ -57,13 +57,13 @@ export default function Contact() {
     }
   };
 
-  const inputClass = "w-full bg-white border border-slate-200 rounded-lg px-4 py-2.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900 transition-colors text-sm";
+  const inputClass = "w-full bg-white border border-slate-200 rounded-lg px-4 py-2.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900 transition-colors text-base sm:text-sm";
 
   return (
     <FadeInSection id="contact" className="container mx-auto px-4 max-w-4xl scroll-mt-24">
-      <div className="bg-white rounded-2xl p-8 md:p-12 border border-slate-200 shadow-sm">
-        <div className="text-center mb-10">
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-3">Punya Proyek atau Ide?</h2>
+      <div className="bg-white rounded-2xl p-5 sm:p-8 md:p-12 border border-slate-200 shadow-sm">
+        <div className="text-center mb-8 sm:mb-10">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mb-3">Punya Proyek atau Ide?</h2>
           <p className="text-slate-500">
             Yuk kolaborasi! Saya selalu terbuka untuk kesempatan baru, baik di bidang development maupun dokumentasi visual.
           </p>

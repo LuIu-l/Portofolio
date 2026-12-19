@@ -72,23 +72,23 @@ export default async function BlogDetail({ params }: { params: Promise<{ slug: s
   return (
     <div className="bg-white min-h-screen">
       {/* Hero Header */}
-      <div className="bg-slate-50 border-b border-slate-200 pt-32 pb-12">
+      <div className="bg-slate-50 border-b border-slate-200 pt-24 sm:pt-32 pb-10 sm:pb-12">
         <div className="container mx-auto px-4 max-w-3xl">
           <Link
             href="/blog"
-            className="inline-flex items-center text-sm text-slate-500 hover:text-slate-900 transition-colors mb-8 gap-1"
+            className="inline-flex items-center text-sm text-slate-500 hover:text-slate-900 transition-colors mb-6 sm:mb-8 gap-1"
           >
             ← Kembali ke Blog
           </Link>
-          <div className="flex items-center gap-3 text-xs text-slate-500 uppercase tracking-wider mb-4">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs text-slate-500 uppercase tracking-wider mb-4">
             <span>{post.date}</span>
             <span>·</span>
             <span>{post.readingTime} baca</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-slate-900 leading-tight mb-4">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 leading-tight mb-4 break-words">
             {post.title}
           </h1>
-          <p className="text-slate-600 text-lg leading-relaxed">
+          <p className="text-slate-600 text-base sm:text-lg leading-relaxed break-words">
             {post.excerpt}
           </p>
         </div>
@@ -96,11 +96,11 @@ export default async function BlogDetail({ params }: { params: Promise<{ slug: s
 
       {/* Article Body */}
       <FadeInSection>
-        <article className="container mx-auto px-4 max-w-3xl py-16">
+        <article className="container mx-auto px-4 max-w-3xl py-10 sm:py-16 break-words">
           {post.content.map((block, i) => renderContent(block, i))}
 
           {/* Footer */}
-          <div className="mt-16 pt-8 border-t border-slate-200 flex items-center justify-between">
+          <div className="mt-12 sm:mt-16 pt-8 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
             <Link
               href="/blog"
               className="text-sm font-medium text-slate-900 hover:text-slate-600 transition-colors"

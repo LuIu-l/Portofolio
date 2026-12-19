@@ -48,7 +48,7 @@ const galleryImages = galleryData.map((item) => ({
 export default function HomePageClient({ projects }: { projects: GithubProject[] }) {
   const [selectedImage, setSelectedImage] = useState<{ src: string; alt: string } | null>(null);
   return (
-    <div className="flex flex-col gap-24 pb-24">
+    <div className="flex flex-col gap-16 sm:gap-24 pb-16 sm:pb-24 overflow-x-clip">
       <Hero />
 
       {/* 2. About Section */}
@@ -56,11 +56,11 @@ export default function HomePageClient({ projects }: { projects: GithubProject[]
 
       {/* 3. Proyek Section */}
       <FadeInSection id="proyek" className="container mx-auto px-4 max-w-6xl scroll-mt-24" stagger>
-        <motion.div variants={staggerItem} className="flex justify-between items-end mb-8">
+        <motion.div variants={staggerItem} className="flex flex-wrap justify-between items-end gap-2 mb-6 sm:mb-8">
           <TextReveal
             text="Proyek Pilihan"
             as="h2"
-            className="text-3xl font-bold text-slate-900"
+            className="text-2xl sm:text-3xl font-bold text-slate-900"
           />
           <Link href="/proyek" className="group inline-flex items-center gap-1 text-slate-600 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-sm text-sm font-semibold">
             <span>Lihat Semua</span>
@@ -113,8 +113,8 @@ export default function HomePageClient({ projects }: { projects: GithubProject[]
 
       {/* 4. Blog Section — Editorial Layout */}
       <section id="blog" className="container mx-auto px-4 max-w-6xl scroll-mt-24">
-        <div className="flex justify-between items-end mb-8">
-          <h2 className="text-3xl font-bold text-slate-900">Tulisan Terbaru</h2>
+        <div className="flex flex-wrap justify-between items-end gap-2 mb-6 sm:mb-8">
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">Tulisan Terbaru</h2>
           <Link href="/blog" className="group inline-flex items-center gap-1 text-slate-600 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-sm text-sm font-semibold">
             <span>Baca Blog</span>
             <span aria-hidden="true" className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200">&rarr;</span>
@@ -127,8 +127,8 @@ export default function HomePageClient({ projects }: { projects: GithubProject[]
                 <time className="md:col-span-3 text-xs font-medium text-slate-400 uppercase tracking-wider">
                   {post.date}
                 </time>
-                <div className="md:col-span-9">
-                  <h3 className="text-lg font-bold text-slate-900 group-hover:text-slate-600 transition-colors leading-snug mb-2">
+                <div className="md:col-span-9 min-w-0">
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-slate-600 transition-colors leading-snug mb-2 break-words">
                     {post.title}
                   </h3>
                   <p className="text-slate-600 text-sm leading-relaxed line-clamp-2 mb-3">
@@ -175,11 +175,11 @@ export default function HomePageClient({ projects }: { projects: GithubProject[]
         {/* Parallax decorative bg */}
         <LightweightParallax className="bg-gradient-to-tl from-slate-100/50 to-transparent rounded-3xl" />
 
-        <motion.div variants={staggerItem} className="container mx-auto px-4 max-w-6xl flex justify-between items-end mb-8">
+        <motion.div variants={staggerItem} className="container mx-auto px-4 max-w-6xl flex flex-wrap justify-between items-end gap-2 mb-6 sm:mb-8">
           <TextReveal
             text="Galeri Visual"
             as="h2"
-            className="text-3xl font-bold text-slate-900"
+            className="text-2xl sm:text-3xl font-bold text-slate-900"
           />
           <Link href="/gallery" className="group inline-flex items-center gap-1 text-slate-600 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-sm text-sm font-semibold">
             <span>Lihat Galeri</span>

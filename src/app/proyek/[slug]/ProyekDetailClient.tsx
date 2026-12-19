@@ -17,7 +17,7 @@ export default function ProyekDetailClient({ project }: { project: GithubProject
         <a href="/proyek" className="text-slate-500 hover:text-slate-900 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-sm mb-4 inline-block">
           &larr; Kembali ke Proyek
         </a>
-        <h1 className="text-4xl font-bold text-slate-900 mb-4">{project.name}</h1>
+        <h1 className="text-2xl sm:text-4xl font-bold text-slate-900 mb-4 break-words">{project.name}</h1>
         <div className="flex flex-wrap gap-3 mb-6">
           {project.language && (
             <span className="px-3 py-1 bg-slate-900 text-white text-xs font-semibold rounded-full">
@@ -50,9 +50,9 @@ export default function ProyekDetailClient({ project }: { project: GithubProject
         )}
       </div>
 
-      <GlowingCard className="p-8 mb-8">
-        <h2 className="text-2xl font-bold text-slate-900 mb-4">Deskripsi</h2>
-        <p className="text-slate-600 leading-relaxed mb-6 whitespace-pre-wrap">{project.description}</p>
+      <GlowingCard className="p-5 sm:p-8 mb-8">
+        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-4">Deskripsi</h2>
+        <p className="text-slate-600 leading-relaxed mb-6 whitespace-pre-wrap break-words">{project.description}</p>
         
         <div className="flex flex-wrap gap-4 mt-8 pt-6 border-t border-slate-100">
           <a

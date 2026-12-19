@@ -32,7 +32,7 @@ export default function NotFound() {
 
   return (
     <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center px-4 py-12">
-      <div className="relative w-full max-w-2xl border border-slate-200/80 bg-white/70 rounded-2xl p-6 sm:p-10 md:p-12">
+      <div className="relative w-full max-w-2xl border border-slate-200/80 bg-white/70 rounded-2xl p-5 sm:p-10 md:p-12">
         {/* Viewfinder Corner Brackets */}
         <span aria-hidden="true" className="absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-slate-900/70" />
         <span aria-hidden="true" className="absolute top-3 right-3 w-4 h-4 border-t-2 border-r-2 border-slate-900/70" />
@@ -40,7 +40,7 @@ export default function NotFound() {
         <span aria-hidden="true" className="absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 border-slate-900/70" />
 
         {/* Technical HUD */}
-        <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 uppercase tracking-wider mb-8">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-500 uppercase tracking-wider mb-6 sm:mb-8">
           <div className="flex items-center gap-3">
             <span>ERR 404</span>
             <span>{mode}</span>
@@ -67,7 +67,7 @@ export default function NotFound() {
           <p className="text-xs font-mono uppercase tracking-[0.2em] text-slate-400 mb-3">
             Frame Tidak Ditemukan
           </p>
-          <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 tracking-tight mb-4">
+          <h1 className="text-2xl sm:text-5xl font-bold text-slate-900 tracking-tight mb-4">
             404 — Di Luar Fokus
           </h1>
           <p className="text-slate-600 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
@@ -89,7 +89,7 @@ export default function NotFound() {
               value={focusValue}
               onChange={handleSliderChange}
               aria-label="Focus ring slider"
-              className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900"
+              className="w-full h-3 sm:h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900"
             />
             <motion.button
               type="button"

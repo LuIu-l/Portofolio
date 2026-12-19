@@ -380,7 +380,7 @@ export default function GuestbookClient() {
                       maxLength={50}
                       placeholder="Nama Anda"
                       required
-                      className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900 transition-colors text-sm"
+                      className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900 transition-colors text-base sm:text-sm"
                     />
                   </div>
 
@@ -401,7 +401,7 @@ export default function GuestbookClient() {
                       maxLength={300}
                       placeholder="Tulis sapaan, masukan, atau jejak..."
                       required
-                      className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900 transition-colors text-sm"
+                      className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900 transition-colors text-base sm:text-sm"
                     />
                   </div>
 
@@ -492,10 +492,10 @@ export default function GuestbookClient() {
                       const isReplying = replyingTo === entry.id;
 
                       return (
-                        <article key={entry.id} className="py-5">
-                          <div className="flex items-baseline justify-between gap-4 mb-1.5">
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <h3 className="text-sm font-bold text-slate-900">{entry.name}</h3>
+                        <article key={entry.id} className="py-5 min-w-0">
+                          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-1.5">
+                            <div className="flex items-center gap-2 flex-wrap min-w-0">
+                              <h3 className="text-sm font-bold text-slate-900 break-words">{entry.name}</h3>
                               {entry.isAuthor && <AuthorBadge />}
                             </div>
                             <time className="text-[11px] font-mono text-slate-400 shrink-0">
@@ -503,7 +503,7 @@ export default function GuestbookClient() {
                             </time>
                           </div>
 
-                          <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-line">
+                          <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-line break-words">
                             {entry.message}
                           </p>
 
@@ -559,7 +559,7 @@ export default function GuestbookClient() {
                           {isReplying && (
                             <form
                               onSubmit={(e) => handleReplySubmit(e, entry.id)}
-                              className="mt-4 pl-4 border-l-2 border-slate-200 space-y-3"
+                              className="mt-4 pl-3 sm:pl-4 border-l-2 border-slate-200 space-y-3"
                             >
                               <input
                                 type="text"
@@ -579,7 +579,7 @@ export default function GuestbookClient() {
                                   maxLength={50}
                                   placeholder="Nama Anda"
                                   required
-                                  className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900"
+                                  className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-base sm:text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900"
                                 />
                               </div>
                               <div>
@@ -590,7 +590,7 @@ export default function GuestbookClient() {
                                   maxLength={300}
                                   placeholder="Tulis balasan..."
                                   required
-                                  className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900"
+                                  className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-base sm:text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900"
                                 />
                                 <div className="flex items-center justify-between mt-2 gap-2">
                                   <div className="flex items-center gap-2">
@@ -623,12 +623,12 @@ export default function GuestbookClient() {
 
                           {/* 1-Level Replies List */}
                           {replies.length > 0 && (
-                            <div className="mt-4 pl-4 border-l border-slate-200 space-y-3">
+                            <div className="mt-4 pl-3 sm:pl-4 border-l border-slate-200 space-y-3">
                               {replies.map((reply) => (
-                                <div key={reply.id} className="pt-1">
-                                  <div className="flex items-baseline justify-between gap-3 mb-1">
-                                    <div className="flex items-center gap-2 flex-wrap">
-                                      <span className="text-xs font-bold text-slate-900">
+                                <div key={reply.id} className="pt-1 min-w-0">
+                                  <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-1">
+                                    <div className="flex items-center gap-2 flex-wrap min-w-0">
+                                      <span className="text-xs font-bold text-slate-900 break-words">
                                         {reply.name}
                                       </span>
                                       {reply.isAuthor && <AuthorBadge />}
@@ -669,7 +669,7 @@ export default function GuestbookClient() {
                                       </time>
                                     </div>
                                   </div>
-                                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line">
+                                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line break-words">
                                     {reply.message}
                                   </p>
                                 </div>
