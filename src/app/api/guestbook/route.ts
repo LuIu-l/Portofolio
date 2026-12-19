@@ -1,11 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getRedisClient } from "@/lib/redis";
 
+export interface GuestbookReply {
+  id: string;
+  name: string;
+  message: string;
+  createdAt: string;
+  isAuthor?: boolean;
+}
+
 export interface GuestbookEntry {
   id: string;
   name: string;
   message: string;
   createdAt: string;
+  isAuthor?: boolean;
+  replies?: GuestbookReply[];
 }
 
 const ENTRIES_KEY = "guestbook:entries";
@@ -17,8 +27,24 @@ export async function GET() {
   }
 
   try {
-    const raw = await redis.lrange<GuestbookEntry>(ENTRIES_KEY, 0, 49);
-    return NextResponse.json({ configured: true, entries: raw || [] });
+    const rawEntries = (await redis.lrange<GuestbookEntry>(ENTRIES_KEY, 0, 49)) || [];
+
+    if (rawEntries.length === 0) {
+      return NextResponse.json({ configured: true, entries: [] });
+    }
+
+    const pipeline = redis.pipeline();
+    for (const entry of rawEntries) {
+      pipeline.lrange<GuestbookReply>(`guestbook:replies:${entry.id}`, 0, 49);
+    }
+    const repliesResults = await pipeline.exec<GuestbookReply[][]>();
+
+    const entries: GuestbookEntry[] = rawEntries.map((entry, idx) => ({
+      ...entry,
+      replies: Array.isArray(repliesResults?.[idx]) ? repliesResults[idx] : [],
+    }));
+
+    return NextResponse.json({ configured: true, entries });
   } catch (error) {
     console.error("Guestbook GET error:", error);
     return NextResponse.json(
@@ -48,6 +74,8 @@ export async function POST(req: NextRequest) {
 
     const name = typeof body.name === "string" ? body.name.trim() : "";
     const message = typeof body.message === "string" ? body.message.trim() : "";
+    const parentId = typeof body.parentId === "string" ? body.parentId.trim() : "";
+    const adminKey = typeof body.adminKey === "string" ? body.adminKey.trim() : "";
 
     if (name.length < 2 || name.length > 50) {
       return NextResponse.json(
@@ -63,36 +91,86 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Rate limit: max 3 messages per 10 minutes per IP
-    const forwardedFor = req.headers.get("x-forwarded-for");
-    const ip = forwardedFor ? forwardedFor.split(",")[0].trim() : "unknown";
-    const rlKey = `guestbook:rl:${ip}`;
-
-    const count = await redis.incr(rlKey);
-    if (count === 1) {
-      await redis.expire(rlKey, 600);
-    }
-    if (count > 3) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Terlalu banyak pesan dalam waktu singkat. Silakan coba lagi dalam beberapa menit.",
-        },
-        { status: 429 }
-      );
+    // Verify "Raja Jawa" owner badge
+    let isAuthor = false;
+    if (adminKey.length > 0) {
+      const serverAdminKey = process.env.GUESTBOOK_ADMIN_KEY;
+      if (!serverAdminKey || adminKey !== serverAdminKey) {
+        return NextResponse.json(
+          { success: false, message: "Kunci Mode Pemilik tidak valid." },
+          { status: 401 }
+        );
+      }
+      isAuthor = true;
     }
 
+    // Rate limit for regular visitors (bypassed for verified owner)
+    if (!isAuthor) {
+      const forwardedFor = req.headers.get("x-forwarded-for");
+      const ip = forwardedFor ? forwardedFor.split(",")[0].trim() : "unknown";
+      const rlKey = `guestbook:rl:${ip}`;
+
+      const count = await redis.incr(rlKey);
+      if (count === 1) {
+        await redis.expire(rlKey, 600);
+      }
+      if (count > 3) {
+        return NextResponse.json(
+          {
+            success: false,
+            message: "Terlalu banyak pesan dalam waktu singkat. Silakan coba lagi dalam beberapa menit.",
+          },
+          { status: 429 }
+        );
+      }
+    }
+
+    const newId = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const createdAt = new Date().toISOString();
+
+    // 1-Level Reply Mode
+    if (parentId.length > 0) {
+      const existingEntries = (await redis.lrange<GuestbookEntry>(ENTRIES_KEY, 0, 199)) || [];
+      const parentExists = existingEntries.some((item) => item.id === parentId);
+
+      if (!parentExists) {
+        return NextResponse.json(
+          { success: false, message: "Pesan induk tidak ditemukan." },
+          { status: 404 }
+        );
+      }
+
+      const reply: GuestbookReply = {
+        id: newId,
+        name,
+        message,
+        createdAt,
+        ...(isAuthor ? { isAuthor: true } : {}),
+      };
+
+      const replyKey = `guestbook:replies:${parentId}`;
+      await redis.rpush(replyKey, reply);
+      await redis.ltrim(replyKey, -50, -1);
+
+      return NextResponse.json({ success: true, reply, parentId }, { status: 201 });
+    }
+
+    // Main Entry Mode
     const entry: GuestbookEntry = {
-      id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      id: newId,
       name,
       message,
-      createdAt: new Date().toISOString(),
+      createdAt,
+      ...(isAuthor ? { isAuthor: true } : {}),
     };
 
     await redis.lpush(ENTRIES_KEY, entry);
     await redis.ltrim(ENTRIES_KEY, 0, 199);
 
-    return NextResponse.json({ success: true, entry }, { status: 201 });
+    return NextResponse.json(
+      { success: true, entry: { ...entry, replies: [] } },
+      { status: 201 }
+    );
   } catch (error) {
     console.error("Guestbook POST error:", error);
     return NextResponse.json(

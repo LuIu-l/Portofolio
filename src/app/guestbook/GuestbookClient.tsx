@@ -4,17 +4,28 @@ import { useState, useEffect } from "react";
 import Giscus from "@giscus/react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
+interface GuestbookReply {
+  id: string;
+  name: string;
+  message: string;
+  createdAt: string;
+  isAuthor?: boolean;
+}
+
 interface GuestbookEntry {
   id: string;
   name: string;
   message: string;
   createdAt: string;
+  isAuthor?: boolean;
+  replies?: GuestbookReply[];
 }
 
 const REPO = (process.env.NEXT_PUBLIC_GISCUS_REPO || "LuIu-l/Portofolio") as `${string}/${string}`;
 const REPO_ID = process.env.NEXT_PUBLIC_GISCUS_REPO_ID || "";
 const CATEGORY = process.env.NEXT_PUBLIC_GISCUS_CATEGORY || "General";
 const CATEGORY_ID = process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID || "";
+const ADMIN_STORAGE_KEY = "guestbook_admin_key";
 
 function formatDateId(iso: string) {
   try {
@@ -30,6 +41,14 @@ function formatDateId(iso: string) {
   }
 }
 
+function AuthorBadge() {
+  return (
+    <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold tracking-wide uppercase bg-amber-100 text-amber-900 border border-amber-300/80">
+      Raja Jawa
+    </span>
+  );
+}
+
 export default function GuestbookClient() {
   const shouldReduceMotion = useReducedMotion();
   const [activeTab, setActiveTab] = useState<"custom" | "github">("custom");
@@ -43,7 +62,32 @@ export default function GuestbookClient() {
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
+  // Owner Mode ("Raja Jawa") state
+  const [showOwnerInput, setShowOwnerInput] = useState(false);
+  const [adminKey, setAdminKey] = useState("");
+  const [ownerActive, setOwnerActive] = useState(false);
+
+  // 1-Level Reply state
+  const [replyingTo, setReplyingTo] = useState<string | null>(null);
+  const [replyName, setReplyName] = useState("");
+  const [replyMessage, setReplyMessage] = useState("");
+  const [replyWebsite, setReplyWebsite] = useState(""); // honeypot
+  const [replySubmitting, setReplySubmitting] = useState(false);
+  const [replyFeedback, setReplyFeedback] = useState<string | null>(null);
+
   const isGiscusConfigured = Boolean(REPO_ID && CATEGORY_ID);
+
+  useEffect(() => {
+    try {
+      const savedKey = sessionStorage.getItem(ADMIN_STORAGE_KEY);
+      if (savedKey) {
+        setAdminKey(savedKey);
+        setOwnerActive(true);
+      }
+    } catch {
+      // sessionStorage unavailable
+    }
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -66,6 +110,29 @@ export default function GuestbookClient() {
       cancelled = true;
     };
   }, []);
+
+  const handleSaveAdminKey = () => {
+    const trimmed = adminKey.trim();
+    if (!trimmed) return;
+    try {
+      sessionStorage.setItem(ADMIN_STORAGE_KEY, trimmed);
+    } catch {
+      // ignore
+    }
+    setOwnerActive(true);
+    setShowOwnerInput(false);
+  };
+
+  const handleClearAdminKey = () => {
+    try {
+      sessionStorage.removeItem(ADMIN_STORAGE_KEY);
+    } catch {
+      // ignore
+    }
+    setAdminKey("");
+    setOwnerActive(false);
+    setShowOwnerInput(false);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -92,6 +159,7 @@ export default function GuestbookClient() {
           name: trimmedName,
           message: trimmedMessage,
           website,
+          ...(ownerActive && adminKey ? { adminKey } : {}),
         }),
       });
       const data = await res.json();
@@ -110,6 +178,61 @@ export default function GuestbookClient() {
       setFeedback({ type: "error", text: "Terjadi kesalahan jaringan. Coba lagi nanti." });
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const handleReplySubmit = async (e: React.FormEvent, parentId: string) => {
+    e.preventDefault();
+    setReplyFeedback(null);
+
+    const trimmedName = replyName.trim();
+    const trimmedMessage = replyMessage.trim();
+
+    if (trimmedName.length < 2 || trimmedName.length > 50) {
+      setReplyFeedback("Nama harus terdiri dari 2 hingga 50 karakter.");
+      return;
+    }
+    if (trimmedMessage.length < 3 || trimmedMessage.length > 300) {
+      setReplyFeedback("Balasan harus terdiri dari 3 hingga 300 karakter.");
+      return;
+    }
+
+    setReplySubmitting(true);
+    try {
+      const res = await fetch("/api/guestbook", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: trimmedName,
+          message: trimmedMessage,
+          website: replyWebsite,
+          parentId,
+          ...(ownerActive && adminKey ? { adminKey } : {}),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        setReplyFeedback(data.message || "Gagal mengirim balasan.");
+        return;
+      }
+
+      if (data.reply) {
+        setEntries((prev) =>
+          prev.map((item) =>
+            item.id === parentId
+              ? { ...item, replies: [...(item.replies || []), data.reply] }
+              : item
+          )
+        );
+      }
+      setReplyName("");
+      setReplyMessage("");
+      setReplyWebsite("");
+      setReplyingTo(null);
+    } catch {
+      setReplyFeedback("Terjadi kesalahan jaringan. Coba lagi nanti.");
+    } finally {
+      setReplySubmitting(false);
     }
   };
 
@@ -178,7 +301,7 @@ export default function GuestbookClient() {
               </div>
             ) : (
               <div className="space-y-10">
-                {/* Minimalist Form */}
+                {/* Minimalist Main Form */}
                 <form onSubmit={handleSubmit} className="space-y-4">
                   {/* Hidden Honeypot */}
                   <input
@@ -230,18 +353,42 @@ export default function GuestbookClient() {
                   </div>
 
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <motion.button
-                      type="submit"
-                      disabled={submitting}
-                      whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
-                      className={`px-5 py-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                        submitting
-                          ? "bg-slate-300 text-slate-500 cursor-not-allowed"
-                          : "bg-slate-900 hover:bg-slate-800 text-white"
-                      }`}
-                    >
-                      {submitting ? "Mengirim..." : "Kirim Pesan"}
-                    </motion.button>
+                    <div className="flex items-center gap-3">
+                      <motion.button
+                        type="submit"
+                        disabled={submitting}
+                        whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+                        className={`px-5 py-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                          submitting
+                            ? "bg-slate-300 text-slate-500 cursor-not-allowed"
+                            : "bg-slate-900 hover:bg-slate-800 text-white"
+                        }`}
+                      >
+                        {submitting ? "Mengirim..." : "Kirim Pesan"}
+                      </motion.button>
+
+                      {/* Subtle Owner Mode Trigger */}
+                      {ownerActive ? (
+                        <div className="inline-flex items-center gap-2 text-[11px] text-amber-900 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded">
+                          <span className="font-medium">Mode Pemilik aktif</span>
+                          <button
+                            type="button"
+                            onClick={handleClearAdminKey}
+                            className="underline hover:text-slate-900 cursor-pointer"
+                          >
+                            Keluar
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setShowOwnerInput((prev) => !prev)}
+                          className="text-[11px] text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
+                        >
+                          Mode Pemilik
+                        </button>
+                      )}
+                    </div>
 
                     <div aria-live="polite" className="text-xs">
                       {feedback && (
@@ -251,6 +398,27 @@ export default function GuestbookClient() {
                       )}
                     </div>
                   </div>
+
+                  {/* Hidden-by-default Owner Key Input */}
+                  {showOwnerInput && !ownerActive && (
+                    <div className="flex items-center gap-2 pt-2">
+                      <input
+                        type="password"
+                        value={adminKey}
+                        onChange={(e) => setAdminKey(e.target.value)}
+                        placeholder="Masukkan kunci pemilik..."
+                        aria-label="Kunci Mode Pemilik"
+                        className="w-full max-w-xs bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleSaveAdminKey}
+                        className="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800 cursor-pointer"
+                      >
+                        Aktifkan
+                      </button>
+                    </div>
+                  )}
                 </form>
 
                 {/* Editorial Message List */}
@@ -260,19 +428,135 @@ export default function GuestbookClient() {
                       Belum ada pesan. Jadilah yang pertama menulis di buku tamu!
                     </p>
                   ) : (
-                    entries.map((entry) => (
-                      <article key={entry.id} className="py-5">
-                        <div className="flex items-baseline justify-between gap-4 mb-1.5">
-                          <h3 className="text-sm font-bold text-slate-900">{entry.name}</h3>
-                          <time className="text-[11px] font-mono text-slate-400 shrink-0">
-                            {formatDateId(entry.createdAt)}
-                          </time>
-                        </div>
-                        <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-line">
-                          {entry.message}
-                        </p>
-                      </article>
-                    ))
+                    entries.map((entry) => {
+                      const replies = entry.replies || [];
+                      const isReplying = replyingTo === entry.id;
+
+                      return (
+                        <article key={entry.id} className="py-5">
+                          <div className="flex items-baseline justify-between gap-4 mb-1.5">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <h3 className="text-sm font-bold text-slate-900">{entry.name}</h3>
+                              {entry.isAuthor && <AuthorBadge />}
+                            </div>
+                            <time className="text-[11px] font-mono text-slate-400 shrink-0">
+                              {formatDateId(entry.createdAt)}
+                            </time>
+                          </div>
+
+                          <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-line">
+                            {entry.message}
+                          </p>
+
+                          <div className="mt-2.5 flex items-center gap-3">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setReplyFeedback(null);
+                                setReplyingTo(isReplying ? null : entry.id);
+                              }}
+                              className="text-xs font-medium text-slate-400 hover:text-slate-900 transition-colors cursor-pointer"
+                            >
+                              {isReplying
+                                ? "Batal"
+                                : replies.length > 0
+                                  ? `Balas (${replies.length})`
+                                  : "Balas"}
+                            </button>
+                          </div>
+
+                          {/* Inline 1-Level Reply Form */}
+                          {isReplying && (
+                            <form
+                              onSubmit={(e) => handleReplySubmit(e, entry.id)}
+                              className="mt-4 pl-4 border-l-2 border-slate-200 space-y-3"
+                            >
+                              <input
+                                type="text"
+                                name="website"
+                                value={replyWebsite}
+                                onChange={(e) => setReplyWebsite(e.target.value)}
+                                tabIndex={-1}
+                                autoComplete="off"
+                                aria-hidden="true"
+                                className="hidden"
+                              />
+                              <div className="grid sm:grid-cols-2 gap-2.5">
+                                <input
+                                  type="text"
+                                  value={replyName}
+                                  onChange={(e) => setReplyName(e.target.value)}
+                                  maxLength={50}
+                                  placeholder="Nama Anda"
+                                  required
+                                  className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900"
+                                />
+                              </div>
+                              <div>
+                                <textarea
+                                  rows={2}
+                                  value={replyMessage}
+                                  onChange={(e) => setReplyMessage(e.target.value)}
+                                  maxLength={300}
+                                  placeholder="Tulis balasan..."
+                                  required
+                                  className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900"
+                                />
+                                <div className="flex items-center justify-between mt-2 gap-2">
+                                  <div className="flex items-center gap-2">
+                                    <motion.button
+                                      type="submit"
+                                      disabled={replySubmitting}
+                                      whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+                                      className="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors cursor-pointer disabled:bg-slate-300"
+                                    >
+                                      {replySubmitting ? "Mengirim..." : "Kirim Balasan"}
+                                    </motion.button>
+                                    <button
+                                      type="button"
+                                      onClick={() => setReplyingTo(null)}
+                                      className="px-3 py-1.5 text-xs text-slate-500 hover:text-slate-900 cursor-pointer"
+                                    >
+                                      Batal
+                                    </button>
+                                  </div>
+                                  <span className="text-[11px] font-mono text-slate-400">
+                                    {replyMessage.length}/300
+                                  </span>
+                                </div>
+                                {replyFeedback && (
+                                  <p className="text-xs text-rose-600 mt-1.5">{replyFeedback}</p>
+                                )}
+                              </div>
+                            </form>
+                          )}
+
+                          {/* 1-Level Replies List */}
+                          {replies.length > 0 && (
+                            <div className="mt-4 pl-4 border-l border-slate-200 space-y-3">
+                              {replies.map((reply) => (
+                                <div key={reply.id} className="pt-1">
+                                  <div className="flex items-baseline justify-between gap-3 mb-1">
+                                    <div className="flex items-center gap-2 flex-wrap">
+                                      <span className="text-xs font-bold text-slate-900">
+                                        {reply.name}
+                                      </span>
+                                      {reply.isAuthor && <AuthorBadge />}
+                                    </div>
+                                    <time className="text-[10px] font-mono text-slate-400 shrink-0">
+                                      {formatDateId(reply.createdAt)}
+                                    </time>
+                                  </div>
+                                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line">
+                                    {reply.message}
+                                  </p>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </article>
+                      );
+                    })
                   )}
                 </div>
               </div>
