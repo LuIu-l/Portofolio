@@ -17,7 +17,10 @@ export default function GuestbookPage() {
           Guestbook
         </h1>
         <p className="text-slate-600 text-base leading-relaxed">
-          Tinggalkan jejak, masukan, atau sekadar menyapa. Login menggunakan akun GitHub untuk menulis pesan.
+          Tinggalkan jejak, masukan, atau sekadar menyapa — langsung tanpa login atau menggunakan akun GitHub.
+        </p>
+        <p className="text-xs text-slate-400 mt-2">
+          Catatan: Daftar pesan untuk mode Tanpa Login dan Via GitHub tersimpan secara terpisah.
         </p>
       </header>
 
