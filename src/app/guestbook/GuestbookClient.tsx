@@ -80,6 +80,8 @@ export default function GuestbookClient() {
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const isGiscusConfigured = Boolean(REPO_ID && CATEGORY_ID);
+  const effectiveAdminKey = adminKey.trim();
+  const isOwnerMode = ownerActive || effectiveAdminKey.length > 0;
 
   useEffect(() => {
     try {
@@ -241,7 +243,7 @@ export default function GuestbookClient() {
   };
 
   const handleDelete = async (id: string, parentId?: string) => {
-    if (!ownerActive || !adminKey) return;
+    if (!effectiveAdminKey) return;
     setDeletingId(id);
     setFeedback(null);
 
@@ -252,7 +254,7 @@ export default function GuestbookClient() {
       const res = await fetch(`/api/guestbook?${params.toString()}`, {
         method: "DELETE",
         headers: {
-          "x-admin-key": adminKey,
+          "x-admin-key": effectiveAdminKey,
         },
       });
       const data = await res.json();
@@ -457,6 +459,12 @@ export default function GuestbookClient() {
                         type="password"
                         value={adminKey}
                         onChange={(e) => setAdminKey(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            handleSaveAdminKey();
+                          }
+                        }}
                         placeholder="Masukkan kunci pemilik..."
                         aria-label="Kunci Mode Pemilik"
                         className="w-full max-w-xs bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900"
@@ -515,7 +523,7 @@ export default function GuestbookClient() {
                                   : "Balas"}
                             </button>
 
-                            {ownerActive && adminKey && (
+                            {isOwnerMode && (
                               confirmDeleteId === entry.id ? (
                                 <span className="inline-flex items-center gap-2 text-xs">
                                   <span className="text-slate-500">Yakin?</span>
@@ -530,7 +538,7 @@ export default function GuestbookClient() {
                                   <button
                                     type="button"
                                     onClick={() => setConfirmDeleteId(null)}
-                                    className="text-slate-400 hover:text-slate-700 cursor-pointer"
+                                    className="text-slate-500 hover:text-slate-800 cursor-pointer"
                                   >
                                     Batal
                                   </button>
@@ -539,7 +547,7 @@ export default function GuestbookClient() {
                                 <button
                                   type="button"
                                   onClick={() => setConfirmDeleteId(entry.id)}
-                                  className="text-xs font-medium text-rose-400 hover:text-rose-600 transition-colors cursor-pointer"
+                                  className="text-xs font-medium text-rose-600 hover:text-rose-700 transition-colors cursor-pointer"
                                 >
                                   Hapus
                                 </button>
@@ -626,7 +634,7 @@ export default function GuestbookClient() {
                                       {reply.isAuthor && <AuthorBadge />}
                                     </div>
                                     <div className="flex items-center gap-3 shrink-0">
-                                      {ownerActive && adminKey && (
+                                      {isOwnerMode && (
                                         confirmDeleteId === reply.id ? (
                                           <span className="inline-flex items-center gap-1.5 text-[11px]">
                                             <span className="text-slate-500">Yakin?</span>
@@ -641,7 +649,7 @@ export default function GuestbookClient() {
                                             <button
                                               type="button"
                                               onClick={() => setConfirmDeleteId(null)}
-                                              className="text-slate-400 hover:text-slate-700 cursor-pointer"
+                                              className="text-slate-500 hover:text-slate-800 cursor-pointer"
                                             >
                                               Batal
                                             </button>
@@ -650,7 +658,7 @@ export default function GuestbookClient() {
                                           <button
                                             type="button"
                                             onClick={() => setConfirmDeleteId(reply.id)}
-                                            className="text-[11px] font-medium text-rose-400 hover:text-rose-600 transition-colors cursor-pointer"
+                                            className="text-[11px] font-medium text-rose-600 hover:text-rose-700 transition-colors cursor-pointer"
                                           >
                                             Hapus
                                           </button>
