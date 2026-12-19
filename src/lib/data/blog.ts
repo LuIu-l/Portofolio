@@ -18,135 +18,155 @@ export type BlogContent =
 
 export const blogPosts: BlogPost[] = [
   {
-    slug: "proses-bikin-portofolio",
-    title: "Proses Bikin Portofolio Ini: Drama Scroll-Jacking, Lag, dan Semua Percobaan Gagalnya",
-    date: "25 Agustus 2026",
-    readingTime: "8 menit",
-    excerpt: "Behind the scenes bikin web porto dari nol — dari hero yang bandel, scroll yang lag parah, sampai fitur yang terpaksa di-cut karena terlalu berat. Ini ceritanya.",
+    slug: "kenapa-model-ai-uncen-dari-cina-dan-sering-halu",
+    title: 'Kenapa Model AI "Uncen" Itu Hampir Semuanya dari Cina — dan Kenapa Jawabannya Sering Halu',
+    date: "19 Desember 2026",
+    readingTime: "7 menit",
+    excerpt:
+      "Dua keluhan yang selalu muncul bareng, dan hampir selalu dibahas terpisah. Padahal keduanya keluar dari pipa produksi yang sama. Ini penjelasan jujurnya.",
     content: [
       {
         type: "paragraph",
-        text: "Jujur, saya sempat hampir pakai template Notion atau Bento yang udah jadi. Tinggal isi, publish, selesai. Tapi ada sesuatu yang nggak bisa saya diamkan: rasa gatal kalau liat animasi mulus di web orang lain dan saya nggak tahu cara bikinnya. Jadi ya... saya bikin sendiri. Full dari nol. Dan ini ceritanya — lengkap dengan semua bagian yang nggak kelihatan dari luar.",
+        text: "Dua keluhan yang selalu muncul bareng, dan hampir selalu dibahas terpisah. Padahal keduanya satu akar. Ini penjelasan jujurnya.",
+      },
+      {
+        type: "paragraph",
+        text: "Saya mulai dari pengakuan: awalnya saya kira ini kebetulan. Buka Hugging Face, filter \"uncensored\", urutkan berdasarkan download — dan yang muncul deretan Qwen-7B-abliterated, Qwen2.5-14B-Uncensored, DeepSeek-R1-Distill-uncensored, GLM-4-Uncensored, dan seterusnya. Nama keluarganya nyaris seragam. Lalu saya coba beberapa, tanya hal-hal yang sebenarnya saya tahu jawabannya, dan… ya. Modelnya berhenti menolak, tapi mulai ngarang.",
+      },
+      {
+        type: "paragraph",
+        text: "Awalnya saya pikir dua hal ini tidak nyambung. Satu soal asal-usul model, satu soal kualitas jawaban. Ternyata bukan. Keduanya keluar dari pipa produksi yang sama.",
+      },
+      {
+        type: "paragraph",
+        text: "Sebelum lanjut, satu hal yang perlu dijelaskan dulu karena banyak orang salah paham: lab-lab Cina itu sendiri tidak merilis model \"uncen\". Alibaba, DeepSeek, Zhipu, Moonshot — semuanya merilis model yang masih dipagari alignment, masih menolak nanya soal NSFW, masih bilang \"sebagai AI...\". Yang bikin versi uncen adalah komunitas, di luar sana, di server mereka sendiri. Dan mereka bisa melakukannya justru karena bobot modelnya dilepas bebas. Ini penting, karena dua fakta itu — model Cina mendominasi pasar open-weight, dan versi uncen-nya banyak yang halu — bukan dua cerita terpisah. Yang kedua adalah konsekuensi langsung dari yang pertama.",
       },
       {
         type: "heading2",
-        text: "Kenapa Bikin Sendiri? (Dan Tech Stack-nya Apa)",
+        text: "Kenapa Hampir Semuanya dari Cina 🏭",
       },
       {
         type: "paragraph",
-        text: "Alasan pertama: belajar. Saya mau paham secara langsung bagaimana animasi scroll-based itu bekerja, bukan cuma copy-paste dari tutorial. Alasan kedua yang lebih jujur: saya suka hal yang terasa premium dan 'hidup', dan satu-satunya cara bikin itu sesuai keinginan sendiri ya dari scratch.",
+        text: "Jawaban pendeknya: karena merekalah yang benar-benar membagikan bobot modelnya. Sisanya memilih jadi API.",
       },
       {
         type: "paragraph",
-        text: "Stack yang dipilih: Next.js 16 (App Router) untuk framework-nya, Tailwind CSS v4 untuk styling, Framer Motion untuk semua urusan animasi, dan Lenis untuk smooth scroll yang benar-benar mulus. Ini bukan stack random — semuanya dipilih karena saling melengkapi. Next.js untuk performa dan SEO, Tailwind untuk kecepatan styling, Framer Motion karena dia tahu cara animasi yang tidak mengganggu CPU, dan Lenis karena scroll default browser itu... jujur saja, kurang elegan.",
+        text: "Saya tidak sedang memuji atau meromantisasi. Ini keputusan strategis yang dingin. Bagi lab Cina, melepas bobot model itu cara paling cepat untuk mendapat traksi: developer memakainya, komunitas mem-finetune-nya, nama keluarga modelnya jadi standar de facto, dan perusahaan besar berikutnya membeli layanan cloud-nya. Ada istilah \"two loops\" yang dipakai untuk menjelaskan pola ini — bobot terbuka jadi pintu masuk, lalu uangnya masuk lewat jalur lain: cloud, chip, enterprise, pemerintah. Sejak DeepSeek-R1 awal 2025, pangsa model Cina di laluan token naik dari sekitar 2% ke lebih dari 60%. Itu bukan gerakan sukarela dari orang baik hati; itu distribusi.",
+      },
+      {
+        type: "paragraph",
+        text: "Sementara itu OpenAI, Anthropic, dan Google memilih tertutup karena bobot adalah parit bisnis mereka. Satu-satunya pengecualian besar dari Barat adalah Meta dengan Llama — dan bahkan itu berlisensi komunitas, bukan Apache. Sisa-sisa lainnya (Mistral, Gemma) ada, tapi jumlahnya tidak sebanding dan sering datang dengan syarat pemakaian.",
+      },
+      {
+        type: "paragraph",
+        text: "Jadi kenapa yang uncen selalu Qwen? Karena Qwen dirilis Apache 2.0. Lisensi permisif berarti siapa pun boleh mengunduh, memotong, mem-finetune, dan mengunggah ulang tanpa izin. Model tertutup tidak bisa di-uncensor — paling banter di-prompt. Dan model berlisensi ketat bikin orang malas. Uncensoring itu pekerjaan orang iseng yang tidak mau urusan hukum, jadi naturally mengalir ke tempat yang hukumannya paling ringan.",
+      },
+      {
+        type: "paragraph",
+        text: "Kombinasi lain yang bikin ekosistem ini subur: korpus data Mandarin dan Inggris yang masif, tenaga anotasi murah, pipeline data sintetis yang agresif, dan perang harga domestik yang brutal sampai inference jadi sangat murah. Tambahkan fakta bahwa penyensoran di model-model ini ditempel di lapisan alignment, bukan ditanam di arsitektur — jadi bisa dicabut. Semua bahan untuk gelombang model uncen sudah tersedia sebelum ada satu orang pun yang memutuskan mau bikin.",
       },
       {
         type: "heading2",
-        text: "Drama #1 — Hero yang Bandel 🫠",
+        text: "Kenapa Jawabannya Halu 😵",
       },
       {
         type: "paragraph",
-        text: "Saya punya ide sederhana: hero section dengan gambar yang kelihatan kecil di tengah, lalu membesar saat user scroll ke bawah. Kedengarannya simpel. Kenyataannya? Tidak.",
+        text: "Di sinilah bagian yang jarang dibahas. Dan saya mau mulai dari yang paling sering diabaikan, karena menurut saya ini akar semua sisanya.",
       },
       {
         type: "paragraph",
-        text: "Bug pertama yang bikin saya hampir nangis: gambar medianya muncul duluan, full-size, sebelum efek scroll sempat di-trigger. Jadi user masuk ke halaman, dan langsung disambut gambar jumbo yang belum ter-animasi. Kesan pertamanya persis seperti website yang belum selesai dibikin.",
+        text: "Uncensoring menghapus jaring pengaman ketidaktahuan.",
+      },
+      {
+        type: "paragraph",
+        text: "Model yang ter-align itu punya kebiasaan menolak. Dan penolakan, betapa pun menyebalkannya, adalah sinyal: \"di luar wilayah yang saya kuasai.\" Begitu penolakan dicabut, model tidak lagi punya alasan untuk diam. Dia menjawab semuanya. Termasuk yang dia tidak tahu. Hasilnya bukan model yang lebih pintar — hasilnya model yang lebih percaya diri. Dan model yang percaya diri tanpa dasar itulah definisi halu.",
+      },
+      {
+        type: "paragraph",
+        text: "Teknik yang dipakai untuk mencabut penolakan itu namanya abliteration: cari arah vektor \"refusal\" di ruang aktivasi, lalu ortogonalisasi bobot terhadap arah itu. Prosesnya relatif murah dan bisa dijalankan siapa saja di GPU rumahan. Masalahnya, vektor penolakan itu tidak berdiri sendiri — dia nyampur dengan kemampuan model. Di komunitas r/LocalLLaMA ada utas yang judulnya sudah cukup jelas: \"Abliteration fails to uncensor models, while it still makes them stupid.\" Ada juga pengukuran bahwa model hasil abliterasi jadi terukur lebih optimistis daripada model dasarnya. Optimistis dalam arti: lebih yakin, lebih ramah, dan lebih sering salah tanpa mengakui salah.",
+      },
+      {
+        type: "paragraph",
+        text: "Lalu lapisan teknis yang memperparah:",
+      },
+      {
+        type: "paragraph",
+        text: "Ukuran. Yang di-uncensor hampir selalu versi kecil — 4B, 7B, 8B, 12B, paling banter 14B atau 30B MoE. Alasannya sepele: yang menjalankan model uncen biasanya orang yang mau jalan di laptop atau satu GPU konsumen. Padahal kapasitas menyimpan fakta itu fungsi dari jumlah parameter. Model 7B yang di-uncensor bukan model cerdas yang dibebaskan — dia model kecil yang kehilangan remnya.",
+      },
+      {
+        type: "paragraph",
+        text: "Distilasi. Banyak model kecil Cina adalah hasil distilasi dari model besar. Distilasi menyalin gaya, struktur jawaban, dan nada percaya diri dari guru besarnya — tapi tidak menyalin isi pengetahuannya. Jadi kamu dapat model yang menulis seperti model 600B dengan pengetahuan model 7B. Secara statistik dia akan menulis kalimat yang bentuknya benar dan isinya karangan.",
+      },
+      {
+        type: "paragraph",
+        text: "Bahasa Indonesia itu sumber daya rendah. Di tokenizer yang dioptimalkan untuk Mandarin dan Inggris, bahasa Indonesia terpecah jadi lebih banyak token, konteks cepat habis, dan grounding faktual melemah. Coba tanya model 8B soal pasal UU tertentu atau pejabat daerah, dalam bahasa Indonesia. Dia akan menjawab dengan format yang sangat meyakinkan dan nomor pasal yang tidak ada.",
+      },
+      {
+        type: "paragraph",
+        text: "Kuantisasi. Supaya muat di VRAM, orang menjalankan Q4. Kuantisasi 4-bit memotong presisi bobot, dan yang paling dulu rusak biasanya justru kemampuan penalaran halus serta konsistensi fakta. Jadi model yang sudah kecil, sudah di-abliterasi, dijalankan di presisi rendah, lalu diharapkan akurat.",
+      },
+      {
+        type: "paragraph",
+        text: "Overfitting benchmark. Sebagian lab mengoptimasi model untuk menang di arena evaluasi berbasis preferensi manusia. Preferensi manusia menyukai jawaban panjang, rapi, dan berwibawa. Halu yang diformat rapi dengan bullet point justru menang melawan jawaban benar yang singkat dan ragu-ragu. Jadi ada insentif langsung untuk menghasilkan halu yang enak dibaca.",
       },
       {
         type: "quote",
-        text: "Pertama kali lihat bug itu, saya refresh tiga kali. Kira-kira mikir: 'ini pasti cache.' Bukan cache.",
-      },
-      {
-        type: "paragraph",
-        text: "Root cause-nya: komponen ScrollExpandMedia mem-bind animasi ke scrollYProgress dari useScroll Framer Motion, tapi initial state-nya tidak terdefinisi dengan benar. Saat halaman pertama kali load sebelum ada scrolling sama sekali, nilai progress-nya tidak di angka 0 — atau lebih tepatnya, transisi dari undefined ke 0 itu terjadi dengan cara yang tidak terduga secara visual.",
-      },
-      {
-        type: "paragraph",
-        text: "Fix-nya sebenarnya tidak dramatis: pastikan initial transform values di-set eksplisit, dan pakai CSS untuk initial state alih-alih mengandalkan Framer Motion saja. Tapi waktu yang terbuang untuk debug hal ini? Sekitar 3 jam. Tiga jam untuk satu baris perubahan. Selamat datang di dunia frontend.",
+        text: "Kalau model boleh menolak, dia kasih tahu kamu kapan dia tidak tahu. Kalau penolakannya dicabut, dia cuma bisa bilang 'tentu' — dan setelah itu semua yang keluar adalah tebakan yang didandani.",
       },
       {
         type: "heading2",
-        text: "Drama #2 — Semua Jadi Berat 😰",
+        text: "Yang Sering Diabaikan: Ini Masalah Pipa, Bukan Bangsa 🇨🇳",
       },
       {
         type: "paragraph",
-        text: "Di fase tertentu, saya merasa seperti anak kecil yang baru nemu mainan baru dan langsung nyobain semuanya sekaligus. Lenis smooth scroll? Masuk. Parallax di setiap section? Masuk. TiltCard di card proyek? Masuk. ScrollProgressBar di navbar? Masuk. VelocityGallery yang gambarnya gerak-gerak sendiri? MASUK.",
+        text: "Mudah sekali menyimpulkan \"model Cina ya halu\". Tapi Qwen3 ukuran besar dan DeepSeek utuh itu justru sangat kuat, sering menyamai model tertutup di uji penalaran, dan tidak lebih halu dari model Barat sekelasnya. Halu-nya bukan sifat nasional. Dia muncul di ekor panjang: finetune 7B tanpa kartu evaluasi, merge sembarangan dari tiga model berbeda, LoRA decensor rank rendah yang cuma mengubah nada tanpa menambah satu fakta pun.",
       },
       {
         type: "paragraph",
-        text: "Hasilnya? Website saya jadi berat. Bukan sekadar 'agak lambat' — tapi benar-benar lag. Scroll terasa kayak nge-drag sesuatu yang berat. Di device saya yang bukan low-end, FPS-nya sudah terasa jelek. Saya bisa bayangkan rasanya bagi user dengan laptop budget.",
-      },
-      {
-        type: "quote",
-        text: "Momen panik pertama: buka DevTools → Performance tab → rekam 5 detik scroll → lihat hasilnya → ada frame yang butuh 80ms. Target idealnya 16ms. Saya overshooting 5x lipat. 🫠",
+        text: "Yang bikin masalah ini khas adalah kombinasinya: bobot terbuka plus lisensi permisif menghasilkan ribuan turunan tanpa kurasi. Barat tidak punya masalah ini dalam skala yang sama bukan karena modelnya lebih jujur, tapi karena model terbaiknya tidak bisa disentuh, jadi tidak ada yang bikin turunan.",
       },
       {
         type: "paragraph",
-        text: "Proses debug-nya panjang. Beberapa temuan penting:",
+        text: "Jadi kalau ada yang bilang \"model uncen Cina itu halu\", pernyataan yang lebih tepat adalah: model uncen itu halu karena kebanyakan yang tersedia adalah versi kecil dari model yang lebih besar, yang sudah dipotong kemampuannya, dijalankan di presisi rendah, dan dilatih untuk tidak pernah mengaku tidak tahu.",
+      },
+      {
+        type: "heading2",
+        text: "Kalau Tetap Mau Pakai, Lakukan Ini",
+      },
+      {
+        type: "paragraph",
+        text: "Saya tidak menyarankan berhenti pakai. Saya menyarankan berhenti menganggapnya orakel.",
       },
       {
         type: "list",
         items: [
-          "VelocityGallery menggunakan useAnimationFrame, begitu juga beberapa komponen lain. Saat beberapa komponen ini aktif bersamaan di viewport, ada multiple RAF (RequestAnimationFrame) loop yang jalan secara bersamaan dan tidak terkoordinasi.",
-          "Parallax di setiap section menggunakan useScroll + useTransform yang masing-masing subscribe ke scroll event. Semakin banyak subscriber, semakin banyak kerja yang dilakukan per scroll event.",
-          "will-change: transform yang dipasang di tempat yang salah (di container luar, bukan elemen yang benar-benar bergerak) justru kontraproduktif — browser meng-allocate GPU layer yang tidak perlu.",
+          "Naikkan ukuran sebelum menurunkan sensor. Qwen 32B yang masih ter-align biasanya lebih akurat daripada Qwen 7B yang sudah dibebaskan.",
+          "Pakai Q5 atau Q8 kalau VRAM masih cukup. Selisih kualitas dari Q4 itu nyata.",
+          "Selalu tempel instruksi eksplisit: \"kalau tidak yakin, bilang tidak yakin, jangan mengarang.\" Kedengarannya sepele, efeknya besar, karena kamu memasang kembali jaring pengaman yang dicabut abliterasi.",
+          "Turunkan temperature untuk pertanyaan faktual. Kreativitas itu musuh akurasi.",
+          "Beri konteks. Tempel dokumennya, jangan mengandalkan memori parametrik.",
+          "Untuk hal yang ada konsekuensinya — nomor pasal, dosis, tanggal, angka — minta sumbernya, lalu verifikasi sendiri. Jangan pernah percaya sitasi dari model 8B tanpa dibuka.",
         ],
       },
       {
-        type: "paragraph",
-        text: "Solusi utamanya: audit ulang setiap komponen animasi, pastikan will-change hanya ada di elemen yang benar-benar bergerak setiap frame, batasi jumlah useScroll subscriber dengan cara menggabungkan tracking ke level yang lebih tinggi, dan untuk komponen yang tidak terlihat di viewport awal, pakai dynamic import supaya JS-nya tidak perlu di-parse saat halaman pertama load.",
-      },
-      {
         type: "heading2",
-        text: "Drama #3 — Eksperimen yang Gagal (dan Kenapa Saya Bangga Memutuskan untuk Cut-nya) 🗑️",
+        text: "Penutup: Fasilitas dan Akurasi Itu Dua Hal Berbeda",
       },
       {
         type: "paragraph",
-        text: "Ini bagian yang paling jarang diceritakan orang, tapi menurut saya justru paling penting.",
+        text: "Yang paling banyak saya pelajari dari semua ini adalah bahwa \"tidak dipagari\" dan \"bisa dipercaya\" adalah dua properti yang tidak berhubungan. Sensor mencabut pembatas; dia tidak menambah pengetahuan. Dan komunitas, karena antusias, sering menjual yang pertama seolah-olah yang kedua.",
       },
       {
         type: "paragraph",
-        text: "Di suatu titik, saya bikin efek 'Infinite Image Tunnel' — bayangkan foto-foto yang muncul dari titik jauh di tengah layar, membesar mendekati kamera secara terus-menerus, menciptakan kesan terbang menembus lorong galeri tanpa ujung. Secara visual, ini adalah salah satu hal paling keren yang pernah saya bikin. Serius — waktu pertama kali jalan, saya bengong sendiri beberapa detik.",
-      },
-      {
-        type: "paragraph",
-        text: "Terus saya buka DevTools.",
-      },
-      {
-        type: "paragraph",
-        text: "GPU usage: 90%+. FPS: tidak stabil, sesekali drop ke 30an. Dan ini di laptop saya yang bukan low-end, tanpa ada section lain yang aktif.",
+        text: "Dominasi model Cina di ruang ini bukan konspirasi, dan bukan juga kemurahan hati. Itu konsekuensi dari satu keputusan strategis: melepas bobot. Efek sampingnya — ribuan turunan uncen dengan kualitas yang tidak pernah diaudit siapa pun — adalah harga yang dibayar di sisi pengguna, bukan di sisi lab.",
       },
       {
         type: "quote",
-        text: "Kalau di device saya saja sudah berat, user dengan HP mid-range bakal lihat apa? Slideshow?",
+        text: "Model yang tidak pernah menolak bukan model yang tahu segalanya. Dia cuma model yang kehilangan cara bilang 'saya tidak tahu' — dan itu justru yang paling sering kita butuhkan.",
       },
       {
         type: "paragraph",
-        text: "Keputusannya sulit tapi jelas: fitur ini harus dihapus. Bukan disembunyikan, bukan dibuatkan toggle, tapi dihapus. Alasannya sederhana: sebuah fitur yang membuat pengalaman pengguna menjadi buruk bukan fitur — itu beban.",
-      },
-      {
-        type: "paragraph",
-        text: "Kenapa saya ceritakan ini? Karena banyak developer (termasuk saya sebelumnya) punya kecenderungan untuk tidak mau 'membuang' effort yang sudah dikeluarkan. Ada sunk cost fallacy yang nyata di sini: 'Ini sudah saya kerjakan lama, sayang kalau dihapus.' Tapi keputusan yang tepat di sini bukan soal berapa lama waktu yang sudah terbuang — tapi soal apa yang terbaik untuk output akhirnya.",
-      },
-      {
-        type: "heading2",
-        text: "Penutup: Performa vs Visual — Negosiasi yang Tidak Pernah Selesai",
-      },
-      {
-        type: "paragraph",
-        text: "Kalau ada satu hal yang paling banyak saya pelajari dari proses bikin portfolio ini, itu adalah: performa dan visual itu bukan sekadar trade-off yang perlu diseimbangkan sekali, lalu selesai. Ini adalah negosiasi yang terus berlanjut setiap kali saya menambahkan sesuatu.",
-      },
-      {
-        type: "paragraph",
-        text: "Setiap animasi baru yang kelihatan keren punya 'biaya' yang harus dibayar — entah di CPU, GPU, atau kompleksitas kode yang harus di-maintain. Semakin cepat saya bisa mengidentifikasi biaya itu sebelum terlanjur jatuh cinta dengan hasilnya, semakin mudah keputusannya.",
-      },
-      {
-        type: "paragraph",
-        text: "Web portfolio ini masih terus berkembang. Ada hal-hal yang masih ingin saya tambahkan, ada yang mungkin akan saya hapus lagi nanti. Dan saya rasa itu normal — bahkan itu yang bikin prosesnya seru. Kalau sudah 'sempurna', sudah tidak ada yang perlu dipelajari.",
-      },
-      {
-        type: "quote",
-        text: "Portofolio yang bagus bukan yang paling mewah — tapi yang paling jujur tentang siapa yang membuatnya.",
+        text: "Kalau kamu memakai model uncen untuk hal yang tidak ada taruhannya, tidak masalah. Tapi begitu taruhannya nyata, ukuran dan verifikasi masih lebih menentukan daripada label \"uncensored\" di nama file.",
       },
     ],
   },

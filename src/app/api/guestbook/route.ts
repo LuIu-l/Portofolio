@@ -179,3 +179,110 @@ export async function POST(req: NextRequest) {
     );
   }
 }
+
+function parseItemId(item: unknown): string | null {
+  if (typeof item === "string") {
+    try {
+      const parsed = JSON.parse(item);
+      return typeof parsed?.id === "string" ? parsed.id : null;
+    } catch {
+      return null;
+    }
+  }
+  if (item && typeof item === "object" && "id" in item) {
+    const idVal = (item as { id?: unknown }).id;
+    return typeof idVal === "string" ? idVal : null;
+  }
+  return null;
+}
+
+export async function DELETE(req: NextRequest) {
+  const redis = getRedisClient();
+  if (!redis) {
+    return NextResponse.json(
+      { ok: false, message: "Database guestbook belum dikonfigurasi." },
+      { status: 503 }
+    );
+  }
+
+  const adminKey = req.headers.get("x-admin-key")?.trim() || "";
+  const serverAdminKey = process.env.GUESTBOOK_ADMIN_KEY;
+  if (!serverAdminKey || adminKey !== serverAdminKey) {
+    return NextResponse.json(
+      { ok: false, message: "Kunci Mode Pemilik tidak valid." },
+      { status: 401 }
+    );
+  }
+
+  try {
+    let id = req.nextUrl.searchParams.get("id")?.trim() || "";
+    let parentId = req.nextUrl.searchParams.get("parentId")?.trim() || "";
+
+    if (!id) {
+      try {
+        const body = await req.json();
+        id = typeof body?.id === "string" ? body.id.trim() : "";
+        parentId = typeof body?.parentId === "string" ? body.parentId.trim() : parentId;
+      } catch {
+        // No JSON body provided
+      }
+    }
+
+    if (!id) {
+      return NextResponse.json(
+        { ok: false, message: "ID pesan wajib disertakan." },
+        { status: 400 }
+      );
+    }
+
+    // Delete specific 1-level reply
+    if (parentId) {
+      const replyKey = `guestbook:replies:${parentId}`;
+      const existingReplies = (await redis.lrange<unknown>(replyKey, 0, -1)) || [];
+      const filteredReplies = existingReplies.filter((item) => parseItemId(item) !== id);
+
+      if (filteredReplies.length === existingReplies.length) {
+        return NextResponse.json(
+          { ok: false, message: "Balasan tidak ditemukan." },
+          { status: 404 }
+        );
+      }
+
+      const pipeline = redis.pipeline();
+      pipeline.del(replyKey);
+      if (filteredReplies.length > 0) {
+        pipeline.rpush(replyKey, ...filteredReplies);
+      }
+      await pipeline.exec();
+
+      return NextResponse.json({ ok: true });
+    }
+
+    // Delete main entry + its replies
+    const existingEntries = (await redis.lrange<unknown>(ENTRIES_KEY, 0, -1)) || [];
+    const filteredEntries = existingEntries.filter((item) => parseItemId(item) !== id);
+
+    if (filteredEntries.length === existingEntries.length) {
+      return NextResponse.json(
+        { ok: false, message: "Pesan tidak ditemukan." },
+        { status: 404 }
+      );
+    }
+
+    const pipeline = redis.pipeline();
+    pipeline.del(ENTRIES_KEY);
+    if (filteredEntries.length > 0) {
+      pipeline.rpush(ENTRIES_KEY, ...filteredEntries);
+    }
+    pipeline.del(`guestbook:replies:${id}`);
+    await pipeline.exec();
+
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    console.error("Guestbook DELETE error:", error);
+    return NextResponse.json(
+      { ok: false, message: "Terjadi kesalahan saat menghapus pesan." },
+      { status: 500 }
+    );
+  }
+}

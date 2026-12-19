@@ -75,6 +75,10 @@ export default function GuestbookClient() {
   const [replySubmitting, setReplySubmitting] = useState(false);
   const [replyFeedback, setReplyFeedback] = useState<string | null>(null);
 
+  // Owner Delete state
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+
   const isGiscusConfigured = Boolean(REPO_ID && CATEGORY_ID);
 
   useEffect(() => {
@@ -233,6 +237,53 @@ export default function GuestbookClient() {
       setReplyFeedback("Terjadi kesalahan jaringan. Coba lagi nanti.");
     } finally {
       setReplySubmitting(false);
+    }
+  };
+
+  const handleDelete = async (id: string, parentId?: string) => {
+    if (!ownerActive || !adminKey) return;
+    setDeletingId(id);
+    setFeedback(null);
+
+    try {
+      const params = new URLSearchParams({ id });
+      if (parentId) params.set("parentId", parentId);
+
+      const res = await fetch(`/api/guestbook?${params.toString()}`, {
+        method: "DELETE",
+        headers: {
+          "x-admin-key": adminKey,
+        },
+      });
+      const data = await res.json();
+
+      if (res.status === 401) {
+        setFeedback({ type: "error", text: data.message || "Kunci Mode Pemilik salah." });
+        setConfirmDeleteId(null);
+        return;
+      }
+
+      if (!res.ok || !data.ok) {
+        setFeedback({ type: "error", text: data.message || "Gagal menghapus pesan." });
+        return;
+      }
+
+      if (parentId) {
+        setEntries((prev) =>
+          prev.map((item) =>
+            item.id === parentId
+              ? { ...item, replies: (item.replies || []).filter((r) => r.id !== id) }
+              : item
+          )
+        );
+      } else {
+        setEntries((prev) => prev.filter((item) => item.id !== id));
+      }
+      setConfirmDeleteId(null);
+    } catch {
+      setFeedback({ type: "error", text: "Terjadi kesalahan jaringan saat menghapus." });
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -448,7 +499,7 @@ export default function GuestbookClient() {
                             {entry.message}
                           </p>
 
-                          <div className="mt-2.5 flex items-center gap-3">
+                          <div className="mt-2.5 flex items-center gap-4 flex-wrap">
                             <button
                               type="button"
                               onClick={() => {
@@ -463,6 +514,37 @@ export default function GuestbookClient() {
                                   ? `Balas (${replies.length})`
                                   : "Balas"}
                             </button>
+
+                            {ownerActive && adminKey && (
+                              confirmDeleteId === entry.id ? (
+                                <span className="inline-flex items-center gap-2 text-xs">
+                                  <span className="text-slate-500">Yakin?</span>
+                                  <button
+                                    type="button"
+                                    disabled={deletingId === entry.id}
+                                    onClick={() => handleDelete(entry.id)}
+                                    className="font-semibold text-rose-600 hover:text-rose-700 cursor-pointer disabled:opacity-50"
+                                  >
+                                    {deletingId === entry.id ? "..." : "Ya"}
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => setConfirmDeleteId(null)}
+                                    className="text-slate-400 hover:text-slate-700 cursor-pointer"
+                                  >
+                                    Batal
+                                  </button>
+                                </span>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => setConfirmDeleteId(entry.id)}
+                                  className="text-xs font-medium text-rose-400 hover:text-rose-600 transition-colors cursor-pointer"
+                                >
+                                  Hapus
+                                </button>
+                              )
+                            )}
                           </div>
 
                           {/* Inline 1-Level Reply Form */}
@@ -543,9 +625,41 @@ export default function GuestbookClient() {
                                       </span>
                                       {reply.isAuthor && <AuthorBadge />}
                                     </div>
-                                    <time className="text-[10px] font-mono text-slate-400 shrink-0">
-                                      {formatDateId(reply.createdAt)}
-                                    </time>
+                                    <div className="flex items-center gap-3 shrink-0">
+                                      {ownerActive && adminKey && (
+                                        confirmDeleteId === reply.id ? (
+                                          <span className="inline-flex items-center gap-1.5 text-[11px]">
+                                            <span className="text-slate-500">Yakin?</span>
+                                            <button
+                                              type="button"
+                                              disabled={deletingId === reply.id}
+                                              onClick={() => handleDelete(reply.id, entry.id)}
+                                              className="font-semibold text-rose-600 hover:text-rose-700 cursor-pointer disabled:opacity-50"
+                                            >
+                                              {deletingId === reply.id ? "..." : "Ya"}
+                                            </button>
+                                            <button
+                                              type="button"
+                                              onClick={() => setConfirmDeleteId(null)}
+                                              className="text-slate-400 hover:text-slate-700 cursor-pointer"
+                                            >
+                                              Batal
+                                            </button>
+                                          </span>
+                                        ) : (
+                                          <button
+                                            type="button"
+                                            onClick={() => setConfirmDeleteId(reply.id)}
+                                            className="text-[11px] font-medium text-rose-400 hover:text-rose-600 transition-colors cursor-pointer"
+                                          >
+                                            Hapus
+                                          </button>
+                                        )
+                                      )}
+                                      <time className="text-[10px] font-mono text-slate-400">
+                                        {formatDateId(reply.createdAt)}
+                                      </time>
+                                    </div>
                                   </div>
                                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line">
                                     {reply.message}

@@ -30,10 +30,10 @@ export const proyekData = [
 
 export const blogData = [
   {
-    slug: "proses-bikin-portofolio",
-    title: "Proses Bikin Portofolio Ini: Drama Scroll-Jacking, Lag, dan Semua Percobaan Gagalnya",
-    date: "25 Agustus 2026",
-    excerpt: "Behind the scenes bikin web porto dari nol — dari hero yang bandel, scroll yang lag parah, sampai fitur yang terpaksa di-cut karena terlalu berat. Ini ceritanya.",
+    slug: "kenapa-model-ai-uncen-dari-cina-dan-sering-halu",
+    title: 'Kenapa Model AI "Uncen" Itu Hampir Semuanya dari Cina — dan Kenapa Jawabannya Sering Halu',
+    date: "19 Desember 2026",
+    excerpt: "Dua keluhan yang selalu muncul bareng, dan hampir selalu dibahas terpisah. Padahal keduanya keluar dari pipa produksi yang sama. Ini penjelasan jujurnya.",
   },
 ];
 
