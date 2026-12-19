@@ -52,8 +52,7 @@ export default function About() {
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-xl font-bold text-slate-900 tracking-tight">Profil Singkat</h3>
-                  <span className="animated-shimmer-badge inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-emerald-800 border border-emerald-300 shadow-xs">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="text-xs font-medium text-slate-500">
                     Open to collaborate
                   </span>
                 </div>

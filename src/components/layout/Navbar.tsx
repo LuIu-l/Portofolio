@@ -10,7 +10,7 @@ const navLinks = [
   { name: "Proyek", href: "/proyek" },
   { name: "Blog", href: "/blog" },
   { name: "Gallery", href: "/gallery" },
-  { name: "Teman", href: "/#teman" },
+  { name: "Guestbook", href: "/guestbook" },
   { name: "Contact", href: "/#contact" },
 ];
 
@@ -155,9 +155,9 @@ export default function Navbar() {
                 {isMenuOpen ? (
                   <motion.g
                     key="close"
-                    initial={{ opacity: 0, rotate: -45 }}
-                    animate={{ opacity: 1, rotate: 0 }}
-                    exit={{ opacity: 0, rotate: 45 }}
+                    initial={{ opacity: 0, filter: "blur(4px)", rotate: -45 }}
+                    animate={{ opacity: 1, filter: "blur(0px)", rotate: 0 }}
+                    exit={{ opacity: 0, filter: "blur(4px)", rotate: 45 }}
                     transition={{ duration: 0.2 }}
                   >
                     <line x1="18" y1="6" x2="6" y2="18" />
@@ -166,9 +166,9 @@ export default function Navbar() {
                 ) : (
                   <motion.g
                     key="open"
-                    initial={{ opacity: 0, rotate: 45 }}
-                    animate={{ opacity: 1, rotate: 0 }}
-                    exit={{ opacity: 0, rotate: -45 }}
+                    initial={{ opacity: 0, filter: "blur(4px)", rotate: 45 }}
+                    animate={{ opacity: 1, filter: "blur(0px)", rotate: 0 }}
+                    exit={{ opacity: 0, filter: "blur(4px)", rotate: -45 }}
                     transition={{ duration: 0.2 }}
                   >
                     <line x1="4" x2="20" y1="6" y2="6" />

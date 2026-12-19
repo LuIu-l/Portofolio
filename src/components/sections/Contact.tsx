@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { FadeInSection } from "@/components/ui/FadeInSection";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { Toast } from "@/components/ui/Toast";
+import { iconCrossfadeVariant } from "@/lib/animations";
 
 export default function Contact() {
   const [name, setName] = useState("");
@@ -13,6 +15,17 @@ export default function Contact() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [showToast, setShowToast] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("alifikhwanauladalhafidz@gmail.com");
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Fallback ignored
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -75,17 +88,19 @@ export default function Contact() {
                 <label htmlFor="message" className="block text-xs font-medium text-slate-600 mb-1.5">Pesan</label>
                 <textarea id="message" rows={4} value={message} onChange={(e) => setMessage(e.target.value)} className={inputClass} placeholder="Halo Alif..." required />
               </div>
-              <MagneticButton
-                type="submit"
-                disabled={status === "loading"}
-                className={`w-full font-medium py-3 rounded-xl text-sm shadow-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 ${
-                  status === "loading"
-                    ? "bg-slate-300 text-slate-500 cursor-not-allowed"
-                    : "bg-slate-900 hover:bg-slate-800 text-white"
-                }`}
-              >
-                {status === "loading" ? "Mengirim..." : "Kirim Pesan"}
-              </MagneticButton>
+              <motion.div whileTap={{ scale: 0.97 }}>
+                <MagneticButton
+                  type="submit"
+                  disabled={status === "loading"}
+                  className={`w-full font-medium py-3 rounded-xl text-sm shadow-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 ${
+                    status === "loading"
+                      ? "bg-slate-300 text-slate-500 cursor-not-allowed"
+                      : "bg-slate-900 hover:bg-slate-800 text-white"
+                  }`}
+                >
+                  {status === "loading" ? "Mengirim..." : "Kirim Pesan"}
+                </MagneticButton>
+              </motion.div>
               
               <div aria-live="polite">
                 {status === "success" && (
@@ -101,15 +116,65 @@ export default function Contact() {
           <div>
             <h3 className="text-lg font-bold text-slate-900 mb-5">Kontak Langsung</h3>
             <ul className="space-y-4">
+              <li>
+                <div className="flex items-center justify-between gap-2">
+                  <a
+                    href="mailto:alifikhwanauladalhafidz@gmail.com"
+                    aria-label="Hubungi via alifikhwanauladalhafidz@gmail.com"
+                    className="flex items-center gap-3 text-slate-600 hover:text-slate-900 hover:translate-x-1.5 transition-all duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-lg p-1 -ml-1 min-w-0"
+                  >
+                    <div className="w-9 h-9 rounded-full bg-slate-100 group-hover:bg-slate-900 group-hover:text-white flex items-center justify-center text-base transition-all duration-200 shadow-xs shrink-0">
+                      📧
+                    </div>
+                    <span className="text-sm font-medium truncate">alifikhwanauladalhafidz@gmail.com</span>
+                  </a>
+                  <motion.button
+                    type="button"
+                    whileTap={{ scale: 0.97 }}
+                    onClick={handleCopyEmail}
+                    aria-label={copiedEmail ? "Email tersalin" : "Salin alamat email"}
+                    className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer"
+                  >
+                    <AnimatePresence mode="wait" initial={false}>
+                      {copiedEmail ? (
+                        <motion.span
+                          key="copied"
+                          variants={iconCrossfadeVariant}
+                          initial="initial"
+                          animate="animate"
+                          exit="exit"
+                          className="inline-flex items-center gap-1 text-emerald-700"
+                        >
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                          Tersalin
+                        </motion.span>
+                      ) : (
+                        <motion.span
+                          key="copy"
+                          variants={iconCrossfadeVariant}
+                          initial="initial"
+                          animate="animate"
+                          exit="exit"
+                          className="inline-flex items-center gap-1"
+                        >
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
+                          Salin
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+                  </motion.button>
+                </div>
+              </li>
               {[
-                { icon: "📧", label: "alifikhwanauladalhafidz@gmail.com", href: "mailto:alifikhwanauladalhafidz@gmail.com" },
-                { icon: "📱", label: "083822481575", href: "tel:+6283822481575" },
-                { icon: "💻", label: "GitHub", href: "https://github.com/LuIu-l" },
-                { icon: "📷", label: "Instagram", href: "https://www.instagram.com/lulu.__1_/" },
+                { icon: "💬", label: "WhatsApp", href: "https://wa.me/6283822481575", external: true },
+                { icon: "💻", label: "GitHub", href: "https://github.com/LuIu-l", external: true },
+                { icon: "📷", label: "Instagram", href: "https://www.instagram.com/lulu.__1_/", external: true },
               ].map((item, idx) => (
                 <li key={item.label}>
                   <a 
-                    href={item.href} 
+                    href={item.href}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noopener noreferrer" : undefined}
                     aria-label={`Hubungi via ${item.label}`}
                     style={{ transitionDelay: `${idx * 40}ms` }}
                     className="flex items-center gap-3 text-slate-600 hover:text-slate-900 hover:translate-x-1.5 transition-all duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-lg p-1 -ml-1"

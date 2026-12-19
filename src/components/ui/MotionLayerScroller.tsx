@@ -17,6 +17,7 @@ interface ImageItem {
 
 interface MotionLayerScrollerProps {
   images: ImageItem[];
+  onImageClick?: (img: ImageItem) => void;
 }
 
 // ─── Per-layer config ─────────────────────────────────────────────────────────
@@ -37,28 +38,35 @@ function ParallaxCard({
   src,
   alt,
   isEager,
+  onClick,
 }: {
   src: string;
   alt: string;
   isEager?: boolean;
+  onClick?: () => void;
 }) {
   return (
-    <div className="relative rounded-lg overflow-hidden shadow-md bg-slate-100 aspect-[3/4] w-full">
+    <button
+      type="button"
+      onClick={onClick}
+      className="relative rounded-lg overflow-hidden shadow-md bg-slate-100 aspect-[3/4] w-full cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+      aria-label={`Lihat ${alt}`}
+    >
       <Image
         src={src}
         alt={alt}
         fill
         sizes="(max-width: 768px) 45vw, 22vw"
         quality={65}
-        className="object-cover"
+        className="object-cover group-hover:scale-105 transition-transform duration-300"
         loading={isEager ? "eager" : "lazy"}
       />
-    </div>
+    </button>
   );
 }
 
 // ─── Public component ─────────────────────────────────────────────────────────
-export function MotionLayerScroller({ images }: MotionLayerScrollerProps) {
+export function MotionLayerScroller({ images, onImageClick }: MotionLayerScrollerProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
 
@@ -124,7 +132,6 @@ export function MotionLayerScroller({ images }: MotionLayerScrollerProps) {
               // Only hint the GPU for this layer while section is near viewport
               willChange: inView && !shouldReduceMotion ? "transform" : "auto",
             }}
-            aria-hidden="true"
           >
             {layerImages.map((img, i) => (
               <ParallaxCard
@@ -132,6 +139,7 @@ export function MotionLayerScroller({ images }: MotionLayerScrollerProps) {
                 src={img.src}
                 alt={img.alt}
                 isEager={li === 2 && i === 0}
+                onClick={() => onImageClick?.(img)}
               />
             ))}
           </motion.div>

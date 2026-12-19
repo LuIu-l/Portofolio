@@ -6,7 +6,7 @@ export const proyekData = [
     description: "Website company profile modern menggunakan Next.js dan Tailwind CSS.",
     tools: ["Next.js", "Tailwind CSS", "Framer Motion"],
     image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2426&auto=format&fit=crop",
-    link: "#",
+    link: "https://github.com/LuIu-l",
   },
   {
     slug: "aplikasi-kasir",
@@ -15,7 +15,7 @@ export const proyekData = [
     description: "Aplikasi Point of Sales (POS) untuk UMKM dengan fitur laporan penjualan.",
     tools: ["Vue.js", "Laravel", "MySQL"],
     image: "https://images.unsplash.com/photo-1555421689-491a97ff2040?q=80&w=2370&auto=format&fit=crop",
-    link: "#",
+    link: "https://github.com/LuIu-l",
   },
   {
     slug: "desain-ui-ux-ecommerce",
@@ -24,7 +24,7 @@ export const proyekData = [
     description: "Eksplorasi desain antarmuka aplikasi e-commerce yang user-friendly.",
     tools: ["Figma"],
     image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=2000&auto=format&fit=crop",
-    link: "#",
+    link: "https://github.com/LuIu-l",
   },
 ];
 
@@ -58,7 +58,16 @@ export const temanData = [
   },
 ];
 
-export const galleryData = [
+export interface GalleryItem {
+  slug: string;
+  title: string;
+  type: string;
+  image: string;
+  camera?: string;
+  location?: string;
+}
+
+export const galleryData: GalleryItem[] = [
   {
     slug: "foto-1",
     title: "Hasil karya fotografi Alif",

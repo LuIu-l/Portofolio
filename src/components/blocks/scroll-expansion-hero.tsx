@@ -65,9 +65,14 @@ export function ScrollExpandMedia({
           className="absolute inset-0 z-30 flex flex-col items-center justify-center pointer-events-none"
         >
           <div className="flex gap-2 md:gap-4 overflow-hidden px-4 w-full justify-center items-center flex-wrap">
-            <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-slate-900 tracking-tight text-center">
+            <motion.h1
+              initial={shouldReduceMotion ? false : { y: "100%", opacity: 0 }}
+              animate={{ y: "0%", opacity: 1 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-slate-900 tracking-tight text-center"
+            >
               {title}
-            </h1>
+            </motion.h1>
           </div>
           <p className="mt-4 text-base md:text-lg text-slate-600 font-medium tracking-wide text-center">
             <TextScramble text={subtitle} speed={25} />
