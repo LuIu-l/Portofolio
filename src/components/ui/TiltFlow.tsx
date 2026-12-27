@@ -109,6 +109,7 @@ const FlowCard = ({
 };
 
 export function TiltFlow({ images }: TiltFlowProps) {
+  const shouldReduceMotion = useReducedMotion();
   const isTouchDevice = useSyncExternalStore(
     () => () => {},
     () => window.matchMedia("(hover: none), (pointer: coarse)").matches,
@@ -150,9 +151,17 @@ export function TiltFlow({ images }: TiltFlowProps) {
           return (
             <motion.div
               key={img.src + i}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: (i % 12) * 0.05 }}
+              initial={
+                shouldReduceMotion
+                  ? false
+                  : { clipPath: "inset(100% 0% 0% 0%)", opacity: 0 }
+              }
+              animate={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
+              transition={{
+                duration: 0.35,
+                delay: Math.min((i % 12) * 0.03, 0.2),
+                ease: [0.22, 1, 0.36, 1],
+              }}
               onMouseEnter={() => setHoveredIndex(i)}
               className="relative"
             >
@@ -163,12 +172,14 @@ export function TiltFlow({ images }: TiltFlowProps) {
       </div>
       
       {hasMore && (
-        <button 
+        <motion.button
+          type="button"
+          whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
           onClick={() => setAdditionalCount((prev) => prev + 12)}
           className="mt-12 px-8 py-3 bg-slate-900 text-white font-medium rounded-lg hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2 cursor-pointer select-none"
         >
           Muat Lebih Banyak
-        </button>
+        </motion.button>
       )}
 
       <ImageLightbox

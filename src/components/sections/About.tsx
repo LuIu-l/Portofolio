@@ -1,14 +1,10 @@
 "use client";
 
-import { FadeInSection } from "@/components/ui/FadeInSection";
-import { TextReveal } from "@/components/ui/TextReveal";
-import { TiltCard } from "@/components/ui/TiltCard";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
-import { motion } from "framer-motion";
-import { staggerItem } from "@/lib/animations";
-import { LightweightParallax } from "@/components/ui/LightweightParallax";
+import { motion, useReducedMotion } from "framer-motion";
 
 export default function About() {
+  const shouldReduceMotion = useReducedMotion();
+
   const skillCategories = [
     {
       title: "Frontend & UI",
@@ -28,121 +24,85 @@ export default function About() {
     },
   ];
 
+  const profileRows = [
+    { label: "Pendidikan", value: "SMK Marhas Margahayu" },
+    { label: "Lokasi", value: "Bandung, Indonesia" },
+    { label: "Organisasi", value: "Pramuka — Hartaka (Bendahara)" },
+    { label: "Fokus Kreatif", value: "Sinematik & Storytelling" },
+    { label: "Pencapaian", value: "Juara 4 — Lomba Kreasi Foto Pramuka" },
+  ];
+
   return (
-    <FadeInSection
+    <section
       id="about"
-      className="container mx-auto px-4 max-w-6xl scroll-mt-24 relative"
-      stagger
+      className="container mx-auto px-4 max-w-6xl scroll-mt-24"
     >
-      <LightweightParallax className="bg-gradient-to-br from-slate-100/60 to-transparent rounded-3xl" />
-
-      <div className="text-center mb-12">
-        <TextReveal
-          text="Tentang Saya"
-          as="h2"
-          className="text-3xl font-bold text-slate-900 justify-center inline-flex relative after:content-[''] after:absolute after:-bottom-2 after:left-1/4 after:right-1/4 after:h-[2px] after:bg-slate-900 after:rounded-full"
-        />
+      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-8">
+        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+          Tentang Saya
+        </h2>
+        <span className="text-xs font-medium text-slate-500">
+          Open to collaborate
+        </span>
       </div>
 
-      <div className="grid md:grid-cols-12 gap-8 items-start">
-        {/* Kolom Kiri: Profil & Latar Belakang */}
-        <motion.div variants={staggerItem} className="md:col-span-5">
-          <TiltCard className="h-full">
-            <SpotlightCard showViewfinder className="h-full flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-bold text-slate-900 tracking-tight">Profil Singkat</h3>
-                  <span className="text-xs font-medium text-slate-500">
-                    Open to collaborate
-                  </span>
-                </div>
+      <div className="border-t border-slate-200 pt-8 grid md:grid-cols-12 gap-10 md:gap-12 items-start">
+        {/* Kolom Kiri: Bio & Data Ringkas (Editorial, tanpa card berat) */}
+        <div className="md:col-span-5">
+          <p className="text-slate-700 text-base leading-relaxed mb-8">
+            Saya Alif Ikhwan Aulad Alhafidz, seorang Developer yang berfokus membangun antarmuka web modern serta praktisi visual di bidang fotografi dan videografi sinematik.
+          </p>
 
-                <p className="text-slate-600 text-sm md:text-base leading-relaxed mb-6">
-                  Saya Alif Ikhwan Aulad Alhafidz, seorang Developer yang berfokus membangun antarmuka web modern serta praktisi visual di bidang fotografi dan videografi sinematik.
-                </p>
-
-                <div className="space-y-3 border-t border-slate-100 pt-5 text-sm text-slate-600">
-                  <div className="flex justify-between py-1 border-b border-slate-50">
-                    <span className="text-slate-500 font-medium">Pendidikan</span>
-                    <span className="text-slate-800 text-right font-medium">SMK Marhas Margahayu</span>
-                  </div>
-                  <div className="flex justify-between py-1 border-b border-slate-50">
-                    <span className="text-slate-500 font-medium">Lokasi</span>
-                    <span className="text-slate-800 font-medium">Bandung, Indonesia</span>
-                  </div>
-                  <div className="flex justify-between py-1 border-b border-slate-50">
-                    <span className="text-slate-500 font-medium">Organisasi</span>
-                    <span className="text-slate-800 font-medium">Pramuka — Hartaka (Bendahara)</span>
-                  </div>
-                  <div className="flex justify-between py-1">
-                    <span className="text-slate-500 font-medium">Fokus Kreatif</span>
-                    <span className="text-slate-800 font-medium">Sinematik &amp; Storytelling</span>
-                  </div>
-                </div>
+          <dl className="divide-y divide-slate-200 border-t border-b border-slate-200 text-sm">
+            {profileRows.map((row) => (
+              <div
+                key={row.label}
+                className="flex flex-wrap justify-between gap-x-4 gap-y-1 py-3"
+              >
+                <dt className="text-slate-500 font-medium">{row.label}</dt>
+                <dd className="text-slate-900 font-medium text-right break-words">
+                  {row.value}
+                </dd>
               </div>
+            ))}
+          </dl>
+        </div>
 
-              <div className="mt-8 pt-5 border-t border-slate-100">
-                <h4 className="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-3">Pencapaian</h4>
-                <div className="bg-slate-50/80 rounded-lg p-3 border border-slate-100">
-                  <p className="text-xs font-semibold text-slate-800">Juara 4 — Lomba Kreasi Foto Pramuka</p>
-                  <p className="text-[11px] text-slate-500 mt-0.5">Kompetisi karya visual fotografi</p>
-                </div>
-              </div>
-            </SpotlightCard>
-          </TiltCard>
-        </motion.div>
-
-        {/* Kolom Kanan: Keahlian & Tools Terorganisir */}
-        <motion.div variants={staggerItem} className="md:col-span-7">
-          <TiltCard className="h-full">
-            <SpotlightCard showViewfinder className="h-full">
-              <div className="mb-6">
-                <h3 className="text-xl font-bold text-slate-900 tracking-tight">Keahlian &amp; Tools</h3>
-                <p className="text-xs text-slate-500 mt-1">
-                  Teknologi, bahasa pemrograman, dan alat produksi yang saya gunakan dalam pengerjaan proyek.
+        {/* Kolom Kanan: Keahlian & Tools (Editorial Grid) */}
+        <div className="md:col-span-7 flex flex-col justify-between h-full">
+          <div className="grid sm:grid-cols-2 gap-x-8 gap-y-8">
+            {skillCategories.map((cat) => (
+              <div key={cat.title} className="border-t border-slate-200 pt-4">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                  {cat.title}
+                </h3>
+                <p className="text-sm text-slate-800 leading-relaxed">
+                  {cat.skills.join(" · ")}
                 </p>
               </div>
+            ))}
+          </div>
 
-              <div className="grid sm:grid-cols-2 gap-4">
-                {skillCategories.map((cat) => (
-                  <div
-                    key={cat.title}
-                    className="border-sweep-card p-4 border border-slate-200/80 hover:border-transparent transition-colors"
-                  >
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
-                      {cat.title}
-                    </h4>
-                    <div className="flex flex-wrap gap-1.5">
-                      {cat.skills.map((skill, idx) => (
-                        <span
-                          key={skill}
-                          style={{ animationDelay: `${idx * 60 + 100}ms` }}
-                          className="animate-badge-pop px-2.5 py-1 text-xs font-medium text-slate-700 bg-white rounded-md border border-slate-200/80 shadow-xs transition-transform duration-150 hover:-translate-y-0.5"
-                        >
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-6 p-4 rounded-xl bg-slate-900 text-slate-50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                <div>
-                  <p className="text-xs font-semibold text-slate-200">Tertarik berkolaborasi atau mendiskusikan proyek?</p>
-                  <p className="text-[11px] text-slate-400 mt-0.5">Terbuka untuk pekerjaan web development dan kebutuhan visual.</p>
-                </div>
-                <a
-                  href="#contact"
-                  className="inline-flex items-center text-xs font-medium px-3.5 py-1.5 rounded-lg bg-white text-slate-900 hover:bg-slate-100 transition-colors shrink-0"
-                >
-                  Hubungi Saya
-                </a>
-              </div>
-            </SpotlightCard>
-          </TiltCard>
-        </motion.div>
+          <div className="mt-10 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <p className="text-sm text-slate-600">
+              Terbuka untuk kolaborasi web development dan dokumentasi visual.
+            </p>
+            <motion.a
+              href="#contact"
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 hover:text-slate-600 transition-colors shrink-0"
+            >
+              <span>Hubungi Saya</span>
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              >
+                &rarr;
+              </span>
+            </motion.a>
+          </div>
+        </div>
       </div>
-    </FadeInSection>
+    </section>
   );
 }

@@ -70,7 +70,7 @@ export default function Contact() {
         </div>
         
         <div className="grid md:grid-cols-2 gap-8 md:gap-12 text-left">
-          <div>
+          <div className="min-w-0">
             <h3 className="text-lg font-bold text-slate-900 mb-5">Kirim Pesan</h3>
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Honeypot */}
@@ -113,7 +113,7 @@ export default function Contact() {
             </form>
           </div>
           
-          <div>
+          <div className="min-w-0">
             <h3 className="text-lg font-bold text-slate-900 mb-5">Kontak Langsung</h3>
             <ul className="space-y-4">
               <li>
