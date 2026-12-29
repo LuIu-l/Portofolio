@@ -24,10 +24,12 @@ export function ImageLightbox({ isOpen, onClose, image, layoutId }: ImageLightbo
 
   // Reset zoom & pan saat image berganti atau lightbox dibuka
   useEffect(() => {
-    if (isOpen) {
+    if (!isOpen) return;
+    const raf = requestAnimationFrame(() => {
       setZoomLevel(1);
       setPosition({ x: 0, y: 0 });
-    }
+    });
+    return () => cancelAnimationFrame(raf);
   }, [isOpen, image?.src]);
 
   // Body scroll lock
@@ -40,6 +42,23 @@ export function ImageLightbox({ isOpen, onClose, image, layoutId }: ImageLightbo
       };
     }
   }, [isOpen]);
+
+  const handleZoomIn = () => {
+    setZoomLevel((prev) => Math.min(prev + 0.5, 4));
+  };
+
+  const handleZoomOut = () => {
+    setZoomLevel((prev) => {
+      const next = Math.max(prev - 0.5, 1);
+      if (next === 1) setPosition({ x: 0, y: 0 });
+      return next;
+    });
+  };
+
+  const resetZoom = () => {
+    setZoomLevel(1);
+    setPosition({ x: 0, y: 0 });
+  };
 
   // Focus trap & keyboard controls (+, -, 0, Escape)
   useEffect(() => {
@@ -61,23 +80,6 @@ export function ImageLightbox({ isOpen, onClose, image, layoutId }: ImageLightbo
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
-
-  const handleZoomIn = () => {
-    setZoomLevel((prev) => Math.min(prev + 0.5, 4));
-  };
-
-  const handleZoomOut = () => {
-    setZoomLevel((prev) => {
-      const next = Math.max(prev - 0.5, 1);
-      if (next === 1) setPosition({ x: 0, y: 0 });
-      return next;
-    });
-  };
-
-  const resetZoom = () => {
-    setZoomLevel(1);
-    setPosition({ x: 0, y: 0 });
-  };
 
   // Zoom berpusat pada koordinat kursor mouse (Cursor-focused zoom)
   const zoomAtPoint = (cursorX: number, cursorY: number, newZoom: number) => {
@@ -169,7 +171,7 @@ export function ImageLightbox({ isOpen, onClose, image, layoutId }: ImageLightbo
               onClick={handleZoomOut}
               disabled={zoomLevel <= 1}
               aria-label="Perkecil zoom"
-              className="w-9 h-9 flex items-center justify-center text-white/90 hover:text-white hover:bg-white/15 disabled:opacity-40 disabled:hover:bg-transparent rounded-full transition-colors focus:outline-none"
+              className="w-9 h-9 flex items-center justify-center text-white/90 hover:text-white hover:bg-card/15 disabled:opacity-40 disabled:hover:bg-transparent rounded-full transition-colors focus:outline-none"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -181,7 +183,7 @@ export function ImageLightbox({ isOpen, onClose, image, layoutId }: ImageLightbo
               type="button"
               onClick={resetZoom}
               title="Reset Zoom (0)"
-              className="text-xs font-semibold px-2 py-1 text-white/90 hover:text-white hover:bg-white/15 rounded-md transition-colors"
+              className="text-xs font-semibold px-2 py-1 text-white/90 hover:text-white hover:bg-card/15 rounded-md transition-colors"
             >
               {Math.round(zoomLevel * 100)}%
             </button>
@@ -192,7 +194,7 @@ export function ImageLightbox({ isOpen, onClose, image, layoutId }: ImageLightbo
               onClick={handleZoomIn}
               disabled={zoomLevel >= 4}
               aria-label="Perbesar zoom"
-              className="w-9 h-9 flex items-center justify-center text-white/90 hover:text-white hover:bg-white/15 disabled:opacity-40 disabled:hover:bg-transparent rounded-full transition-colors focus:outline-none"
+              className="w-9 h-9 flex items-center justify-center text-white/90 hover:text-white hover:bg-card/15 disabled:opacity-40 disabled:hover:bg-transparent rounded-full transition-colors focus:outline-none"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -200,7 +202,7 @@ export function ImageLightbox({ isOpen, onClose, image, layoutId }: ImageLightbo
               </svg>
             </button>
 
-            <div className="w-[1px] h-5 bg-white/20 my-auto" />
+            <div className="w-[1px] h-5 bg-card/20 my-auto" />
 
             {/* Close Button (X) */}
             <button
@@ -208,7 +210,7 @@ export function ImageLightbox({ isOpen, onClose, image, layoutId }: ImageLightbo
               type="button"
               onClick={onClose}
               aria-label="Tutup galeri"
-              className="w-9 h-9 flex items-center justify-center text-white hover:bg-white/20 rounded-full transition-colors focus:outline-none cursor-pointer"
+              className="w-9 h-9 flex items-center justify-center text-white hover:bg-card/20 rounded-full transition-colors focus:outline-none cursor-pointer"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="18" y1="6" x2="6" y2="18"></line>

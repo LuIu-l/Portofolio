@@ -39,22 +39,24 @@ export const blogData = [
 
 export const temanData = [
   {
-    name: "anggay",
-    role: "Developer",
-    avatar: "https://github.com/RyukaAngga.png",
-    link: "https://github.com/RyukaAngga",
+    name: "Fachri Anggay",
+    domain: "fachriportfolio.cv",
+    link: "https://fachriportfolio.cv",
   },
   {
-    name: "Davin",
-    role: "Developer",
-    avatar: "https://github.com/davingm.png",
-    link: "https://github.com/davingm",
+    name: "Arief Fajar",
+    domain: "arief-psi.vercel.app",
+    link: "https://arief-psi.vercel.app/",
   },
   {
-    name: "Kahfi",
-    role: "Developer",
-    avatar: "https://api.dicebear.com/7.x/identicon/png?seed=kahfi",
-    link: "https://github.com/0x6b6679",
+    name: "Davingm",
+    domain: "davingm.com",
+    link: "https://davingm.com",
+  },
+  {
+    name: "Fikri Jawa",
+    domain: "avicenna.gg7.dev",
+    link: "https://avicenna.gg7.dev",
   },
 ];
 

@@ -49,7 +49,7 @@ function ParallaxCard({
     <button
       type="button"
       onClick={onClick}
-      className="relative rounded-lg overflow-hidden shadow-md bg-slate-100 aspect-[3/4] w-full cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+      className="relative rounded-lg overflow-hidden shadow-md bg-muted aspect-[3/4] w-full cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       aria-label={`Lihat ${alt}`}
     >
       <Image
@@ -97,7 +97,7 @@ export function MotionLayerScroller({ images, onImageClick }: MotionLayerScrolle
     >
       {/* Subtle scroll hint label */}
       <div className="absolute top-8 left-1/2 -translate-x-1/2 z-10 pointer-events-none select-none">
-        <p className="text-slate-400 text-xs tracking-[0.25em] uppercase font-medium">
+        <p className="text-muted-foreground/80 text-xs tracking-[0.25em] uppercase font-medium">
           scroll to explore
         </p>
       </div>

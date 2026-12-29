@@ -84,15 +84,18 @@ export default function GuestbookClient() {
   const isOwnerMode = ownerActive || effectiveAdminKey.length > 0;
 
   useEffect(() => {
-    try {
-      const savedKey = sessionStorage.getItem(ADMIN_STORAGE_KEY);
-      if (savedKey) {
-        setAdminKey(savedKey);
-        setOwnerActive(true);
+    const id = window.setTimeout(() => {
+      try {
+        const savedKey = sessionStorage.getItem(ADMIN_STORAGE_KEY);
+        if (savedKey) {
+          setAdminKey(savedKey);
+          setOwnerActive(true);
+        }
+      } catch {
+        // sessionStorage unavailable
       }
-    } catch {
-      // sessionStorage unavailable
-    }
+    }, 0);
+    return () => window.clearTimeout(id);
   }, []);
 
   useEffect(() => {
@@ -300,7 +303,7 @@ export default function GuestbookClient() {
       <div
         role="tablist"
         aria-label="Pilih mode guestbook"
-        className="flex border-b border-slate-200 mb-8 gap-6"
+        className="flex border-b border-border mb-8 gap-6"
       >
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
@@ -313,7 +316,7 @@ export default function GuestbookClient() {
               whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
               onClick={() => setActiveTab(tab.id)}
               className={`relative pb-3 text-sm font-semibold transition-colors cursor-pointer focus:outline-none ${
-                isActive ? "text-slate-900" : "text-slate-400 hover:text-slate-700"
+                isActive ? "text-foreground" : "text-muted-foreground/80 hover:text-foreground/80"
               }`}
             >
               {tab.label}
@@ -321,7 +324,7 @@ export default function GuestbookClient() {
                 <motion.span
                   layoutId={shouldReduceMotion ? undefined : "guestbook-tab-indicator"}
                   transition={{ duration: 0.2 }}
-                  className="absolute inset-x-0 bottom-0 h-[2px] bg-slate-900"
+                  className="absolute inset-x-0 bottom-0 h-[2px] bg-primary"
                 />
               )}
             </motion.button>
@@ -339,17 +342,17 @@ export default function GuestbookClient() {
             transition={{ duration: 0.2 }}
           >
             {configured === null ? (
-              <div className="py-8 text-sm text-slate-400">Memuat buku tamu...</div>
+              <div className="py-8 text-sm text-muted-foreground/80">Memuat buku tamu...</div>
             ) : !configured ? (
-              <div className="border border-slate-200 rounded-xl p-6 sm:p-8 bg-white">
-                <p className="text-sm font-semibold text-slate-900 mb-2">
+              <div className="border border-border rounded-xl p-6 sm:p-8 bg-card">
+                <p className="text-sm font-semibold text-foreground mb-2">
                   Guestbook Tanpa Login belum dikonfigurasi
                 </p>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-sm text-muted-foreground leading-relaxed">
                   Hubungkan database Upstash Redis dengan menambahkan{" "}
-                  <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">UPSTASH_REDIS_REST_URL</code> dan{" "}
-                  <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">UPSTASH_REDIS_REST_TOKEN</code> pada{" "}
-                  <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">.env.local</code>.
+                  <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">UPSTASH_REDIS_REST_URL</code> dan{" "}
+                  <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">UPSTASH_REDIS_REST_TOKEN</code> pada{" "}
+                  <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">.env.local</code>.
                 </p>
               </div>
             ) : (
@@ -369,7 +372,7 @@ export default function GuestbookClient() {
                   />
 
                   <div>
-                    <label htmlFor="gb-name" className="block text-xs font-medium text-slate-600 mb-1.5">
+                    <label htmlFor="gb-name" className="block text-xs font-medium text-muted-foreground mb-1.5">
                       Nama
                     </label>
                     <input
@@ -380,16 +383,16 @@ export default function GuestbookClient() {
                       maxLength={50}
                       placeholder="Nama Anda"
                       required
-                      className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900 transition-colors text-base sm:text-sm"
+                      className="w-full bg-card border border-border rounded-lg px-4 py-2.5 text-foreground placeholder:text-muted-foreground/80 focus:outline-none focus:border-slate-900 focus:ring-1 focus:ring-ring transition-colors text-base sm:text-sm"
                     />
                   </div>
 
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label htmlFor="gb-message" className="block text-xs font-medium text-slate-600">
+                      <label htmlFor="gb-message" className="block text-xs font-medium text-muted-foreground">
                         Pesan
                       </label>
-                      <span className="text-[11px] font-mono text-slate-400">
+                      <span className="text-[11px] font-mono text-muted-foreground/80">
                         {message.length}/300
                       </span>
                     </div>
@@ -401,7 +404,7 @@ export default function GuestbookClient() {
                       maxLength={300}
                       placeholder="Tulis sapaan, masukan, atau jejak..."
                       required
-                      className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900 transition-colors text-base sm:text-sm"
+                      className="w-full bg-card border border-border rounded-lg px-4 py-2.5 text-foreground placeholder:text-muted-foreground/80 focus:outline-none focus:border-slate-900 focus:ring-1 focus:ring-ring transition-colors text-base sm:text-sm"
                     />
                   </div>
 
@@ -413,8 +416,8 @@ export default function GuestbookClient() {
                         whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
                         className={`px-5 py-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                           submitting
-                            ? "bg-slate-300 text-slate-500 cursor-not-allowed"
-                            : "bg-slate-900 hover:bg-slate-800 text-white"
+                            ? "bg-slate-300 text-muted-foreground cursor-not-allowed"
+                            : "bg-primary hover:bg-primary text-white"
                         }`}
                       >
                         {submitting ? "Mengirim..." : "Kirim Pesan"}
@@ -427,7 +430,7 @@ export default function GuestbookClient() {
                           <button
                             type="button"
                             onClick={handleClearAdminKey}
-                            className="underline hover:text-slate-900 cursor-pointer"
+                            className="underline hover:text-foreground cursor-pointer"
                           >
                             Keluar
                           </button>
@@ -436,7 +439,7 @@ export default function GuestbookClient() {
                         <button
                           type="button"
                           onClick={() => setShowOwnerInput((prev) => !prev)}
-                          className="text-[11px] text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
+                          className="text-[11px] text-muted-foreground/80 hover:text-muted-foreground transition-colors cursor-pointer"
                         >
                           Mode Pemilik
                         </button>
@@ -467,12 +470,12 @@ export default function GuestbookClient() {
                         }}
                         placeholder="Masukkan kunci pemilik..."
                         aria-label="Kunci Mode Pemilik"
-                        className="w-full max-w-xs bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900"
+                        className="w-full max-w-xs bg-card border border-border rounded-lg px-3 py-1.5 text-xs text-foreground placeholder:text-muted-foreground/80 focus:outline-none focus:border-slate-900"
                       />
                       <button
                         type="button"
                         onClick={handleSaveAdminKey}
-                        className="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800 cursor-pointer"
+                        className="px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-medium hover:bg-primary cursor-pointer"
                       >
                         Aktifkan
                       </button>
@@ -481,9 +484,9 @@ export default function GuestbookClient() {
                 </form>
 
                 {/* Editorial Message List */}
-                <div className="border-t border-slate-200 divide-y divide-slate-200">
+                <div className="border-t border-border divide-y divide-slate-200">
                   {entries.length === 0 ? (
-                    <p className="py-8 text-sm text-slate-500 text-center">
+                    <p className="py-8 text-sm text-muted-foreground text-center">
                       Belum ada pesan. Jadilah yang pertama menulis di buku tamu!
                     </p>
                   ) : (
@@ -495,15 +498,15 @@ export default function GuestbookClient() {
                         <article key={entry.id} className="py-5 min-w-0">
                           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-1.5">
                             <div className="flex items-center gap-2 flex-wrap min-w-0">
-                              <h3 className="text-sm font-bold text-slate-900 break-words">{entry.name}</h3>
+                              <h3 className="text-sm font-bold text-foreground break-words">{entry.name}</h3>
                               {entry.isAuthor && <AuthorBadge />}
                             </div>
-                            <time className="text-[11px] font-mono text-slate-400 shrink-0">
+                            <time className="text-[11px] font-mono text-muted-foreground/80 shrink-0">
                               {formatDateId(entry.createdAt)}
                             </time>
                           </div>
 
-                          <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-line break-words">
+                          <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-line break-words">
                             {entry.message}
                           </p>
 
@@ -514,7 +517,7 @@ export default function GuestbookClient() {
                                 setReplyFeedback(null);
                                 setReplyingTo(isReplying ? null : entry.id);
                               }}
-                              className="text-xs font-medium text-slate-400 hover:text-slate-900 transition-colors cursor-pointer"
+                              className="text-xs font-medium text-muted-foreground/80 hover:text-foreground transition-colors cursor-pointer"
                             >
                               {isReplying
                                 ? "Batal"
@@ -526,7 +529,7 @@ export default function GuestbookClient() {
                             {isOwnerMode && (
                               confirmDeleteId === entry.id ? (
                                 <span className="inline-flex items-center gap-2 text-xs">
-                                  <span className="text-slate-500">Yakin?</span>
+                                  <span className="text-muted-foreground">Yakin?</span>
                                   <button
                                     type="button"
                                     disabled={deletingId === entry.id}
@@ -538,7 +541,7 @@ export default function GuestbookClient() {
                                   <button
                                     type="button"
                                     onClick={() => setConfirmDeleteId(null)}
-                                    className="text-slate-500 hover:text-slate-800 cursor-pointer"
+                                    className="text-muted-foreground hover:text-foreground cursor-pointer"
                                   >
                                     Batal
                                   </button>
@@ -559,7 +562,7 @@ export default function GuestbookClient() {
                           {isReplying && (
                             <form
                               onSubmit={(e) => handleReplySubmit(e, entry.id)}
-                              className="mt-4 pl-3 sm:pl-4 border-l-2 border-slate-200 space-y-3"
+                              className="mt-4 pl-3 sm:pl-4 border-l-2 border-border space-y-3"
                             >
                               <input
                                 type="text"
@@ -579,7 +582,7 @@ export default function GuestbookClient() {
                                   maxLength={50}
                                   placeholder="Nama Anda"
                                   required
-                                  className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-base sm:text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900"
+                                  className="w-full bg-card border border-border rounded-lg px-3 py-2 text-base sm:text-xs text-foreground placeholder:text-muted-foreground/80 focus:outline-none focus:border-slate-900"
                                 />
                               </div>
                               <div>
@@ -590,7 +593,7 @@ export default function GuestbookClient() {
                                   maxLength={300}
                                   placeholder="Tulis balasan..."
                                   required
-                                  className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-base sm:text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900"
+                                  className="w-full bg-card border border-border rounded-lg px-3 py-2 text-base sm:text-xs text-foreground placeholder:text-muted-foreground/80 focus:outline-none focus:border-slate-900"
                                 />
                                 <div className="flex items-center justify-between mt-2 gap-2">
                                   <div className="flex items-center gap-2">
@@ -598,19 +601,19 @@ export default function GuestbookClient() {
                                       type="submit"
                                       disabled={replySubmitting}
                                       whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
-                                      className="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors cursor-pointer disabled:bg-slate-300"
+                                      className="px-3.5 py-1.5 rounded-lg bg-primary hover:bg-primary text-white text-xs font-semibold transition-colors cursor-pointer disabled:bg-slate-300"
                                     >
                                       {replySubmitting ? "Mengirim..." : "Kirim Balasan"}
                                     </motion.button>
                                     <button
                                       type="button"
                                       onClick={() => setReplyingTo(null)}
-                                      className="px-3 py-1.5 text-xs text-slate-500 hover:text-slate-900 cursor-pointer"
+                                      className="px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground cursor-pointer"
                                     >
                                       Batal
                                     </button>
                                   </div>
-                                  <span className="text-[11px] font-mono text-slate-400">
+                                  <span className="text-[11px] font-mono text-muted-foreground/80">
                                     {replyMessage.length}/300
                                   </span>
                                 </div>
@@ -623,12 +626,12 @@ export default function GuestbookClient() {
 
                           {/* 1-Level Replies List */}
                           {replies.length > 0 && (
-                            <div className="mt-4 pl-3 sm:pl-4 border-l border-slate-200 space-y-3">
+                            <div className="mt-4 pl-3 sm:pl-4 border-l border-border space-y-3">
                               {replies.map((reply) => (
                                 <div key={reply.id} className="pt-1 min-w-0">
                                   <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-1">
                                     <div className="flex items-center gap-2 flex-wrap min-w-0">
-                                      <span className="text-xs font-bold text-slate-900 break-words">
+                                      <span className="text-xs font-bold text-foreground break-words">
                                         {reply.name}
                                       </span>
                                       {reply.isAuthor && <AuthorBadge />}
@@ -637,7 +640,7 @@ export default function GuestbookClient() {
                                       {isOwnerMode && (
                                         confirmDeleteId === reply.id ? (
                                           <span className="inline-flex items-center gap-1.5 text-[11px]">
-                                            <span className="text-slate-500">Yakin?</span>
+                                            <span className="text-muted-foreground">Yakin?</span>
                                             <button
                                               type="button"
                                               disabled={deletingId === reply.id}
@@ -649,7 +652,7 @@ export default function GuestbookClient() {
                                             <button
                                               type="button"
                                               onClick={() => setConfirmDeleteId(null)}
-                                              className="text-slate-500 hover:text-slate-800 cursor-pointer"
+                                              className="text-muted-foreground hover:text-foreground cursor-pointer"
                                             >
                                               Batal
                                             </button>
@@ -664,12 +667,12 @@ export default function GuestbookClient() {
                                           </button>
                                         )
                                       )}
-                                      <time className="text-[10px] font-mono text-slate-400">
+                                      <time className="text-[10px] font-mono text-muted-foreground/80">
                                         {formatDateId(reply.createdAt)}
                                       </time>
                                     </div>
                                   </div>
-                                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line break-words">
+                                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed whitespace-pre-line break-words">
                                     {reply.message}
                                   </p>
                                 </div>
@@ -693,14 +696,14 @@ export default function GuestbookClient() {
             transition={{ duration: 0.2 }}
           >
             {!isGiscusConfigured ? (
-              <div className="border border-slate-200 rounded-xl p-6 sm:p-8 bg-white">
-                <p className="text-sm font-semibold text-slate-900 mb-2">
+              <div className="border border-border rounded-xl p-6 sm:p-8 bg-card">
+                <p className="text-sm font-semibold text-foreground mb-2">
                   Guestbook GitHub sedang menunggu konfigurasi Giscus
                 </p>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  Tambahkan <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">NEXT_PUBLIC_GISCUS_REPO_ID</code> dan{" "}
-                  <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">NEXT_PUBLIC_GISCUS_CATEGORY_ID</code> pada{" "}
-                  <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">.env.local</code> untuk mengaktifkan komentar berbasis GitHub Discussions.
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Tambahkan <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">NEXT_PUBLIC_GISCUS_REPO_ID</code> dan{" "}
+                  <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">NEXT_PUBLIC_GISCUS_CATEGORY_ID</code> pada{" "}
+                  <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">.env.local</code> untuk mengaktifkan komentar berbasis GitHub Discussions.
                 </p>
               </div>
             ) : (

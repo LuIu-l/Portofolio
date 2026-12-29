@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Image from "next/image";
 import {
@@ -27,7 +27,7 @@ function wrap(min: number, max: number, v: number): number {
   return ((((v - min) % range) + range) % range) + min;
 }
 
-// ─── Single infinite-scrolling row ───────────────────────────────────────────
+// --- Single infinite-scrolling row -------------------------------------------
 
 interface MarqueeRowProps {
   images: ImageItem[];
@@ -92,7 +92,7 @@ function MarqueeRow({ images, baseVelocity }: MarqueeRowProps) {
         {doubled.map((img, i) => (
           <div
             key={i}
-            className="relative flex-shrink-0 rounded-xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100"
+            className="relative flex-shrink-0 rounded-xl overflow-hidden border border-border shadow-sm bg-muted"
             style={{ width: "224px", height: "144px" }}
           >
             <Image
@@ -110,7 +110,7 @@ function MarqueeRow({ images, baseVelocity }: MarqueeRowProps) {
   );
 }
 
-// ─── Public component ─────────────────────────────────────────────────────────
+// --- Public component ---------------------------------------------------------
 
 interface VelocityGalleryProps {
   images: ImageItem[];
@@ -134,7 +134,7 @@ export function VelocityGallery({ images }: VelocityGalleryProps) {
         {images.slice(0, 10).map((img, i) => (
           <div
             key={i}
-            className="relative flex-shrink-0 snap-start rounded-xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100"
+            className="relative flex-shrink-0 snap-start rounded-xl overflow-hidden border border-border shadow-sm bg-muted"
             style={{ width: "224px", height: "144px" }}
           >
             <Image

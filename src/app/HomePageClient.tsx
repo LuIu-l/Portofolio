@@ -1,239 +1,295 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import dynamic from "next/dynamic";
-import { blogData, temanData, galleryData } from "@/lib/data/dummy";
-import Hero from "@/components/sections/Hero";
-import { FadeInSection } from "@/components/ui/FadeInSection";
-import { TextReveal } from "@/components/ui/TextReveal";
-import { TiltCard } from "@/components/ui/TiltCard";
-import { motion } from "framer-motion";
-import { staggerItem } from "@/lib/animations";
-import { useState } from "react";
+import { blogData, temanData } from "@/lib/data/dummy";
 import { GithubProject } from "@/lib/github";
-import { ImageLightbox } from "@/components/ui/ImageLightbox";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
-import { LightweightParallax } from "@/components/ui/LightweightParallax";
-import { StarTicker } from "@/components/ui/StarTicker";
+import { ProjectShowcase } from "@/components/ui/project-showcase";
+import { ProfileScrollStage } from "@/components/ui/profile-scroll-stage";
+import { TextScatter } from "@/components/ui/text-scatter";
+import { SlideUpText } from "@/components/ui/slide-up-text";
 
-// Section dynamic imports dengan fallback shimmer skeleton yang ringan
-const About = dynamic(() => import("@/components/sections/About"), {
-  loading: () => <div className="container mx-auto px-4 max-w-6xl h-96 animate-pulse bg-slate-100/50 rounded-3xl" />,
-});
+const PhotoPocketHero = dynamic(
+  () =>
+    import("@/components/ui/photo-pocket-hero").then(
+      (mod) => mod.PhotoPocketHero
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <section
+        aria-hidden="true"
+        className="w-full min-h-[85svh] border-b border-border bg-background"
+      />
+    ),
+  }
+);
 
 const Contact = dynamic(() => import("@/components/sections/Contact"), {
-  loading: () => <div className="container mx-auto px-4 max-w-4xl h-96 animate-pulse bg-slate-100/50 rounded-2xl" />,
-});
-
-const VelocityGallery = dynamic(() => import("@/components/ui/VelocityGallery").then(mod => mod.VelocityGallery), {
-  ssr: false,
   loading: () => (
-    <div className="container mx-auto px-4 max-w-6xl py-8">
-      <div className="h-48 w-full rounded-2xl bg-slate-100 animate-shimmer border border-slate-200/80 flex items-center justify-center text-slate-400 text-xs font-medium">
-        Memuat Galeri...
-      </div>
-    </div>
-  )
+    <div className="container mx-auto max-w-4xl px-4 h-80 animate-pulse rounded-[var(--radius)] bg-muted/50" />
+  ),
 });
 
-// Prepare images for VelocityGallery (module-level, computed once)
-const galleryImages = galleryData.map((item) => ({
-  src: item.image,
-  alt: item.title,
-  camera: item.camera,
-  location: item.location,
-}));
+const skills = [
+  "Programmer",
+  "UI/UX Design",
+  "Networking & Infrastructure",
+  "AI & LLM",
+  "LLM Abliteration",
+  "Photography & Composition",
+  "Videography & Editing",
+];
 
-export default function HomePageClient({ projects }: { projects: GithubProject[] }) {
-  const [selectedImage, setSelectedImage] = useState<{ src: string; alt: string } | null>(null);
+export default function HomePageClient({
+  projects,
+}: {
+  projects: GithubProject[];
+}) {
+  const aboutSectionRef = React.useRef<HTMLElement>(null);
+
   return (
-    <div className="flex flex-col gap-16 sm:gap-24 pb-16 sm:pb-24 overflow-x-clip">
-      <Hero />
+    <div className="flex flex-col gap-20 sm:gap-28 pb-16 sm:pb-24 overflow-x-clip">
+      {/* 1. Photo Pocket Hero */}
+      <PhotoPocketHero />
 
-      {/* 2. About Section */}
-      <About />
+      {/* 2. Tentang Saya (Sticky 3-Stage Portrait) */}
+      <section
+        id="about"
+        ref={aboutSectionRef}
+        className="container mx-auto max-w-6xl px-4 scroll-mt-24 min-h-0 md:min-h-[250svh]"
+      >
+        <div className="md:sticky md:top-24 grid grid-cols-1 md:grid-cols-[1.1fr_0.9fr] items-center gap-8 lg:gap-16">
+          {/* Mobile: Normal Portrait on Top / Desktop: Right Column */}
+          <div className="relative mx-auto w-full max-w-[280px] px-3 sm:px-0 md:order-2 md:mx-0 md:ml-auto md:max-w-[420px] md:mr-4">
+            <ProfileScrollStage targetRef={aboutSectionRef} />
+          </div>
 
-      {/* 3. Proyek Section */}
-      <FadeInSection id="proyek" className="container mx-auto px-4 max-w-6xl scroll-mt-24" stagger>
-        <motion.div variants={staggerItem} className="flex flex-wrap justify-between items-end gap-2 mb-6 sm:mb-8">
-          <TextReveal
-            text="Proyek Pilihan"
-            as="h2"
-            className="text-2xl sm:text-3xl font-bold text-slate-900"
-          />
-          <Link href="/proyek" className="group inline-flex items-center gap-1 text-slate-600 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-sm text-sm font-semibold">
-            <span>Lihat Semua</span>
-            <span aria-hidden="true" className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200">&rarr;</span>
-          </Link>
-        </motion.div>
-        <div className="grid md:grid-cols-3 gap-6 group/list">
-          {projects.slice(0, 3).map((proyek) => (
-            <motion.div
-              key={proyek.name}
-              variants={staggerItem}
-              className="transition-opacity duration-200 [@media(hover:hover)]:group-hover/list:opacity-55 [@media(hover:hover)]:hover:!opacity-100"
-            >
-              <TiltCard className="h-full">
-                <SpotlightCard showViewfinder className="flex flex-col h-full">
-                  <div className="flex justify-between items-start mb-3">
-                    <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">{proyek.language || "GitHub Repo"}</span>
-                    {proyek.fork && (
-                      <span className="px-2 py-0.5 bg-slate-100 text-slate-600 text-[10px] font-semibold rounded-full uppercase tracking-wider">
-                        Fork
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900 mb-2 truncate">{proyek.name}</h3>
-                  <p className="text-slate-600 text-sm mb-5 flex-grow line-clamp-3 leading-relaxed">{proyek.description}</p>
-                  <div className="flex items-center justify-between mt-auto pt-4 border-t border-slate-100">
-                    <div className="flex gap-1.5 items-center text-slate-500 text-xs font-medium">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                      <StarTicker value={proyek.stargazers_count} />
-                    </div>
-                    <Link href={`/proyek/${proyek.name}`} className="group inline-flex items-center gap-1 text-xs font-semibold text-slate-900 hover:text-slate-600 focus:outline-none rounded transition-colors">
-                      <span>Detail Proyek</span>
-                      <span aria-hidden="true" className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200">&rarr;</span>
-                    </Link>
-                  </div>
-                </SpotlightCard>
-              </TiltCard>
-            </motion.div>
-          ))}
-          {projects.length === 0 && (
-            <div className="col-span-3 text-center py-12 border border-dashed border-slate-200 rounded-xl">
-              <p className="text-slate-600 mb-4">Data proyek sedang tidak dapat dimuat.</p>
-              <a href="https://github.com/LuIu-l" target="_blank" rel="noopener noreferrer" className="inline-block px-6 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition-colors text-sm font-medium">
-                Kunjungi GitHub Saya
-              </a>
-            </div>
-          )}
-        </div>
-      </FadeInSection>
-
-      {/* 4. Blog Section — Editorial Layout */}
-      <section id="blog" className="container mx-auto px-4 max-w-6xl scroll-mt-24">
-        <div className="flex flex-wrap justify-between items-end gap-2 mb-6 sm:mb-8">
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">Tulisan Terbaru</h2>
-          <Link href="/blog" className="group inline-flex items-center gap-1 text-slate-600 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-sm text-sm font-semibold">
-            <span>Baca Blog</span>
-            <span aria-hidden="true" className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200">&rarr;</span>
-          </Link>
-        </div>
-        <div className="border-t border-b border-slate-200 divide-y divide-slate-200">
-          {blogData.slice(0, 3).map((post) => (
-            <article key={post.slug} className="py-6 first:pt-5 last:pb-5">
-              <Link href={`/blog/${post.slug}`} className="group grid md:grid-cols-12 gap-3 md:gap-6 items-baseline">
-                <time className="md:col-span-3 text-xs font-medium text-slate-400 uppercase tracking-wider">
-                  {post.date}
-                </time>
-                <div className="md:col-span-9 min-w-0">
-                  <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-slate-600 transition-colors leading-snug mb-2 break-words">
-                    {post.title}
-                  </h3>
-                  <p className="text-slate-600 text-sm leading-relaxed line-clamp-2 mb-3">
-                    {post.excerpt}
-                  </p>
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-900">
-                    <span>Baca selengkapnya</span>
-                    <span aria-hidden="true" className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200">&rarr;</span>
-                  </span>
+          {/* Left Column: 2 Compact Editorial Biodata Blocks */}
+          <div className="relative z-20 bg-background py-6 space-y-5 md:order-1 md:py-0">
+            {/* Block 01: Profil & Pendidikan */}
+            <div className="space-y-4">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-1.5">
+                  <SlideUpText inView once={false} split="words" stagger={0.03} delay={0}>
+                    01 / Tentang Saya
+                  </SlideUpText>
+                </p>
+                <TextScatter
+                  as="h2"
+                  text="Alif Ikhwan Aulad Alhafidz"
+                  className="font-sans font-bold text-4xl sm:text-5xl leading-[1.08] tracking-tight text-foreground"
+                />
+                <p className="mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-muted-foreground">
+                  <SlideUpText inView once={false} split="words" stagger={0.03} delay={0.08}>
+                    Developer dan fotografer dari Bandung. Saya membangun antarmuka web yang bersih, cepat, dan terstruktur dengan perhatian visual layaknya menyusun sebuah frame foto.
+                  </SlideUpText>
+                </p>
+              </div>
+              <dl className="divide-y divide-border border-y border-border text-sm">
+                <div className="grid grid-cols-1 gap-1 py-2.5 sm:grid-cols-3">
+                  <dt className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                    <SlideUpText inView once={false} split="lines" stagger={0.03} delay={0.14}>
+                      Pendidikan
+                    </SlideUpText>
+                  </dt>
+                  <dd className="sm:col-span-2 text-foreground">
+                    <SlideUpText inView once={false} split="words" stagger={0.03} delay={0.18}>
+                      SMK Marhas Margahayu
+                    </SlideUpText>
+                  </dd>
                 </div>
-              </Link>
-            </article>
-          ))}
+                <div className="grid grid-cols-1 gap-1 py-2.5 sm:grid-cols-3">
+                  <dt className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                    <SlideUpText inView once={false} split="lines" stagger={0.03} delay={0.22}>
+                      Lokasi
+                    </SlideUpText>
+                  </dt>
+                  <dd className="sm:col-span-2 text-foreground">
+                    <SlideUpText inView once={false} split="words" stagger={0.03} delay={0.26}>
+                      Bandung, Indonesia
+                    </SlideUpText>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            {/* Block 02: Fokus & Keahlian */}
+            <div className="space-y-3.5 pt-1">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-1">
+                  <SlideUpText inView once={false} split="words" stagger={0.03} delay={0.04}>
+                    02 / Keahlian
+                  </SlideUpText>
+                </p>
+                <TextScatter
+                  as="h3"
+                  text="Fokus & Keahlian"
+                  className="font-sans font-bold text-xl sm:text-2xl tracking-tight text-foreground"
+                />
+                <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                  <SlideUpText inView once={false} split="words" stagger={0.03} delay={0.12}>
+                    Eksplorasi lintas disiplin dari pengembangan perangkat lunak, antarmuka, infrastruktur jaringan, hingga riset model AI.
+                  </SlideUpText>
+                </p>
+              </div>
+              <ul className="flex flex-wrap gap-2">
+                {skills.map((skill, index) => (
+                  <li
+                    key={skill}
+                    className="rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium text-foreground"
+                  >
+                    <SlideUpText
+                      inView
+                      once={false}
+                      split="lines"
+                      stagger={0.03}
+                      delay={0.16 + index * 0.03}
+                    >
+                      {skill}
+                    </SlideUpText>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 5. Teman Section */}
-      <FadeInSection id="teman" className="container mx-auto px-4 max-w-6xl scroll-mt-24" stagger>
-        <motion.div variants={staggerItem} className="text-center mb-12">
-          <TextReveal
-            text="Friend Links"
+      {/* 3. Project Saya */}
+      <section
+        id="proyek"
+        className="container mx-auto max-w-6xl px-4 scroll-mt-24"
+      >
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-2">
+          <TextScatter
             as="h2"
-            className="text-3xl font-bold text-slate-900 justify-center"
+            text="Project Saya"
+            className="font-sans font-bold text-2xl sm:text-3xl tracking-tight text-foreground"
           />
-          <p className="text-slate-600 mt-2 text-sm">Teman dan kolega kreatif saya.</p>
-        </motion.div>
-        <div className={`grid gap-4 ${temanData.length === 3 ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-2 md:grid-cols-4"}`}>
-          {temanData.map((teman, i) => (
-            <motion.a key={i} variants={staggerItem} href={teman.link} className="ambient-friend-card border border-slate-200 p-4 rounded-xl flex items-center gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">
-              <div className="relative w-12 h-12 rounded-full overflow-hidden bg-slate-100 flex-shrink-0 shadow-xs">
-                <Image src={teman.avatar} alt={teman.name} fill sizes="48px" className="object-cover" />
-              </div>
-              <div>
-                <h4 className="text-slate-900 font-medium text-sm">{teman.name}</h4>
-                <span className="text-slate-600 text-xs">{teman.role}</span>
-              </div>
-            </motion.a>
-          ))}
-        </div>
-      </FadeInSection>
-
-      {/* 6. Gallery Section */}
-      <FadeInSection id="gallery" className="scroll-mt-24 relative overflow-hidden" stagger>
-        {/* Parallax decorative bg */}
-        <LightweightParallax className="bg-gradient-to-tl from-slate-100/50 to-transparent rounded-3xl" />
-
-        <motion.div variants={staggerItem} className="container mx-auto px-4 max-w-6xl flex flex-wrap justify-between items-end gap-2 mb-6 sm:mb-8">
-          <TextReveal
-            text="Galeri Visual"
-            as="h2"
-            className="text-2xl sm:text-3xl font-bold text-slate-900"
-          />
-          <Link href="/gallery" className="group inline-flex items-center gap-1 text-slate-600 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-sm text-sm font-semibold">
-            <span>Lihat Galeri</span>
-            <span aria-hidden="true" className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200">&rarr;</span>
+          <Link
+            href="/proyek"
+            className="text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+          >
+            Lihat semua proyek
           </Link>
-        </motion.div>
+        </div>
+        <ProjectShowcase projects={projects} />
+      </section>
 
-        {/* Mobile: static grid (6 foto) dengan modal lightbox & cinematic hover overlay */}
-        <motion.div variants={staggerItem} className="md:hidden container mx-auto px-4 max-w-6xl pb-8">
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            {galleryImages.slice(0, 6).map((img, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => setSelectedImage(img)}
-                className="relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 group text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 shadow-xs border border-slate-200/60"
-              >
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  fill
-                  sizes="(max-width: 640px) 50vw, 33vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                {(img.camera || img.location) && (
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-2.5 flex flex-col justify-end">
-                    {img.camera && (
-                      <span className="text-[10px] text-white font-medium truncate">📷 {img.camera}</span>
-                    )}
-                    {img.location && (
-                      <span className="text-[9px] text-slate-300">{img.location}</span>
-                    )}
+      {/* 4. Blog (Tulisan Terbaru — Layout Editorial Lebar) */}
+      <section
+        id="blog"
+        className="container mx-auto max-w-6xl px-4 scroll-mt-24"
+      >
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-2">
+          <TextScatter
+            as="h2"
+            text="Tulisan Terbaru"
+            className="font-sans font-bold text-2xl sm:text-3xl tracking-tight text-foreground"
+          />
+          <Link
+            href="/blog"
+            className="text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+          >
+            Baca semua tulisan
+          </Link>
+        </div>
+        <div className="divide-y divide-border border-y border-border">
+          {blogData.slice(0, 3).map((post, index) => {
+            const baseDelay = index * 0.06;
+            return (
+              <article key={post.slug} className="py-6">
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="group grid gap-2 md:grid-cols-12 md:items-baseline md:gap-6"
+                >
+                  <time className="md:col-span-3 font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                    <SlideUpText inView once={false} split="lines" stagger={0.03} delay={baseDelay}>
+                      {post.date}
+                    </SlideUpText>
+                  </time>
+                  <div className="md:col-span-9 min-w-0">
+                    <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground transition-colors group-hover:text-muted-foreground break-words">
+                      <SlideUpText inView once={false} split="words" stagger={0.03} delay={baseDelay + 0.04}>
+                        {post.title}
+                      </SlideUpText>
+                    </h3>
+                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground line-clamp-2">
+                      <SlideUpText inView once={false} split="words" stagger={0.03} delay={baseDelay + 0.08}>
+                        {post.excerpt}
+                      </SlideUpText>
+                    </p>
                   </div>
-                )}
-              </button>
-            ))}
-          </div>
-        </motion.div>
+                </Link>
+              </article>
+            );
+          })}
+        </div>
+      </section>
 
-        {/* Desktop: VelocityGallery full-bleed */}
-        <motion.div variants={staggerItem} className="hidden md:block pb-8">
-          <VelocityGallery images={galleryImages} />
-        </motion.div>
-      </FadeInSection>
+      {/* 5. Friend Links (Compact Wrap Chips) */}
+      <section
+        id="teman"
+        className="container mx-auto max-w-6xl px-4 scroll-mt-24"
+        style={{
+          contentVisibility: "auto",
+          containIntrinsicSize: "auto 160px",
+        }}
+      >
+        <div className="mb-4">
+          <TextScatter
+            as="h2"
+            text="Friend Links"
+            className="font-sans font-bold text-xl sm:text-2xl tracking-tight text-foreground"
+          />
+          <p className="mt-1 text-sm text-muted-foreground">
+            Rekan dan kolega yang juga berkarya di dunia teknologi.
+          </p>
+        </div>
 
-      {/* 7. Contact Section */}
-      <Contact />
+        <ul className="flex flex-wrap gap-2.5 group/friends">
+          {temanData.map((teman) => (
+            <li key={teman.link}>
+              <a
+                href={teman.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={teman.domain}
+                className="group inline-flex items-center gap-2 rounded-[var(--radius)] border border-border bg-card px-3.5 py-2 text-sm text-foreground transition-all duration-200 hover:border-foreground hover:bg-foreground hover:text-background sm:group-hover/friends:opacity-55 sm:hover:!opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span className="font-medium">{teman.name}</span>
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className="size-3.5 shrink-0 opacity-60 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+                >
+                  <path d="M7 7h10v10" />
+                  <path d="M7 17 17 7" />
+                </svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-      {/* Image Lightbox Modal */}
-      <ImageLightbox
-        isOpen={Boolean(selectedImage)}
-        onClose={() => setSelectedImage(null)}
-        image={selectedImage}
-      />
+      {/* 6. Kontak */}
+      <div
+        style={{
+          contentVisibility: "auto",
+          containIntrinsicSize: "auto 420px",
+        }}
+      >
+        <Contact />
+      </div>
     </div>
   );
 }

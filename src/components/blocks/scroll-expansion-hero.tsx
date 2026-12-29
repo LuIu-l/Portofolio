@@ -50,7 +50,7 @@ export function ScrollExpandMedia({
 
   return (
     <div ref={containerRef} className={cn("relative h-[300vh] w-full", className)}>
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center bg-slate-50">
+      <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center bg-background">
         
         {/* Background Image (very faint, light treatment) */}
         <div 
@@ -69,12 +69,12 @@ export function ScrollExpandMedia({
               initial={shouldReduceMotion ? false : { y: "100%", opacity: 0 }}
               animate={{ y: "0%", opacity: 1 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-slate-900 tracking-tight text-center"
+              className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-foreground tracking-tight text-center"
             >
               {title}
             </motion.h1>
           </div>
-          <p className="mt-4 text-base md:text-lg text-slate-600 font-medium tracking-wide text-center">
+          <p className="mt-4 text-base md:text-lg text-muted-foreground font-medium tracking-wide text-center">
             <TextScramble text={subtitle} speed={25} />
           </p>
         </motion.div>
@@ -86,7 +86,7 @@ export function ScrollExpandMedia({
             borderRadius: mediaRadius,
             opacity: mediaOpacity,
           }}
-          className="relative z-20 w-[90vw] md:w-[60vw] aspect-video overflow-hidden shadow-[0_8px_48px_rgba(15,23,42,0.15)] flex items-center justify-center bg-slate-100 border border-slate-200"
+          className="relative z-20 w-[90vw] md:w-[60vw] aspect-video overflow-hidden shadow-[0_8px_48px_rgba(15,23,42,0.15)] flex items-center justify-center bg-muted border border-border"
         >
           {mediaType === "video" ? (
             <video
@@ -114,7 +114,7 @@ export function ScrollExpandMedia({
         {/* Scroll Hint */}
         <motion.div 
           style={{ opacity: hintOpacity }}
-          className="absolute bottom-12 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center text-slate-400 pointer-events-none"
+          className="absolute bottom-12 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center text-muted-foreground/80 pointer-events-none"
         >
           <span className="text-xs uppercase tracking-widest mb-2 font-medium">{scrollToExpandText}</span>
           <div className="w-[1px] h-10 bg-gradient-to-b from-slate-400 to-transparent" />

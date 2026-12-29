@@ -40,7 +40,7 @@ export function SpotlightCard({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className={cn(
-        "relative rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 ease-out hover:shadow-xl hover:shadow-slate-900/10 group overflow-hidden",
+        "relative rounded-2xl border border-border bg-card p-6 transition-all duration-300 ease-out hover:shadow-xl hover:shadow-slate-900/10 group overflow-hidden",
         className
       )}
       {...props}
@@ -68,7 +68,7 @@ export function SpotlightCard({
       )}
 
       {/* Top accent highlight bar */}
-      <div className="absolute top-0 left-0 right-0 h-[2px] bg-slate-900 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+      <div className="absolute top-0 left-0 right-0 h-[2px] bg-primary opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
       {/* Card Content */}
       <div className="relative z-10 flex flex-col h-full">{children}</div>

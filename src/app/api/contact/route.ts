@@ -133,7 +133,7 @@ export async function POST(request: Request) {
       { success: true, message: "Pesan berhasil dikirim" },
       { status: 200 }
     );
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Contact API error:", error);
     return NextResponse.json(
       { success: false, message: "Terjadi kesalahan internal. Gagal mengirim pesan." },

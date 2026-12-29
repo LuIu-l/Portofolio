@@ -26,7 +26,7 @@ export function Toast({ isOpen, message, type = "success", onClose, duration = 4
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 15, scale: 0.95 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
-          className="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900/95 text-white shadow-2xl backdrop-blur-md border border-slate-700 text-sm font-medium"
+          className="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-xl bg-primary/95 text-white shadow-2xl backdrop-blur-md border border-slate-700 text-sm font-medium"
         >
           {type === "success" ? (
             <div className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
@@ -45,7 +45,7 @@ export function Toast({ isOpen, message, type = "success", onClose, duration = 4
           <span>{message}</span>
           <button
             onClick={onClose}
-            className="ml-2 text-slate-400 hover:text-white transition-colors"
+            className="ml-2 text-muted-foreground/80 hover:text-white transition-colors"
             aria-label="Tutup notifikasi"
           >
             ✕

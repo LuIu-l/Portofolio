@@ -24,10 +24,13 @@ export function TiltCard({ children, className, maxTilt = 8, ...props }: TiltCar
 
   useEffect(() => {
     const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
-    setIsHoverDevice(mq.matches && !shouldReduceMotion);
-    const handler = (e: MediaQueryListEvent) => setIsHoverDevice(e.matches && !shouldReduceMotion);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
+    const sync = () => setIsHoverDevice(mq.matches && !shouldReduceMotion);
+    const raf = requestAnimationFrame(sync);
+    mq.addEventListener("change", sync);
+    return () => {
+      cancelAnimationFrame(raf);
+      mq.removeEventListener("change", sync);
+    };
   }, [shouldReduceMotion]);
 
   const mouseX = useMotionValue(0.5);

@@ -88,7 +88,7 @@ const FlowCard = ({
         rotateY: enableMotion && !shouldReduceMotion ? rotateY : 0,
         transformPerspective: enableMotion ? 800 : undefined,
       }}
-      className="relative aspect-[4/3] rounded-xl overflow-hidden cursor-zoom-in shadow-md bg-slate-100"
+      className="relative aspect-[4/3] rounded-xl overflow-hidden cursor-zoom-in shadow-md bg-muted"
     >
       <Image
         src={img.src}
@@ -176,7 +176,7 @@ export function TiltFlow({ images }: TiltFlowProps) {
           type="button"
           whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
           onClick={() => setAdditionalCount((prev) => prev + 12)}
-          className="mt-12 px-8 py-3 bg-slate-900 text-white font-medium rounded-lg hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2 cursor-pointer select-none"
+          className="mt-12 px-8 py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 cursor-pointer select-none"
         >
           Muat Lebih Banyak
         </motion.button>

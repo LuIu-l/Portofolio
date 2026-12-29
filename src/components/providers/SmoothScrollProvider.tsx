@@ -24,7 +24,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       touchMultiplier: 1.5,
     });
 
-    setLenisInstance(lenis);
+    const rafInit = requestAnimationFrame(() => setLenisInstance(lenis));
 
     function raf(time: number) {
       lenis.raf(time);
@@ -33,6 +33,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     let rafId = requestAnimationFrame(raf);
 
     return () => {
+      cancelAnimationFrame(rafInit);
       cancelAnimationFrame(rafId);
       lenis.destroy();
       setLenisInstance(null);
