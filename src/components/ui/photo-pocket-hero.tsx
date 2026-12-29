@@ -22,7 +22,7 @@ export interface PocketPrint {
 export const PHOTO_POCKET_DATA = {
   headline: ["Develops code.", "Frames light.", "Keeps stories."],
   defaultDescription:
-    "Alif Ikhwan Aulad Alhafidz — developer muda dari Bandung yang memandang antarmuka web dengan kepekaan seorang fotografer. Tarik atau klik salah satu cetakan di saku.",
+    "Alif Ikhwan Aulad Alhafidz\nBuilding with logic, designing with purpose, and capturing stories through a lens.",
   prints: [
     {
       id: "print-1",
@@ -967,7 +967,7 @@ export function PhotoPocketHero() {
             </div>
           </div>
           <div className="md:col-span-5">
-            <p className="min-h-[4.25rem] text-sm leading-relaxed text-muted-foreground transition-opacity duration-200 sm:text-base">
+            <p className="min-h-[4.25rem] whitespace-pre-line text-sm leading-relaxed text-muted-foreground transition-opacity duration-200 sm:text-base">
               {activeData?.description ?? PHOTO_POCKET_DATA.defaultDescription}
             </p>
           </div>
