@@ -1,6 +1,7 @@
-﻿# Portofolio — Alif Ikhwan Aulad Alhafidz
+﻿# Portofolio — Alif.I.A.A
 
-Portofolio personal **Alif Ikhwan Aulad Alhafidz** (Developer & Fotografer).
+Portofolio personal **Alif.I.A.A** (Developer & Fotografer).
+Live Demo: [https://lulu.gg7.dev/](https://lulu.gg7.dev/)
 
 ## Tech Stack
 - Next.js 16 (App Router), React 19, TypeScript

@@ -22,7 +22,7 @@ export interface PocketPrint {
 export const PHOTO_POCKET_DATA = {
   headline: ["Develops code.", "Frames light.", "Keeps stories."],
   defaultDescription:
-    "Alif Ikhwan Aulad Alhafidz\nBuilding with logic, designing with purpose, and capturing stories through a lens.",
+    "Alif.I.A.A\nBuilding with logic, designing with purpose, and capturing stories through a lens.",
   prints: [
     {
       id: "print-1",
@@ -36,7 +36,7 @@ export const PHOTO_POCKET_DATA = {
         "dan tawa yang menenangkan.",
         "Di sinilah aku selalu pulang.",
       ],
-      sign: "— Alif I.A.A.",
+      sign: "— Alif.I.A.A",
     },
     {
       id: "print-2",
@@ -50,7 +50,7 @@ export const PHOTO_POCKET_DATA = {
         "menjadi diri sendiri yang sederhana,",
         "dan terus bertumbuh pelan-pelan.",
       ],
-      sign: "— Alif I.A.A.",
+      sign: "— Alif.I.A.A",
     },
     {
       id: "print-3",
@@ -64,14 +64,14 @@ export const PHOTO_POCKET_DATA = {
         "Sejak hari itu aku sadar,",
         "momen bisa hidup selamanya.",
       ],
-      sign: "— Alif I.A.A.",
+      sign: "— Alif.I.A.A",
     },
     {
       id: "print-info",
       title: "Catatan Kecil",
       card: true,
       label: "Bandung · 2026",
-      sublabel: "Alif Ikhwan",
+      sublabel: "Alif.I.A.A",
       description:
         "Kartu catatan lapangan: gabungan rasa ingin tahu teknis, dokumentasi visual, dan disiplin organisasi.",
       note: [
@@ -80,7 +80,7 @@ export const PHOTO_POCKET_DATA = {
         "Juara 4 Kreasi Foto Pramuka.",
         "Open for collaboration.",
       ],
-      sign: "— Alif Ikhwan",
+      sign: "— Alif.I.A.A",
     },
     {
       id: "print-5",
@@ -94,7 +94,7 @@ export const PHOTO_POCKET_DATA = {
         "Dari frame sederhana ini,",
         "langkah kecil berubah jadi bangga.",
       ],
-      sign: "— Alif I.A.A.",
+      sign: "— Alif.I.A.A",
     },
     {
       id: "print-6",
@@ -108,7 +108,7 @@ export const PHOTO_POCKET_DATA = {
         "Bicara tanpa banyak kata,",
         "agar maknanya sampai di hati.",
       ],
-      sign: "— Alif I.A.A.",
+      sign: "— Alif.I.A.A",
     },
   ] as PocketPrint[],
 };

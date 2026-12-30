@@ -68,7 +68,7 @@ export default function HomePageClient({
             </p>
             <TextScatter
               as="h2"
-              text="Alif Ikhwan Aulad Alhafidz"
+              text="Alif.I.A.A"
               className="font-sans font-bold text-2xl leading-[1.08] tracking-tight text-foreground"
             />
             <p className="text-xs leading-relaxed text-muted-foreground break-words">
@@ -94,7 +94,7 @@ export default function HomePageClient({
                 </p>
                 <TextScatter
                   as="h2"
-                  text="Alif Ikhwan Aulad Alhafidz"
+                  text="Alif.I.A.A"
                   className="font-sans font-bold text-4xl sm:text-5xl leading-[1.08] tracking-tight text-foreground"
                 />
                 <p className="mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-muted-foreground">

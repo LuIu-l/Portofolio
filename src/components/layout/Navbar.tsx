@@ -159,7 +159,7 @@ export default function Navbar() {
               onClick={() => setIsMenuOpen(false)}
               className="shrink-0 rounded-full px-2.5 py-1 text-base sm:text-lg font-bold tracking-tight text-foreground transition-colors duration-200 hover:text-foreground/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              Alif I.A.A.
+              Alif.I.A.A
             </Link>
 
             {/* Desktop Links + ThemeSwitcher */}

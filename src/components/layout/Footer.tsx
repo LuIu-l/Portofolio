@@ -16,7 +16,7 @@ export default function Footer() {
           <Link href="/guestbook" className="hover:text-foreground transition-colors">Guestbook</Link>
         </div>
         <p className="text-muted-foreground text-sm">
-          &copy; {new Date().getFullYear()} Alif Ikhwan Aulad Alhafidz. All rights reserved.
+          &copy; {new Date().getFullYear()} Alif.I.A.A. All rights reserved.
         </p>
         <p className="text-muted-foreground/80 text-xs mt-2">
           Developer yang juga punya mata fotografer.

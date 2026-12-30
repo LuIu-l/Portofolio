@@ -33,15 +33,17 @@ const handFont = Nothing_You_Could_Do({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://alif.gg7.dev"),
+  metadataBase: new URL("https://lulu.gg7.dev"),
   title: {
-    default: "Alif Ikhwan Aulad Alhafidz - Portfolio",
-    template: "%s | Alif Ikhwan",
+    default: "Alif.I.A.A - Portfolio",
+    template: "%s | Alif.I.A.A",
   },
   description: "Developer yang juga punya mata fotografer",
   openGraph: {
-    title: "Alif Ikhwan Aulad Alhafidz - Portfolio",
+    title: "Alif.I.A.A - Portfolio",
     description: "Developer yang juga punya mata fotografer",
+    url: "https://lulu.gg7.dev",
+    siteName: "Alif.I.A.A",
     type: "website",
     locale: "id_ID",
     images: [
@@ -49,13 +51,13 @@ export const metadata: Metadata = {
         url: "/images/gallery-home/2.webp",
         width: 1200,
         height: 630,
-        alt: "Alif Ikhwan Aulad Alhafidz - Developer & Fotografer",
+        alt: "Alif.I.A.A - Developer & Fotografer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Alif Ikhwan Aulad Alhafidz - Portfolio",
+    title: "Alif.I.A.A - Portfolio",
     description: "Developer yang juga punya mata fotografer",
     images: ["/images/gallery-home/2.webp"],
   },
