@@ -58,6 +58,11 @@ export const temanData = [
     domain: "avicenna.gg7.dev",
     link: "https://avicenna.gg7.dev",
   },
+  {
+    name: "Kahfi",
+    domain: "kafyv.codes",
+    link: "https://kafyv.codes",
+  },
 ];
 
 export interface GalleryItem {
