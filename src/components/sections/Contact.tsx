@@ -233,6 +233,34 @@ export default function Contact() {
               </a>
             </li>
 
+            <li>
+              <a
+                href="https://www.instagram.com/lulu.__1_/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 text-foreground hover:text-muted-foreground transition-colors"
+              >
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius)] border border-border bg-card text-foreground">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
+                </span>
+                <span className="font-medium">@lulu.__1_</span>
+              </a>
+            </li>
+
             <li className="inline-flex items-center gap-3 text-muted-foreground">
               <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius)] border border-border bg-card text-foreground">
                 <svg
