@@ -707,21 +707,23 @@ export default function GuestbookClient() {
                 </p>
               </div>
             ) : (
-              <Giscus
-                id="guestbook-comments"
-                repo={REPO}
-                repoId={REPO_ID}
-                category={CATEGORY}
-                categoryId={CATEGORY_ID}
-                mapping="pathname"
-                strict="0"
-                reactionsEnabled="1"
-                emitMetadata="0"
-                inputPosition="top"
-                theme="light"
-                lang="id"
-                loading="lazy"
-              />
+              <div data-lenis-prevent className="relative z-10 touch-auto overflow-x-auto">
+                <Giscus
+                  id="guestbook-comments"
+                  repo={REPO}
+                  repoId={REPO_ID}
+                  category={CATEGORY}
+                  categoryId={CATEGORY_ID}
+                  mapping="pathname"
+                  strict="0"
+                  reactionsEnabled="1"
+                  emitMetadata="0"
+                  inputPosition="top"
+                  theme="light"
+                  lang="id"
+                  loading="lazy"
+                />
+              </div>
             )}
           </motion.div>
         )}
