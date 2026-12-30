@@ -110,7 +110,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
             >
               <Link
                 href={`/proyek/${proyek.name}`}
-                className="group grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                className="group grid grid-cols-1 gap-2 py-5 px-1.5 -mx-1.5 sm:grid-cols-12 sm:items-baseline sm:gap-4 transition-all duration-150 active:scale-[0.98] active:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
               >
                 <div className="sm:col-span-5 min-w-0">
                   <h3 className="truncate text-lg sm:text-xl font-semibold tracking-tight text-foreground transition-transform duration-200 group-hover:translate-x-1">

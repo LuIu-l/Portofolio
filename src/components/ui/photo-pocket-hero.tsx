@@ -488,6 +488,8 @@ export function PhotoPocketHero() {
   const [reducedMotion, setReducedMotion] = React.useState(false);
   const [showRailHint, setShowRailHint] = React.useState(false);
   const [railInteracted, setRailInteracted] = React.useState(false);
+  const [activeRailIdx, setActiveRailIdx] = React.useState(0);
+  const activeRailIdxRef = React.useRef(0);
   const [modal, setModal] = React.useState<ActiveModalState | null>(null);
   const [hiddenIdx, setHiddenIdx] = React.useState<number>(-1);
   const [mounted, setMounted] = React.useState(false);
@@ -590,10 +592,22 @@ export function PhotoPocketHero() {
       const tx = it.x.x + it.lean.x;
       const ty = it.y.x + it.wave;
       const tr = it.r.x + it.rl.x;
+
+      let scaleVal = it.s.x;
+      let opacityVal = 1;
+      if (portrait) {
+        const rowW = rowRef.current?.clientWidth ?? window.innerWidth;
+        const centerDist = Math.abs(tx + p.w / 2 - rowW / 2);
+        const norm = Math.min(1, centerDist / Math.max(1, p.w * 1.1));
+        scaleVal = it.s.x * (1 - norm * 0.06);
+        opacityVal = 1 - norm * 0.2;
+      }
+
       // eslint-disable-next-line react-hooks/immutability
       el.style.width = `${p.w}px`;
       el.style.height = `${p.h}px`;
-      el.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotate(${tr}deg) scale(${it.s.x})`;
+      el.style.opacity = String(opacityVal);
+      el.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotate(${tr}deg) scale(${scaleVal})`;
       el.style.zIndex =
         draggingRef.current?.idx === it.idx
           ? "30"
@@ -709,6 +723,20 @@ export function PhotoPocketHero() {
 
       if (isPortrait) {
         stepSpring(railPosRef.current, dt);
+        const u = getU();
+        const printW = 172 * u;
+        const gap = 18 * u;
+        const approxIdx = Math.max(
+          0,
+          Math.min(
+            PHOTO_POCKET_DATA.prints.length - 1,
+            Math.round(railPosRef.current.x / Math.max(1, printW + gap))
+          )
+        );
+        if (approxIdx !== activeRailIdxRef.current) {
+          activeRailIdxRef.current = approxIdx;
+          setActiveRailIdx(approxIdx);
+        }
       }
 
       itemsRef.current.forEach((it) => {
@@ -1046,10 +1074,26 @@ export function PhotoPocketHero() {
           aria-label="Pocket foto interaktif"
         />
 
-        {/* Mobile Rail Hint Pill */}
-        {isPortrait && showRailHint && !railInteracted && (
-          <div className="pointer-events-none absolute bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-full border border-border bg-card/90 px-3.5 py-1.5 text-[11px] font-medium text-foreground shadow-theme backdrop-blur-sm">
-            Drag to see every print
+        {/* Mobile Rail Progress Dots & Hint Pill */}
+        {isPortrait && (
+          <div className="pointer-events-none absolute bottom-3 left-1/2 z-50 flex -translate-x-1/2 flex-col items-center gap-2">
+            {showRailHint && !railInteracted && (
+              <div className="rounded-full border border-border bg-card/90 px-3.5 py-1 text-[11px] font-medium text-foreground shadow-theme backdrop-blur-sm transition-opacity duration-200">
+                Geser untuk melihat semua foto
+              </div>
+            )}
+            <div className="flex items-center gap-1.5" aria-hidden="true">
+              {PHOTO_POCKET_DATA.prints.map((p, idx) => (
+                <span
+                  key={p.id}
+                  className={`h-1 rounded-full transition-all duration-200 ${
+                    idx === activeRailIdx
+                      ? "w-5 bg-foreground"
+                      : "w-1.5 bg-foreground/25"
+                  }`}
+                />
+              ))}
+            </div>
           </div>
         )}
       </div>
@@ -1358,13 +1402,13 @@ function DarkroomFlyModal({
 
       {/* Put it back Button */}
       <div
-        className="fixed bottom-6 left-1/2 z-[105] -translate-x-1/2 transition-opacity duration-300"
+        className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] left-1/2 z-[105] -translate-x-1/2 transition-opacity duration-300"
         style={{ opacity: flyState === "open" ? 1 : 0 }}
       >
         <button
           type="button"
           onClick={() => setFlyState("closing")}
-          className="rounded-full bg-[#fbfaf7] px-5 py-2 text-xs font-semibold text-[#26231f] shadow-lg transition-opacity hover:opacity-90 cursor-pointer"
+          className="min-h-[40px] rounded-full bg-[#fbfaf7] px-6 py-2 text-xs font-semibold text-[#26231f] shadow-lg transition-all duration-150 hover:opacity-90 active:scale-[0.97] cursor-pointer"
         >
           Put it back
         </button>

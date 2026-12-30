@@ -5,6 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
+import { BackToTop } from "@/components/ui/BackToTop";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 
 const poppins = Poppins({
@@ -100,6 +101,7 @@ export default function RootLayout({
               {children}
             </main>
             <Footer />
+            <BackToTop />
           </SmoothScrollProvider>
         </ThemeProvider>
       </body>

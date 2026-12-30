@@ -253,6 +253,8 @@ export function ProfileScrollStage({ targetRef }: ProfileScrollStageProps) {
   const reducedMotion = useReducedMotion();
   const [draggingId, setDraggingId] = React.useState<string | null>(null);
   const [snaps, setSnaps] = React.useState<Record<string, BadgeSnap>>(getInitialSnaps);
+  const [mobileStage, setMobileStage] = React.useState<0 | 1 | 2>(0);
+  const swipeStartXRef = React.useRef<number | null>(null);
   const [frameSize, setFrameSize] = React.useState({
     width: 320,
     height: 400,
@@ -269,7 +271,7 @@ export function ProfileScrollStage({ targetRef }: ProfileScrollStageProps) {
       setFrameSize({
         width: rect.width || 320,
         height: rect.height || 400,
-        isDesktop: window.innerWidth >= 640,
+        isDesktop: window.innerWidth >= 768,
       });
     };
 
@@ -376,15 +378,51 @@ export function ProfileScrollStage({ targetRef }: ProfileScrollStageProps) {
     );
   }
 
+  const isMobile = !frameSize.isDesktop;
+
+  const handleMobileCycle = () => {
+    if (!isMobile) return;
+    setMobileStage((prev) => ((prev + 1) % 3) as 0 | 1 | 2);
+  };
+
+  const handleMobilePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isMobile) return;
+    swipeStartXRef.current = e.clientX;
+  };
+
+  const handleMobilePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isMobile || swipeStartXRef.current === null) return;
+    const dx = e.clientX - swipeStartXRef.current;
+    swipeStartXRef.current = null;
+    if (Math.abs(dx) > 36) {
+      setMobileStage((prev) =>
+        (dx < 0 ? (prev + 1) % 3 : (prev + 2) % 3) as 0 | 1 | 2
+      );
+    }
+  };
+
+  const orang1MobileScale = Number((PROFILE_STORY_DATA.orang1.scale * 0.88).toFixed(2));
+  const orang2MobileScale = Number((PROFILE_STORY_DATA.orang2.scale * 0.88).toFixed(2));
+
   return (
     <div className="relative w-full">
       <div
         ref={frameRef}
-        className="relative aspect-[4/5] w-full overflow-hidden rounded-[var(--radius)] border border-border bg-muted shadow-theme"
+        onClick={handleMobileCycle}
+        onPointerDown={handleMobilePointerDown}
+        onPointerUp={handleMobilePointerUp}
+        onPointerCancel={() => {
+          swipeStartXRef.current = null;
+        }}
+        className={`relative aspect-[4/5] w-full overflow-hidden rounded-[var(--radius)] border border-border bg-muted shadow-theme ${
+          isMobile ? "cursor-pointer select-none active:scale-[0.99] transition-transform duration-150" : ""
+        }`}
       >
         {/* Background 1 (locked during 1 -> 2) */}
         <motion.div
-          style={{ opacity: bg1Opacity }}
+          style={isMobile ? undefined : { opacity: bg1Opacity }}
+          animate={isMobile ? { opacity: mobileStage === 2 ? 0.2 : 1 } : undefined}
+          transition={isMobile ? { duration: 0.42, ease: [0.22, 1, 0.36, 1] } : undefined}
           className="absolute inset-0 will-change-[opacity]"
         >
           <img
@@ -396,7 +434,19 @@ export function ProfileScrollStage({ targetRef }: ProfileScrollStageProps) {
 
         {/* Background 2 (outer motion.div handles clip-path & settle scale; inner img handles static framing) */}
         <motion.div
-          style={{ clipPath: bg2Clip, scale: bg2Scale }}
+          style={isMobile ? undefined : { clipPath: bg2Clip, scale: bg2Scale }}
+          animate={
+            isMobile
+              ? {
+                  clipPath:
+                    mobileStage === 2
+                      ? "inset(0% 0% 0% 0%)"
+                      : "inset(100% 0% 0% 0%)",
+                  scale: mobileStage === 2 ? 1 : 1.04,
+                }
+              : undefined
+          }
+          transition={isMobile ? { duration: 0.45, ease: [0.22, 1, 0.36, 1] } : undefined}
           className="absolute inset-0 will-change-[clip-path,transform]"
         >
           <img
@@ -409,13 +459,21 @@ export function ProfileScrollStage({ targetRef }: ProfileScrollStageProps) {
         {/* Grounding gradient (under subjects, softens when bg2 enters) */}
         <motion.div
           aria-hidden="true"
-          style={{ opacity: groundingOpacity }}
+          style={isMobile ? undefined : { opacity: groundingOpacity }}
+          animate={isMobile ? { opacity: mobileStage === 2 ? 0.48 : 1 } : undefined}
+          transition={isMobile ? { duration: 0.4 } : undefined}
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"
         />
 
         {/* Subject 1 (outer motion.div = scroll animation; inner img = static alignment & color filter) */}
         <motion.div
-          style={{ opacity: orang1Opacity, y: orang1Y }}
+          style={isMobile ? undefined : { opacity: orang1Opacity, y: orang1Y }}
+          animate={
+            isMobile
+              ? { opacity: mobileStage === 0 ? 1 : 0, y: mobileStage === 0 ? 0 : -12 }
+              : undefined
+          }
+          transition={isMobile ? { duration: 0.4, ease: [0.22, 1, 0.36, 1] } : undefined}
           className="absolute inset-0 will-change-[opacity,transform]"
         >
           <img
@@ -424,14 +482,20 @@ export function ProfileScrollStage({ targetRef }: ProfileScrollStageProps) {
             className={`h-full w-full object-contain object-bottom origin-bottom ${PROFILE_STORY_DATA.orang1.filterClassName}`}
             style={{
               transformOrigin: "50% 100%",
-              transform: `translate(${PROFILE_STORY_DATA.orang1.translateX}, ${PROFILE_STORY_DATA.orang1.translateY}) scale(${PROFILE_STORY_DATA.orang1.scale})`,
+              transform: `translate(${PROFILE_STORY_DATA.orang1.translateX}, ${PROFILE_STORY_DATA.orang1.translateY}) scale(${isMobile ? orang1MobileScale : PROFILE_STORY_DATA.orang1.scale})`,
             }}
           />
         </motion.div>
 
         {/* Subject 2 (locked during 2 -> 3) */}
         <motion.div
-          style={{ opacity: orang2Opacity, y: orang2Y }}
+          style={isMobile ? undefined : { opacity: orang2Opacity, y: orang2Y }}
+          animate={
+            isMobile
+              ? { opacity: mobileStage >= 1 ? 1 : 0, y: mobileStage >= 1 ? 0 : 12 }
+              : undefined
+          }
+          transition={isMobile ? { duration: 0.4, ease: [0.22, 1, 0.36, 1] } : undefined}
           className="absolute inset-0 will-change-[opacity,transform]"
         >
           <img
@@ -440,7 +504,7 @@ export function ProfileScrollStage({ targetRef }: ProfileScrollStageProps) {
             className={`h-full w-full object-contain object-bottom origin-bottom ${PROFILE_STORY_DATA.orang2.filterClassName}`}
             style={{
               transformOrigin: "50% 100%",
-              transform: `translate(${PROFILE_STORY_DATA.orang2.translateX}, ${PROFILE_STORY_DATA.orang2.translateY}) scale(${PROFILE_STORY_DATA.orang2.scale})`,
+              transform: `translate(${PROFILE_STORY_DATA.orang2.translateX}, ${PROFILE_STORY_DATA.orang2.translateY}) scale(${isMobile ? orang2MobileScale : PROFILE_STORY_DATA.orang2.scale})`,
             }}
           />
         </motion.div>
@@ -448,9 +512,43 @@ export function ProfileScrollStage({ targetRef }: ProfileScrollStageProps) {
         {/* Subtle ambient cool studio tint on Stage 3 */}
         <motion.div
           aria-hidden="true"
-          style={{ opacity: ambientTintOpacity, backgroundColor: "#7c7394" }}
+          style={
+            isMobile
+              ? { backgroundColor: "#7c7394" }
+              : { opacity: ambientTintOpacity, backgroundColor: "#7c7394" }
+          }
+          animate={isMobile ? { opacity: mobileStage === 2 ? 0.08 : 0 } : undefined}
+          transition={isMobile ? { duration: 0.4 } : undefined}
           className="pointer-events-none absolute inset-0 mix-blend-soft-light"
         />
+      </div>
+
+      {/* Mobile 3-stage control pill (outside bottom of frame) */}
+      <div className="mt-3.5 flex items-center justify-center gap-1.5 md:hidden" role="group" aria-label="Pilih tahap foto profil">
+        {[
+          { num: "01", label: "Awal" },
+          { num: "02", label: "Fokus" },
+          { num: "03", label: "Studio" },
+        ].map((item, idx) => {
+          const active = mobileStage === idx;
+          return (
+            <button
+              key={item.num}
+              type="button"
+              onClick={() => setMobileStage(idx as 0 | 1 | 2)}
+              aria-label={`Tahap ${item.num}: ${item.label}`}
+              aria-pressed={active}
+              className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium transition-all duration-200 active:scale-95 ${
+                active
+                  ? "border-foreground bg-foreground text-background shadow-sm"
+                  : "border-border bg-card text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <span className="font-mono text-[10px] opacity-80">{item.num}</span>
+              <span>{item.label}</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Floating Skill Icon Badges with Magnetic Edge-Snap & Organic Float */}

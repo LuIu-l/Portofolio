@@ -50,7 +50,7 @@ export default function HomePageClient({
   const aboutSectionRef = React.useRef<HTMLElement>(null);
 
   return (
-    <div className="flex flex-col gap-20 sm:gap-28 pb-16 sm:pb-24 overflow-x-clip">
+    <div className="flex flex-col gap-12 sm:gap-20 md:gap-28 pb-12 sm:pb-24 overflow-x-clip">
       {/* 1. Photo Pocket Hero */}
       <PhotoPocketHero />
 
@@ -60,17 +60,33 @@ export default function HomePageClient({
         ref={aboutSectionRef}
         className="container mx-auto max-w-6xl px-4 scroll-mt-24 min-h-0 md:min-h-[250svh]"
       >
-        <div className="md:sticky md:top-24 grid grid-cols-1 md:grid-cols-[1.1fr_0.9fr] items-center gap-8 lg:gap-16">
-          {/* Mobile: Normal Portrait on Top / Desktop: Right Column */}
-          <div className="relative mx-auto w-full max-w-[280px] px-3 sm:px-0 md:order-2 md:mx-0 md:ml-auto md:max-w-[420px] md:mr-4">
+        <div className="md:sticky md:top-24 grid grid-cols-1 md:grid-cols-[1.1fr_0.9fr] items-center gap-6 md:gap-8 lg:gap-16">
+          {/* Mobile-only Compact Header (placed above Portrait) */}
+          <div className="md:hidden space-y-2">
+            <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+              01 / Tentang Saya
+            </p>
+            <TextScatter
+              as="h2"
+              text="Alif Ikhwan Aulad Alhafidz"
+              className="font-sans font-bold text-3xl leading-[1.08] tracking-tight text-foreground"
+            />
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Developer dan fotografer dari Bandung. Saya membangun antarmuka web yang bersih, cepat, dan terstruktur dengan perhatian visual layaknya menyusun sebuah frame foto.
+            </p>
+          </div>
+
+          {/* Mobile: Interactive Portrait (max-w-320) / Desktop: Right Column */}
+          <div className="relative mx-auto w-full max-w-[320px] px-2 sm:px-0 md:order-2 md:mx-0 md:ml-auto md:max-w-[420px] md:mr-4">
             <ProfileScrollStage targetRef={aboutSectionRef} />
           </div>
 
-          {/* Left Column: 2 Compact Editorial Biodata Blocks */}
-          <div className="relative z-20 bg-background py-6 space-y-5 md:order-1 md:py-0">
+          {/* Left Column (Desktop) / Compact Biodata Grid (Mobile) */}
+          <div className="relative z-20 bg-background py-2 space-y-6 md:order-1 md:py-0 md:space-y-5">
             {/* Block 01: Profil & Pendidikan */}
             <div className="space-y-4">
-              <div>
+              {/* Desktop-only Header */}
+              <div className="hidden md:block">
                 <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-1.5">
                   <SlideUpText inView once={false} split="words" stagger={0.03} delay={0}>
                     01 / Tentang Saya
@@ -87,7 +103,45 @@ export default function HomePageClient({
                   </SlideUpText>
                 </p>
               </div>
-              <dl className="divide-y divide-border border-y border-border text-sm">
+
+              {/* Mobile: Compact 2x2 Grid */}
+              <dl className="grid grid-cols-2 gap-x-4 gap-y-3 border-y border-border py-3.5 text-sm md:hidden">
+                <div>
+                  <dt className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                    Pendidikan
+                  </dt>
+                  <dd className="mt-0.5 font-medium text-foreground">
+                    SMK Marhas Margahayu
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                    Lokasi
+                  </dt>
+                  <dd className="mt-0.5 font-medium text-foreground">
+                    Bandung, Indonesia
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                    Organisasi
+                  </dt>
+                  <dd className="mt-0.5 font-medium text-foreground">
+                    Pramuka (Hartaka)
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                    Pencapaian
+                  </dt>
+                  <dd className="mt-0.5 font-medium text-foreground">
+                    Juara 4 Kreasi Foto
+                  </dd>
+                </div>
+              </dl>
+
+              {/* Desktop: Original 2-Row Editorial List */}
+              <dl className="hidden md:block divide-y divide-border border-y border-border text-sm">
                 <div className="grid grid-cols-1 gap-1 py-2.5 sm:grid-cols-3">
                   <dt className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
                     <SlideUpText inView once={false} split="lines" stagger={0.03} delay={0.14}>
@@ -116,7 +170,7 @@ export default function HomePageClient({
             </div>
 
             {/* Block 02: Fokus & Keahlian */}
-            <div className="space-y-3.5 pt-1">
+            <div className="space-y-3 pt-1">
               <div>
                 <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-1">
                   <SlideUpText inView once={false} split="words" stagger={0.03} delay={0.04}>
@@ -125,10 +179,10 @@ export default function HomePageClient({
                 </p>
                 <TextScatter
                   as="h3"
-                  text="Fokus & Keahlian"
+                  text="Keahlian & Tools"
                   className="font-sans font-bold text-xl sm:text-2xl tracking-tight text-foreground"
                 />
-                <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-2 hidden md:block max-w-xl text-sm leading-relaxed text-muted-foreground">
                   <SlideUpText inView once={false} split="words" stagger={0.03} delay={0.12}>
                     Eksplorasi lintas disiplin dari pengembangan perangkat lunak, antarmuka, infrastruktur jaringan, hingga riset model AI.
                   </SlideUpText>
@@ -138,7 +192,9 @@ export default function HomePageClient({
                 {skills.map((skill, index) => (
                   <li
                     key={skill}
-                    className="rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium text-foreground"
+                    className={`rounded-full border border-border bg-card px-3 py-1 text-xs md:px-3.5 md:py-1.5 md:text-sm font-medium text-foreground ${
+                      index >= 5 ? "hidden md:inline-flex" : ""
+                    }`}
                   >
                     <SlideUpText
                       inView
@@ -203,7 +259,7 @@ export default function HomePageClient({
               <article key={post.slug} className="py-6">
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="group grid gap-2 md:grid-cols-12 md:items-baseline md:gap-6"
+                  className="group grid gap-2 md:grid-cols-12 md:items-baseline md:gap-6 rounded-md px-1.5 -mx-1.5 py-1 -my-1 transition-all duration-150 active:scale-[0.98] active:bg-muted/50"
                 >
                   <time className="md:col-span-3 font-mono text-xs uppercase tracking-wider text-muted-foreground">
                     <SlideUpText inView once={false} split="lines" stagger={0.03} delay={baseDelay}>
@@ -257,7 +313,7 @@ export default function HomePageClient({
                 target="_blank"
                 rel="noopener noreferrer"
                 title={teman.domain}
-                className="group inline-flex items-center gap-2 rounded-[var(--radius)] border border-border bg-card px-3.5 py-2 text-sm text-foreground transition-all duration-200 hover:border-foreground hover:bg-foreground hover:text-background sm:group-hover/friends:opacity-55 sm:hover:!opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="group inline-flex items-center gap-2 rounded-[var(--radius)] border border-border bg-card px-3.5 py-2 text-sm text-foreground transition-all duration-150 active:scale-[0.97] active:bg-foreground active:text-background hover:border-foreground hover:bg-foreground hover:text-background sm:group-hover/friends:opacity-55 sm:hover:!opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span className="font-medium">{teman.name}</span>
                 <svg
