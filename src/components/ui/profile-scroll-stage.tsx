@@ -419,108 +419,182 @@ export function ProfileScrollStage({ targetRef }: ProfileScrollStageProps) {
         }`}
       >
         {/* Background 1 (locked during 1 -> 2) */}
-        <motion.div
-          style={isMobile ? undefined : { opacity: bg1Opacity }}
-          animate={isMobile ? { opacity: mobileStage === 2 ? 0.2 : 1 } : undefined}
-          transition={isMobile ? { duration: 0.42, ease: [0.22, 1, 0.36, 1] } : undefined}
-          className="absolute inset-0 will-change-[opacity]"
-        >
-          <img
-            src={PROFILE_STORY_DATA.bg1.src}
-            alt={PROFILE_STORY_DATA.bg1.alt}
-            className={`h-full w-full ${PROFILE_STORY_DATA.bg1.className}`}
-          />
-        </motion.div>
+        {isMobile ? (
+          <motion.div
+            key="bg1-mobile"
+            initial={{ opacity: 1 }}
+            animate={{ opacity: mobileStage === 2 ? 0.2 : 1 }}
+            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-0 will-change-[opacity]"
+          >
+            <img
+              src={PROFILE_STORY_DATA.bg1.src}
+              alt={PROFILE_STORY_DATA.bg1.alt}
+              className={`h-full w-full ${PROFILE_STORY_DATA.bg1.className}`}
+            />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="bg1-desktop"
+            style={{ opacity: bg1Opacity }}
+            className="absolute inset-0 will-change-[opacity]"
+          >
+            <img
+              src={PROFILE_STORY_DATA.bg1.src}
+              alt={PROFILE_STORY_DATA.bg1.alt}
+              className={`h-full w-full ${PROFILE_STORY_DATA.bg1.className}`}
+            />
+          </motion.div>
+        )}
 
         {/* Background 2 (outer motion.div handles clip-path & settle scale; inner img handles static framing) */}
-        <motion.div
-          style={isMobile ? undefined : { clipPath: bg2Clip, scale: bg2Scale }}
-          animate={
-            isMobile
-              ? {
-                  clipPath:
-                    mobileStage === 2
-                      ? "inset(0% 0% 0% 0%)"
-                      : "inset(100% 0% 0% 0%)",
-                  scale: mobileStage === 2 ? 1 : 1.04,
-                }
-              : undefined
-          }
-          transition={isMobile ? { duration: 0.45, ease: [0.22, 1, 0.36, 1] } : undefined}
-          className="absolute inset-0 will-change-[clip-path,transform]"
-        >
-          <img
-            src={PROFILE_STORY_DATA.bg2.src}
-            alt={PROFILE_STORY_DATA.bg2.alt}
-            className={`h-full w-full ${PROFILE_STORY_DATA.bg2.className}`}
-          />
-        </motion.div>
+        {isMobile ? (
+          <motion.div
+            key="bg2-mobile"
+            initial={{ clipPath: "inset(100% 0% 0% 0%)", scale: 1.04, opacity: 0 }}
+            animate={{
+              clipPath:
+                mobileStage === 2
+                  ? "inset(0% 0% 0% 0%)"
+                  : "inset(100% 0% 0% 0%)",
+              scale: mobileStage === 2 ? 1 : 1.04,
+              opacity: mobileStage === 2 ? 1 : 0,
+            }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute inset-0 will-change-[clip-path,transform,opacity]"
+          >
+            <img
+              src={PROFILE_STORY_DATA.bg2.src}
+              alt={PROFILE_STORY_DATA.bg2.alt}
+              className={`h-full w-full ${PROFILE_STORY_DATA.bg2.className}`}
+            />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="bg2-desktop"
+            style={{ clipPath: bg2Clip, scale: bg2Scale }}
+            className="pointer-events-none absolute inset-0 will-change-[clip-path,transform]"
+          >
+            <img
+              src={PROFILE_STORY_DATA.bg2.src}
+              alt={PROFILE_STORY_DATA.bg2.alt}
+              className={`h-full w-full ${PROFILE_STORY_DATA.bg2.className}`}
+            />
+          </motion.div>
+        )}
 
         {/* Grounding gradient (under subjects, softens when bg2 enters) */}
-        <motion.div
-          aria-hidden="true"
-          style={isMobile ? undefined : { opacity: groundingOpacity }}
-          animate={isMobile ? { opacity: mobileStage === 2 ? 0.48 : 1 } : undefined}
-          transition={isMobile ? { duration: 0.4 } : undefined}
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"
-        />
+        {isMobile ? (
+          <motion.div
+            key="ground-mobile"
+            aria-hidden="true"
+            initial={{ opacity: 1 }}
+            animate={{ opacity: mobileStage === 2 ? 0.48 : 1 }}
+            transition={{ duration: 0.4 }}
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"
+          />
+        ) : (
+          <motion.div
+            key="ground-desktop"
+            aria-hidden="true"
+            style={{ opacity: groundingOpacity }}
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"
+          />
+        )}
 
         {/* Subject 1 (outer motion.div = scroll animation; inner img = static alignment & color filter) */}
-        <motion.div
-          style={isMobile ? undefined : { opacity: orang1Opacity, y: orang1Y }}
-          animate={
-            isMobile
-              ? { opacity: mobileStage === 0 ? 1 : 0, y: mobileStage === 0 ? 0 : -12 }
-              : undefined
-          }
-          transition={isMobile ? { duration: 0.4, ease: [0.22, 1, 0.36, 1] } : undefined}
-          className="absolute inset-0 will-change-[opacity,transform]"
-        >
-          <img
-            src={PROFILE_STORY_DATA.orang1.src}
-            alt={PROFILE_STORY_DATA.orang1.alt}
-            className={`h-full w-full object-contain object-bottom origin-bottom ${PROFILE_STORY_DATA.orang1.filterClassName}`}
-            style={{
-              transformOrigin: "50% 100%",
-              transform: `translate(${PROFILE_STORY_DATA.orang1.translateX}, ${PROFILE_STORY_DATA.orang1.translateY}) scale(${isMobile ? orang1MobileScale : PROFILE_STORY_DATA.orang1.scale})`,
-            }}
-          />
-        </motion.div>
+        {isMobile ? (
+          <motion.div
+            key="orang1-mobile"
+            initial={{ opacity: 1, y: 0 }}
+            animate={{ opacity: mobileStage === 0 ? 1 : 0, y: mobileStage === 0 ? 0 : -12 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-0 will-change-[opacity,transform]"
+          >
+            <img
+              src={PROFILE_STORY_DATA.orang1.src}
+              alt={PROFILE_STORY_DATA.orang1.alt}
+              className={`h-full w-full object-contain object-bottom origin-bottom ${PROFILE_STORY_DATA.orang1.filterClassName}`}
+              style={{
+                transformOrigin: "50% 100%",
+                transform: `translate(${PROFILE_STORY_DATA.orang1.translateX}, ${PROFILE_STORY_DATA.orang1.translateY}) scale(${orang1MobileScale})`,
+              }}
+            />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="orang1-desktop"
+            style={{ opacity: orang1Opacity, y: orang1Y }}
+            className="absolute inset-0 will-change-[opacity,transform]"
+          >
+            <img
+              src={PROFILE_STORY_DATA.orang1.src}
+              alt={PROFILE_STORY_DATA.orang1.alt}
+              className={`h-full w-full object-contain object-bottom origin-bottom ${PROFILE_STORY_DATA.orang1.filterClassName}`}
+              style={{
+                transformOrigin: "50% 100%",
+                transform: `translate(${PROFILE_STORY_DATA.orang1.translateX}, ${PROFILE_STORY_DATA.orang1.translateY}) scale(${PROFILE_STORY_DATA.orang1.scale})`,
+              }}
+            />
+          </motion.div>
+        )}
 
         {/* Subject 2 (locked during 2 -> 3) */}
-        <motion.div
-          style={isMobile ? undefined : { opacity: orang2Opacity, y: orang2Y }}
-          animate={
-            isMobile
-              ? { opacity: mobileStage >= 1 ? 1 : 0, y: mobileStage >= 1 ? 0 : 12 }
-              : undefined
-          }
-          transition={isMobile ? { duration: 0.4, ease: [0.22, 1, 0.36, 1] } : undefined}
-          className="absolute inset-0 will-change-[opacity,transform]"
-        >
-          <img
-            src={PROFILE_STORY_DATA.orang2.src}
-            alt={PROFILE_STORY_DATA.orang2.alt}
-            className={`h-full w-full object-contain object-bottom origin-bottom ${PROFILE_STORY_DATA.orang2.filterClassName}`}
-            style={{
-              transformOrigin: "50% 100%",
-              transform: `translate(${PROFILE_STORY_DATA.orang2.translateX}, ${PROFILE_STORY_DATA.orang2.translateY}) scale(${isMobile ? orang2MobileScale : PROFILE_STORY_DATA.orang2.scale})`,
-            }}
-          />
-        </motion.div>
+        {isMobile ? (
+          <motion.div
+            key="orang2-mobile"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: mobileStage >= 1 ? 1 : 0, y: mobileStage >= 1 ? 0 : 12 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute inset-0 will-change-[opacity,transform]"
+          >
+            <img
+              src={PROFILE_STORY_DATA.orang2.src}
+              alt={PROFILE_STORY_DATA.orang2.alt}
+              className={`h-full w-full object-contain object-bottom origin-bottom ${PROFILE_STORY_DATA.orang2.filterClassName}`}
+              style={{
+                transformOrigin: "50% 100%",
+                transform: `translate(${PROFILE_STORY_DATA.orang2.translateX}, ${PROFILE_STORY_DATA.orang2.translateY}) scale(${orang2MobileScale})`,
+              }}
+            />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="orang2-desktop"
+            style={{ opacity: orang2Opacity, y: orang2Y }}
+            className="pointer-events-none absolute inset-0 will-change-[opacity,transform]"
+          >
+            <img
+              src={PROFILE_STORY_DATA.orang2.src}
+              alt={PROFILE_STORY_DATA.orang2.alt}
+              className={`h-full w-full object-contain object-bottom origin-bottom ${PROFILE_STORY_DATA.orang2.filterClassName}`}
+              style={{
+                transformOrigin: "50% 100%",
+                transform: `translate(${PROFILE_STORY_DATA.orang2.translateX}, ${PROFILE_STORY_DATA.orang2.translateY}) scale(${PROFILE_STORY_DATA.orang2.scale})`,
+              }}
+            />
+          </motion.div>
+        )}
 
         {/* Subtle ambient cool studio tint on Stage 3 */}
-        <motion.div
-          aria-hidden="true"
-          style={
-            isMobile
-              ? { backgroundColor: "#7c7394" }
-              : { opacity: ambientTintOpacity, backgroundColor: "#7c7394" }
-          }
-          animate={isMobile ? { opacity: mobileStage === 2 ? 0.08 : 0 } : undefined}
-          transition={isMobile ? { duration: 0.4 } : undefined}
-          className="pointer-events-none absolute inset-0 mix-blend-soft-light"
-        />
+        {isMobile ? (
+          <motion.div
+            key="tint-mobile"
+            aria-hidden="true"
+            style={{ backgroundColor: "#7c7394" }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: mobileStage === 2 ? 0.08 : 0 }}
+            transition={{ duration: 0.4 }}
+            className="pointer-events-none absolute inset-0 mix-blend-soft-light"
+          />
+        ) : (
+          <motion.div
+            key="tint-desktop"
+            aria-hidden="true"
+            style={{ opacity: ambientTintOpacity, backgroundColor: "#7c7394" }}
+            className="pointer-events-none absolute inset-0 mix-blend-soft-light"
+          />
+        )}
       </div>
 
       {/* Mobile 3-stage control pill (outside bottom of frame) */}
@@ -589,7 +663,7 @@ export function ProfileScrollStage({ targetRef }: ProfileScrollStageProps) {
               const badgeRect = badgeEl.getBoundingClientRect();
               const cx = badgeRect.left - frameRect.left + badgeRect.width / 2;
               const cy = badgeRect.top - frameRect.top + badgeRect.height / 2;
-              const isDesktop = window.innerWidth >= 640;
+              const isDesktop = window.innerWidth >= 768;
 
               setSnaps((prev) => {
                 const otherPoints = FLOATING_SKILLS.filter(
